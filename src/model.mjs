@@ -1,6 +1,6 @@
 import {maturities,treasuryLatest,treasurySeries} from './treasury.mjs';
 import {readFileSync} from 'node:fs';
-import { ratios, ratioDefinitions } from './research.mjs';
+import { ratios, ratioDefinitions, valuationHistory } from './research.mjs';
 import { securities, currencies, metrics, facets, slug } from '../data/catalog.mjs';
 import {snapshot,stockPath,records,fundReport} from './observations.mjs';
 export {snapshot,stockPath,records,fundReport};
@@ -34,7 +34,8 @@ export function registry() {
       add(stockPath(s)+'history/','history',s.symbol+' historical price chart','Explore historical price movements for '+s.name,{s},false);
       if(s.type==='stocks'){
         const calculated=ratios(s);
-        add(stockPath(s)+'valuation/','valuation',s.symbol+' valuation','Explore market valuation and earnings per share for '+s.name,{s},false);
+        const history=valuationHistory(s);
+        add(stockPath(s)+'valuation/','valuation',s.symbol+' valuation','Explore fiscal earnings, book value and free cash flow for '+s.name+' and model valuation multiples.',{s,history},history.length>=2,history.map(r=>r.filed).sort().at(-1));
         const events=dividends[s.symbol];
         const declared=records(s,{id:'declared'});
         const quarterlyDeclared=records(s,{id:'declared'},'quarterly');

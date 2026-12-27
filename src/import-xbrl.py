@@ -46,14 +46,14 @@ def download(cache, revision):
 def extract(paths):
     db = duckdb.connect(config={'threads': 3, 'memory_limit': '1GB'})
     result = db.execute("""
-        SELECT cik, tag, unit, val, start_date, end_date, filed_date, accn
+        SELECT cik, tag, unit, val, start_date, end_date, filed_date, accn, form
         FROM read_parquet(?) WHERE taxonomy='us-gaap'
         AND cik IN (SELECT unnest(?)) AND tag IN (SELECT unnest(?))
         AND form IN ('10-K','10-K/A','10-Q','10-Q/A')
         AND end_date >= '2021-01-01' AND isfinite(val)
     """, [paths, list(by_cik), list(tags)])
     grouped = defaultdict(dict)
-    for cik, tag, unit, value, start, end, filed, acc in result.fetchall():
+    for cik, tag, unit, value, start, end, filed, acc, form in result.fetchall():
         metric, rank = tags[tag]
         if unit != metric.get('unit','USD') or bool(start) == metric.get('instant',False):
             continue
@@ -62,6 +62,8 @@ def extract(paths):
         if not re.fullmatch(r'\d{10}-\d{2}-\d{6}', acc) or not end <= filed:
             continue
         days = (dt.date.fromisoformat(end)-dt.date.fromisoformat(start)).days+1 if start else 0
+        if days >= 330 and form not in ('10-K','10-K/A'):
+            continue  # Exclude rolling twelve-month disclosures in quarterly reports.
         if not any(lo <= days <= hi for lo, hi in [(0,0),(76,106),(165,200),(250,295),(330,390)]):
             continue
         group = grouped[by_cik[cik], metric['id']]

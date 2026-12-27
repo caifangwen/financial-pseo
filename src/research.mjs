@@ -27,3 +27,15 @@ export const ratioDefinitions=[
 export function searchCatalog(){
   return securities.map(s=>({symbol:s.symbol,name:s.name,path:stockPath(s),sector:s.sector,exchange:s.exchange,type:s.type,widget:widgetSymbol(s),report:fundReport(s)?.period??null}));
 }
+
+// Keep inputs on the same fiscal end. No inferred share counts or market prices.
+export function valuationHistory(s){
+  const series=Object.fromEntries(['eps','net-income','revenue','equity','operating-cash-flow','capex'].map(id=>[id,values(s,id)]));
+  return [...new Set(Object.values(series).flat().map(r=>r.end))].sort().reverse().map(end=>{
+    const row=Object.fromEntries(Object.entries(series).map(([id,rows])=>[id,rows.find(r=>r.end===end)]));
+    const cash=row['operating-cash-flow'],capex=row.capex;
+    return {end,eps:row.eps?.value,income:row['net-income']?.value,sales:row.revenue?.value,book:row.equity?.value,
+      fcf:cash&&capex&&capex.value>=0?cash.value-capex.value:undefined,
+      filed:Object.values(row).filter(Boolean).map(r=>r.filed).sort().at(-1)};
+  }).filter(r=>[r.eps,r.income,r.sales,r.book,r.fcf].some(Number.isFinite));
+}

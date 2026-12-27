@@ -20,3 +20,8 @@ body{background:var(--page);color:var(--ink)}a{color:var(--accent)}.muted,.page-
 .screen-actions button:hover,.screen-actions button:focus-visible{background:#215ad9;color:white}
 .screen-actions button:disabled{opacity:.45;cursor:default}
 @media(prefers-reduced-motion:no-preference){.screen-actions button{transition:background .18s,color .18s}.screener tr:not([hidden]){animation:screen-in .2s ease-out}@keyframes screen-in{from{opacity:.5;transform:translateY(3px)}}}
+.valuation-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin:20px 0}
+.valuation-results>div{background:var(--surface-soft);border-radius:12px;padding:16px;min-width:0}
+.valuation-results span{font-size:13px;color:var(--secondary)}
+.valuation-results strong{display:block;color:var(--accent);font-size:26px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.valuation-results>div{transition:background .2s,transform .2s}.valuation-results>div:hover{background:var(--accent-soft);transform:translateY(-2px)}}

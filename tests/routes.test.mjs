@@ -143,3 +143,20 @@ test('SEC mirror data has distinct fiscal ends, valid filing IDs and traceable d
     assert.ok(html.includes('Report sources')&&!html.includes('undefined-index.htm'));
   }
 });
+test('valuation inputs use matching fiscal periods and separate missing data from losses',async()=>{
+  const {records}=await import('../src/observations.mjs');
+  const valuations=[...pages.values()].filter(p=>p.kind==='valuation');
+  assert.equal(valuations.length,[...pages.values()].filter(p=>p.kind==='dividends').length);
+  for(const page of valuations){
+    const {s,history}=page.data;
+    assert.ok(history.length>=2);
+    assert.match(render(page,pages,origin),/data-multiple="fcf"/);
+    for(const row of history){
+      const metric=id=>records(s,{id}).find(r=>r.end===row.end)?.value;
+      const cash=metric('operating-cash-flow'),capex=metric('capex');
+      assert.equal(row.fcf,Number.isFinite(cash)&&capex>=0?cash-capex:undefined);
+      assert.equal(row.eps,metric('eps'));
+    }
+    if(s.symbol==='AMZN')assert.ok(history.every(r=>r.end.endsWith('-12-31')));
+  }
+});

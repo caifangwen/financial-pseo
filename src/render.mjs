@@ -41,7 +41,7 @@ function content(page,pages) {
   switch(page.kind){
     case 'home': return portalHome(securityTable);
     case 'screener': return screener(type);
-    case 'valuation': return panel('Market valuation & fundamentals',fundamentalsWidget(s))+panel('Reported earnings per share',(()=>{const eps=metrics.find(m=>m.id==='eps');const latest=records(s,eps).at(-1);return latest?'<p>Latest reported diluted EPS: <strong>'+money(latest.value)+'</strong> · '+h(latest.end)+'</p>'+link(stockPath(s)+'metrics/eps/','See reported EPS history'):'<p>Reported EPS is currently unavailable in the structured dataset.</p>';})());
+    case 'valuation': return valuationView(s,page.data.history)+panel('Market valuation & fundamentals',fundamentalsWidget(s));
     case 'dividends': return dividendHistory(s,page.data.events)+declaredDividends(s,page.data)+panel('Dividend and financial data',fundamentalsWidget(s))+panel('Dividend income calculator',link('/tools/dividend-income/','Estimate dividend income')+'<p>Dividend distributions and yields vary with corporate declarations and market prices.</p>');
     case 'forecast': return panel('Analyst research and earnings','<p>Review provider-hosted analyst estimates and reported earnings.</p>'+link('https://www.tradingview.com/symbols/'+widgetSymbol(s).replace(':','-')+'/forecast/','View analyst estimates on TradingView')+'<p>Forecasts are subject to revision.</p>')+investmentTool('earnings-scenario',(()=>{const latest=records(s,metrics.find(m=>m.id==='eps')).at(-1);return latest&&latest.value>=0?{eps:latest.value}:{};})());
     case 'history': return panel('Historical prices',historyWidget(s));
@@ -144,4 +144,30 @@ function declaredDividends(s,{declared,quarterlyDeclared,paid,quarterlyPaid}){
   return '<p>Dividend amounts in USD per common share from '+link(bulkSource,'SEC Company Facts')+'. Fiscal period ends are not payment dates. Annual and quarterly figures overlap. Missing periods do not imply a zero dividend. Figures reflect the share basis of the cited filing.</p>'+
     section('Annual declarations',declared)+section('Quarterly declarations',quarterlyDeclared)+
     section('Annual cash dividends paid',paid)+section('Quarterly cash dividends paid',quarterlyPaid);
+}
+
+function valuationView(s,history){
+  if(!history.length)return '';
+  const usd=value=>Number.isFinite(value)?value.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:3}):'—';
+  const millions=value=>Number.isFinite(value)?usd(value/1e6):'—';
+  const metrics=[['eps','Price / diluted EPS'],['sales','Price / sales'],['book','Price / book'],['fcf','Price / free cash flow']];
+  const options=history.map(r=>'<option value="'+r.end+'" data-figures="'+h(JSON.stringify(r))+'">'+r.end+'</option>').join('');
+  const results=metrics.map(([key,label])=>'<div><span>'+label+'</span><strong data-multiple="'+key+'">—</strong></div>').join('');
+  const controls=`<div id="valuation" class="valuation">
+    <p>Enter a hypothetical share price for P/E or a total market capitalization for the other multiples. Use the share basis of the selected filing.</p>
+    <div class="screener-controls">
+    <label>Fiscal year end<select id="valuation-period">${options}</select></label>
+    <label>Share price (USD)<input id="valuation-price" type="number" min="0.000001" step="any" placeholder="Enter price"></label>
+    <label>Market cap (USD billions)<input id="valuation-cap" type="number" min="0.000001" step="any" placeholder="Enter value"></label>
+    </div>
+    <div class="valuation-results" aria-live="polite">${results}</div>
+    <p class="muted">Scenario only. No live price is assumed. A dash indicates missing inputs or financial data. N/M indicates a zero or negative denominator.</p>
+  </div>`;
+  const rows=history.map(r=>[h(r.end),usd(r.eps),millions(r.income),millions(r.sales),millions(r.book),millions(r.fcf)]);
+  const tableView=table(['Year end','Diluted EPS','Net income','Revenue','Book equity','Free cash flow'],rows);
+  const cash=history.filter(r=>Number.isFinite(r.fcf)).reverse().map(r=>({date:r.end,value:r.fcf/1e6}));
+  return panel('Valuation calculator',controls)+panel('Fiscal inputs · USD millions except EPS',tableView+
+    '<p>Free cash flow equals operating cash flow less capital expenditure for the same fiscal period. Book equity is fiscal year-end stockholders’ equity. These measures can be less informative for financial institutions. EPS is shown as reported and may reflect different share bases after splits.</p>'+
+    link(stockPath(s)+'financials/','Review financial statements and filings'))+
+    (cash.length>=2?panel('Free cash flow · USD millions',seriesChart(cash,{unit:'annual',label:s.symbol+' annual free cash flow'})):'');
 }

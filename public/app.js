@@ -265,3 +265,27 @@ for(const chart of document.querySelectorAll('.series-chart')){
   });
   draw();
 }
+
+const valuation=document.querySelector('#valuation');
+if(valuation){
+  function updateMultiples(){
+    const input=id=>valuation.querySelector('#valuation-'+id);
+    const row=JSON.parse(input('period').selectedOptions[0].dataset.figures);
+    for(const output of valuation.querySelectorAll('[data-multiple]')){
+      const key=output.dataset.multiple;
+      const price=key==='eps';
+      const field=input(price?'price':'cap');
+      const numerator=field.valueAsNumber*(price?1:1e9);
+      const denominator=row[key];
+      const multiple=numerator/denominator;
+      let value='—';
+      if(Number.isFinite(denominator)&&denominator<=0)value='N/M';
+      else if(field.validity.valid&&numerator>0&&Number.isFinite(multiple)){
+        value=multiple<0.005?'<0.01×':multiple.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'×';
+      }
+      output.textContent=value;
+    }
+  }
+  valuation.addEventListener('input',updateMultiples);
+  updateMultiples();
+}
