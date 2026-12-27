@@ -1,3 +1,4 @@
+import { ratios, ratioDefinitions } from './research.mjs';
 import { securities, currencies, metrics, facets, slug } from '../data/catalog.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -24,6 +25,11 @@ export function registry() {
     for(const s of securities.filter(s=>s.type===type)) {
       add(stockPath(s),'entity',s.symbol+' — '+s.name,s.description,{s});
       const available=metrics.filter(m=>records(s,m).length);
+      add(stockPath(s)+'history/','history',s.symbol+' historical price chart','Explore historical price movements for '+s.name,{s},false);
+      if(s.type==='stocks'){
+        const calculated=ratios(s);
+        if(ratioDefinitions.some(r=>calculated[r.id].length)) add(stockPath(s)+'ratios/','ratios',s.symbol+' financial ratios','Profitability, balance sheet leverage and annual revenue trends for '+s.name,{s,calculated},true,ratioDefinitions.flatMap(r=>calculated[r.id]).map(r=>r.filed).sort().at(-1));
+      }
       if(s.type==='etfs'){
         const report=fundReport(s);
         if(report) add(stockPath(s)+'fund-report/','fund-report',s.symbol+' annual fund report','Net assets and portfolio statistics from '+s.name+' annual shareholder report.',{s,report},true,report.period);
@@ -40,6 +46,15 @@ export function registry() {
       }
     }
   }
+  add('/screener/','screener','Stock screener','Filter and compare reported company financials by sector and name.',{type:'stocks'});
+  add('/etf-screener/','screener','ETF screener','Find exchange-traded funds by exposure and issuer report coverage.',{type:'etfs'});
+  add('/watchlist/','watchlist','Your watchlist','Save securities to follow on this device.',{},false);
+  add('/tools/','tools','Investment calculators','Model investment growth, returns and dividend income.');
+  for(const [id,title,description] of [
+    ['compound-interest','Compound interest calculator','Estimate investment growth with periodic contributions.'],
+    ['investment-return','Investment return calculator','Calculate total return and annualized return.'],
+    ['dividend-income','Dividend income calculator','Estimate annual dividend income based on share count and dividend per share.']
+  ]) add('/tools/'+id+'/','investment-tool',title,description,{id});
   add('/markets/','markets','Markets & sectors','Explore listed assets grouped by their business sector.');
   for(const sector of new Set(securities.map(s=>s.sector))) {
     add('/markets/'+sector+'/','sector',sector.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase()),'Listed securities in the '+sector+' category.',{sector});

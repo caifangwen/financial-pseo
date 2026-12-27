@@ -1,5 +1,6 @@
 import {mkdir,writeFile,rm,cp} from 'node:fs/promises';
 import {registry} from './model.mjs';
+import {searchCatalog} from './research.mjs';
 import {render} from './render.mjs';
 const origin=(process.env.SITE_URL||'https://example.com').replace(/\/$/,'');
 if(!/^https?:\/\/[^/]+$/.test(origin)) throw Error('SITE_URL must be an absolute origin without a subpath.');
@@ -8,6 +9,7 @@ const output=new URL('../dist/',import.meta.url);
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 await cp(new URL('../public/',import.meta.url),output,{recursive:true});
+await writeFile(new URL('securities.json',output),JSON.stringify(searchCatalog()));
 for(const page of pages.values()){
   const directory=new URL('.'+page.path,output);
   await mkdir(directory,{recursive:true});
