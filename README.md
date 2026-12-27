@@ -56,7 +56,7 @@ MIT for the original application code. Source data is subject to the applicable 
 
 Production: https://financial-pseo.pages.dev/
 
-The catalog covers 25 U.S. stocks and 16 ETFs. Each security has a TradingView
+The catalog covers 88 U.S. stocks and 32 ETFs. Each security has a TradingView
 symbol overview widget, which displays provider-hosted prices and charts. Quote
 latency depends on exchange licensing and is indicated by the provider. Market
 data are not copied into the public data repository.

@@ -63,10 +63,27 @@ document.addEventListener('keydown',event=>{
   if(event.key==='Enter'&&dialog?.open&&document.activeElement===search){const first=document.querySelector('#search-results a');if(first)location.href=first.href}
 });
 dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+function loadMarketWidgets(theme){
+  for(const config of document.querySelectorAll('script[data-widget-src]')){
+    const container=config.parentElement;
+    if(!container)continue;
+    const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';
+    const previous=container.querySelector('.tradingview-widget-container__widget');
+    if(previous)previous.replaceWith(widget);else container.prepend(widget);
+    for(const old of container.querySelectorAll('script[data-widget-runtime],iframe'))old.remove();
+    try{
+      const options=JSON.parse(config.textContent);
+      if('theme' in options)options.theme=theme;else options.colorTheme=theme;
+      const script=document.createElement('script');script.src=config.dataset.widgetSrc;script.async=true;script.dataset.widgetRuntime='true';script.textContent=JSON.stringify(options);container.append(script);
+    }catch{}
+  }
+  for(const heatmap of document.querySelectorAll('tv-heatmap'))heatmap.setAttribute('theme',theme);
+}
 const theme=document.querySelector('#theme-toggle');
 const initialTheme=store.read('atlas-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-document.documentElement.dataset.theme=initialTheme;
-theme?.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;store.write('atlas-theme',next)});
+document.documentElement.dataset.theme=initialTheme==='dark'?'dark':'light';
+loadMarketWidgets(document.documentElement.dataset.theme);
+theme?.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;store.write('atlas-theme',next);loadMarketWidgets(next)});
 const menu=document.querySelector('#menu-toggle');
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));document.querySelector('#main-nav')?.classList.toggle('open',!open)});
 const watch=document.querySelector('[data-watch]');

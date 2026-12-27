@@ -65,6 +65,8 @@ export function registry() {
   add('/markets/','markets','Markets & sectors','Explore listed assets grouped by their business sector.');
   add('/markets/movers/','movers','Market movers','Monitor US stocks with the largest gains, declines and trading activity.');
   add('/markets/sector-performance/','sector-performance','Sector performance','Compare market performance across major US equity sectors.');
+  add('/markets/live-screener/','live-screener','Live stock market screener','Screen US listed securities using provider-hosted prices and technical indicators.');
+  add('/markets/etf-heatmap/','etf-heatmap','ETF market heatmap','Explore US exchange-traded funds by asset class and daily performance.');
   add('/markets/heatmap/','heatmap','US stock market heatmap','View price movement and market capitalization across S&P 500 stocks.');
   for(const sector of new Set(securities.map(s=>s.sector))) {
     add('/markets/'+sector+'/','sector',sector.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase()),'Listed securities in the '+sector+' category.',{sector});
@@ -81,7 +83,7 @@ export function registry() {
   add('/compare/','comparisons','Compare securities','Explore side-by-side company and ETF profiles.');
   for(const type of ['stocks','etfs']) {
     const list=securities.filter(s=>s.type===type).sort((a,b)=>slug(a).localeCompare(slug(b)));
-    list.forEach((a,i)=>list.slice(i+1).filter(b=>a.sector===b.sector||(['AAPL','MSFT','NVDA','JPM','V','SPY','QQQ'].includes(a.symbol)&&['AAPL','MSFT','NVDA','JPM','V','SPY','QQQ'].includes(b.symbol))).forEach(b=>add('/compare/'+slug(a)+'-vs-'+slug(b)+'/','comparison',a.symbol+' vs '+b.symbol,'Compare '+a.name+' and '+b.name+' by listing and business profile.',{a,b})));
+    list.forEach((a,i)=>list.slice(i+1).filter(b=>a.sector===b.sector||(['AAPL','MSFT','NVDA','JPM','V','SPY','QQQ'].includes(a.symbol)&&['AAPL','MSFT','NVDA','JPM','V','SPY','QQQ'].includes(b.symbol))).forEach(b=>add('/compare/'+slug(a)+'-vs-'+slug(b)+'/','comparison',a.symbol+' vs '+b.symbol,'Compare '+a.name+' and '+b.name+' by listing and business profile.',{a,b},a.type==='etfs'?Boolean(fundReport(a)&&fundReport(b)):metrics.some(m=>records(a,m).length&&records(b,m).length))));
   }
   add('/mortgages/','mortgages','Mortgage research','Compare repayment structures and loan scenarios.');
   for(const facet of facets) add('/mortgages/'+facet.id+'/','facet',facet.title,facet.description,{facet});

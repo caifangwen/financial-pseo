@@ -36,6 +36,11 @@ jobs:
       - name: Import public annual SEC sample
         run: |
           python src/import-sec-sample.py || echo "::warning::Public annual sample unavailable; prior observations retained."
+      - name: Install PDF OCR tools when unavailable
+        run: |
+          if ! command -v pdftoppm >/dev/null || ! command -v tesseract >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
+          fi
       - name: Refresh ETF reports
         run: |
           python src/refresh-etfs.py || echo "::warning::Some fund reports could not be read; prior observations retained."
