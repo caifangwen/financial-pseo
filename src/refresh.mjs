@@ -13,7 +13,7 @@ function collect(facts, metric, annual, original) {
   const byEnd=new Map(original.map(row=>[row.end,row]));
   const forms=annual?['10-K','10-K/A']:['10-Q','10-Q/A'];
   for(const tag of metric.tags){
-    for(const row of facts.facts?.['us-gaap']?.[tag]?.units?.USD??[]){
+    for(const row of facts.facts?.['us-gaap']?.[tag]?.units?.[metric.unit??'USD']??[]){
       if(!forms.includes(row.form)||!row.end||!row.filed||!Number.isFinite(row.val)) continue;
       if(!metric.instant){
         if(!row.start) continue;

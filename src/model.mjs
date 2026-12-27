@@ -1,13 +1,9 @@
 import { ratios, ratioDefinitions } from './research.mjs';
 import { securities, currencies, metrics, facets, slug } from '../data/catalog.mjs';
-import { readFileSync } from 'node:fs';
-
-export const snapshot = JSON.parse(readFileSync(new URL('../data/snapshot.json', import.meta.url)));
-export const stockPath = s => '/'+s.type+'/'+slug(s)+'/';
+import {snapshot,stockPath,records,fundReport} from './observations.mjs';
+export {snapshot,stockPath,records,fundReport};
 export const currencyPath = c => '/currencies/'+c.code.toLowerCase()+'/';
 export const pairPath = (a,b) => '/convert/'+a.code.toLowerCase()+'-to-'+b.code.toLowerCase()+'/';
-export const records = (s,m,period='financials') => (snapshot[period]?.[s.id]?.[m.id] ?? []).filter(r=>Number.isFinite(r.value)&&r.end&&r.filed).sort((a,b)=>a.end.localeCompare(b.end));
-export const fundReport = s => snapshot.fundReports?.[s.id];
 export function rate(a,b) {
   const rates=snapshot.fx?.rates;
   if(!rates || !snapshot.fx.date || !Number.isFinite(rates[a.code]) || !Number.isFinite(rates[b.code]) || rates[a.code]<=0 || rates[b.code]<=0) return null;
@@ -28,6 +24,9 @@ export function registry() {
       add(stockPath(s)+'history/','history',s.symbol+' historical price chart','Explore historical price movements for '+s.name,{s},false);
       if(s.type==='stocks'){
         const calculated=ratios(s);
+        add(stockPath(s)+'valuation/','valuation',s.symbol+' valuation','Explore market valuation and earnings per share for '+s.name,{s},false);
+        add(stockPath(s)+'dividends/','dividends',s.symbol+' dividends','Review dividend information and estimate income from '+s.name,{s},false);
+        add(stockPath(s)+'forecast/','forecast',s.symbol+' earnings outlook','Explore reported earnings and build a transparent investment scenario for '+s.name,{s},false);
         if(ratioDefinitions.some(r=>calculated[r.id].length)) add(stockPath(s)+'ratios/','ratios',s.symbol+' financial ratios','Profitability, balance sheet leverage and annual revenue trends for '+s.name,{s,calculated},true,ratioDefinitions.flatMap(r=>calculated[r.id]).map(r=>r.filed).sort().at(-1));
       }
       if(s.type==='etfs'){
@@ -40,9 +39,9 @@ export function registry() {
         const lastmod=available.flatMap(m=>records(s,m).map(r=>r.filed)).sort().at(-1);
         add(stockPath(s)+'financials/','financials',s.symbol+' financial statements','Annual financial data for '+s.name,{s,available},true,lastmod);
         for(const [id,title,ids] of [
-          ['income-statement','Income statement',['revenue','net-income','operating-income']],
-          ['balance-sheet','Balance sheet',['assets','liabilities','equity']],
-          ['cash-flow','Cash flow statement',['operating-cash-flow']]
+          ['income-statement','Income statement',['revenue','net-income','operating-income','eps']],
+          ['balance-sheet','Balance sheet',['assets','liabilities','equity','cash']],
+          ['cash-flow','Cash flow statement',['operating-cash-flow','capex']]
         ]){
           const statement=available.filter(m=>ids.includes(m.id));
           if(statement.length) add(stockPath(s)+id+'/','statement',s.symbol+' '+title,title+' figures for '+s.name+' from annual filings.',{s,available:statement,statementTitle:title},statement.length>1||records(s,statement[0]).length>1,statement.flatMap(m=>records(s,m)).map(r=>r.filed).sort().at(-1));

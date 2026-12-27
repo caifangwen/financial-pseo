@@ -15,7 +15,8 @@ CSV_URL = DATASET + '/resolve/main/package/csv/fundamentals_FY2025_long.csv'
 METRICS = {
     'revenue':'revenue', 'net_income':'net-income', 'operating_income':'operating-income',
     'operating_cash_flow':'operating-cash-flow', 'total_assets':'assets',
-    'total_liabilities':'liabilities','stockholders_equity':'equity'
+    'total_liabilities':'liabilities','stockholders_equity':'equity',
+    'eps_diluted':'eps','capex':'capex','cash_and_equivalents':'cash'
 }
 def valid_date(value):
     try:
@@ -39,7 +40,7 @@ def import_rows(input_file, snapshot):
             metric=METRICS.get(row.get('metric'))
             if not security or not metric or row.get('period_type')!='FY':
                 continue
-            if row.get('unit')!='USD' or row.get('value_type')!='reported' or row.get('source_taxonomy')!='us-gaap':
+            if row.get('unit')!=('USD/shares' if metric=='eps' else 'USD') or row.get('value_type')!='reported' or row.get('source_taxonomy')!='us-gaap':
                 continue
             if row.get('form_latest') not in ('10-K','10-K/A') or not valid_date(row.get('filed_latest')) or not valid_date(row.get('period_end')):
                 continue

@@ -38,6 +38,9 @@ function content(page,pages) {
   switch(page.kind){
     case 'home': return portalHome(securityTable);
     case 'screener': return screener(type);
+    case 'valuation': return panel('Market valuation & fundamentals',fundamentalsWidget(s))+panel('Reported earnings per share',(()=>{const eps=metrics.find(m=>m.id==='eps');const latest=records(s,eps).at(-1);return latest?'<p>Latest reported diluted EPS: <strong>'+money(latest.value)+'</strong> · '+h(latest.end)+'</p>'+link(stockPath(s)+'metrics/eps/','See reported EPS history'):'<p>Reported EPS is currently unavailable in the structured dataset.</p>';})());
+    case 'dividends': return panel('Dividend and financial data',fundamentalsWidget(s))+panel('Dividend income calculator',link('/tools/dividend-income/','Estimate dividend income')+'<p>Dividend distributions and yields vary with corporate declarations and market prices.</p>');
+    case 'forecast': return panel('Analyst research and earnings','<p>Review provider-hosted analyst estimates and reported earnings.</p>'+link('https://www.tradingview.com/symbols/'+widgetSymbol(s).replace(':','-')+'/forecast/','View analyst estimates on TradingView')+'<p>Forecasts are subject to revision.</p>')+investmentTool('earnings-scenario',(()=>{const latest=records(s,metrics.find(m=>m.id==='eps')).at(-1);return latest&&latest.value>=0?{eps:latest.value}:{};})());
     case 'history': return panel('Historical prices',historyWidget(s));
     case 'ratios': return ratiosView(s,page.data.calculated);
     case 'watchlist': return '<section class="panel"><div id="watchlist-items" aria-live="polite"></div></section><section class="panel"><h2>Recently viewed</h2><div id="recent-items"></div></section>';

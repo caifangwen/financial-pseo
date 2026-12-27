@@ -72,3 +72,15 @@ manual verification; fund pages link directly to their issuer.
 The workflow validates and commits refreshed snapshots. Pages deployment uses
 a configured repository deployment secret if available, otherwise an
 authenticated local deployment timer can publish the validated commit.
+
+## Research portal
+
+The responsive portal includes global ticker search (Ctrl/Cmd+K), browser-local
+watchlists and recently viewed securities, light/dark mode, a stock and ETF
+screener, market movers, market heatmap and sector ETF performance. Research
+pages provide historical charts, separate financial statements, annual ratios,
+and a transparent earnings-scenario calculator. Valuation and dividend views
+use provider-hosted fundamental widgets and link to source research. Market
+history and provider-widget-only pages remain available to users with noindex
+until a sufficient first-party licensed dataset is available. The investment
+tools are illustrative and use explicitly entered assumptions.

@@ -1,5 +1,5 @@
 import { metrics, securities, widgetSymbol } from '../data/catalog.mjs';
-import { records, fundReport, stockPath } from './model.mjs';
+import { records, fundReport, stockPath } from './observations.mjs';
 
 const values = (s,id) => records(s,metrics.find(m=>m.id===id));
 export function ratios(s) {

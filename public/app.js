@@ -115,6 +115,8 @@ if(investment){
       label='Estimated future value';value=usd.format(result);detail='Total contributions: '+usd.format(n.principal+contributions)+' · Investment growth: '+usd.format(result-n.principal-contributions);
     }else if(tool==='investment-return'){
       label='Total investment return';value=((n.final/n.principal-1)*100).toFixed(2)+'%';detail='Annualized return: '+((Math.pow(n.final/n.principal,1/n.years)-1)*100).toFixed(2)+'% · Gain or loss: '+usd.format(n.final-n.principal);
+    }else if(tool==='earnings-scenario'){
+      const future=n.eps*Math.pow(1+n.rate/100,n.years);label='Scenario-implied share price';value=usd.format(future*n.multiple);detail='Estimated future EPS: '+usd.format(future)+' · Assumed valuation multiple: '+n.multiple+'×. This is a hypothetical scenario.';
     }else{
       label='Estimated annual dividend income';value=usd.format(n.shares*n.dividend);detail='Dividend yield: '+(n.dividend/n.price*100).toFixed(2)+'% · Monthly equivalent: '+usd.format(n.shares*n.dividend/12);
     }
