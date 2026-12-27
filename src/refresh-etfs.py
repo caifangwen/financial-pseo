@@ -56,7 +56,7 @@ def parse_ishares_fact_sheet(fund,first):
         raise ValueError('Invalid iShares fact sheet fields')
     return result
 
-def parse_report(fund, first, text):
+def parse_statistics(fund, first, text):
     if fund.get('reportKind')=='ishares-fact-sheet':
         return parse_ishares_fact_sheet(fund,first)
     if fund.get('reportKind')=='fact-sheet':
@@ -74,6 +74,34 @@ def parse_report(fund, first, text):
             result[key] = float(match.group(1).replace(',','')) if key=='turnoverPercent' else int(match.group(1).replace(',',''))
     if result.get('netAssets',0)<=0 or not 0<result.get('holdings',0)<100000:
         raise ValueError('Missing or invalid fund statistics')
+    return result
+
+def parse_report(fund, first, text):
+    result=parse_statistics(fund,first,text)
+    flat=' '.join(text.replace('−','-').split())
+    kind=fund.get('reportKind')
+    number=r'(-?\d+\.\d+)'
+    if kind=='fact-sheet':
+        match=re.search(r'1 year 3 years 5 years 10 years inception.{0,120}?Net asset value \(NAV\) return \d+ '+(number+'% ')*6+number+'%',flat)
+        if match:
+            values=[float(match[i]) for i in (3,5,6)]
+    elif kind=='ishares-fact-sheet':
+        match=re.search(r'ANNUALIZED PERFORMANCE \(%\).{0,140}?1y 3y 5y 10y.{0,160}? NAV '+(number+' ')*4+number+r'\b',flat)
+        if match:
+            values=[float(match[i]) for i in (1,3,4)]
+    else:
+        cost=re.search(r'Costs paid as a percentage.{0,180}?\$(\d+) (\d+\.\d+)% How did the Fund perform',flat)
+        if cost and 0<=float(cost[2])<5:
+            result.update(costPerTenThousand=int(cost[1]),annualCostPercent=float(cost[2]))
+        cell=r'(\(?\d+\.\d+\)?)%'
+        match=re.search(r'1 Year 5 Years 10 Years.{0,100}?Fund NAV[. ]+'+(cell+' ')*2+cell,flat)
+        if match:
+            values=[float(v.replace('(','-').replace(')','')) for v in match.groups()]
+            stated=re.search(r'For the reporting period ended ([A-Za-z]+ \d+, \d+), the Fund returned (-?\d+\.\d+)%',flat)
+            if stated and (float(stated[2])!=values[0] or datetime.datetime.strptime(stated[1],'%B %d, %Y').date().isoformat()!=result['period']):
+                raise ValueError('Inconsistent NAV performance')
+    if match and all(-100<=v<1000 for v in values):
+        result['navReturns']=dict(zip(['1','5','10'],values))
     return result
 
 def ocr_report(file, directory, fund):
@@ -125,6 +153,8 @@ def main():
                 key, result = future.result()
                 prior = reports.get(key)
                 if not prior or result['period'] >= prior['period']:
+                    if prior and prior.get('navReturns') and not result.get('navReturns'):
+                        raise ValueError('Historical NAV performance unavailable')
                     reports[key] = result
                 print(f"ETF {fund['symbol']}: {result['period']}")
             except Exception as exc:

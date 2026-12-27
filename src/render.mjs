@@ -34,9 +34,10 @@ const fundDetails = (s,report) => table(['Fund statistic','Reported value'],[
   ['Net assets',money(report.netAssets)],
   ['Number of portfolio holdings',h(report.holdings?.toLocaleString('en-US')??'—')],
   [report.kind==='sec-report'?'Reported annual expenses ratio':'Expense ratio',Number.isFinite(report.expenseRatio)?h(report.expenseRatio)+'%':'—'],
+  ...fundPerformance.map(([name,get])=>[name,get(report)]),
   ['Net investment advisory fees',Number.isFinite(report.advisoryFees)?money(report.advisoryFees):'—'],
   ['Portfolio turnover rate',Number.isFinite(report.turnoverPercent)?h(report.turnoverPercent)+'%':'—']
-])+ '<p class="muted">Source: '+link(report.source,report.kind==='fact-sheet'?'Issuer fund fact sheet':report.kind==='sec-report'?'SEC annual filing':'Issuer annual shareholder report')+'. Values are as of the reporting period. Expense ratios may differ from current prospectus fees.</p>'+fundLinks(s);
+])+ '<p class="muted">Source: '+link(report.source,report.kind==='fact-sheet'?'Issuer fund fact sheet':report.kind==='sec-report'?'SEC annual filing':'Issuer annual shareholder report')+'. Values are as of the reporting period. NAV returns end on the report date. Historical costs paid may differ from current prospectus fees. Past performance does not predict future returns.</p>'+fundLinks(s);
 const calculator = () => '<form id="mortgage-form" class="calculator"><label>Loan amount (USD)<input id="principal" type="number" min="0" step="1000" value="300000" required></label><label>Annual interest (%)<input id="interest" type="number" min="0" max="100" step="0.01" value="6" required></label><label>Term (years)<input id="years" type="number" min="1" max="50" step="1" value="30" required></label><button>Calculate</button><div class="result" aria-live="polite" id="mortgage-result"></div></form>';
 function content(page,pages) {
   const {s,m,rows,a,b,value,type,sector,facet,available}=page.data;
@@ -76,7 +77,7 @@ function content(page,pages) {
       const comparisons=[...pages.values()].filter(p=>p.kind==='comparison');
       return '<section class="panel"><div class="screener-controls"><label>Find a comparison<input id="compare-search" type="search" placeholder="Ticker or company name"></label><label>Asset type<select id="compare-type"><option value="">All assets</option><option value="stocks">Stocks</option><option value="etfs">ETFs</option></select></label></div><p id="compare-count" aria-live="polite">'+comparisons.length+' comparisons</p><ul class="link-list" id="comparison-list">'+comparisons.map(p=>'<li data-type="'+p.data.a.type+'" data-search="'+h(p.title+' '+p.data.a.name+' '+p.data.b.name)+'">'+link(p.path,p.title)+'</li>').join('')+'</ul></section>';
     }
-    case 'comparison': return panel(a.type==='etfs'?'Fund comparison':'Company comparison',table(['Attribute',a.symbol,b.symbol],[['Name',h(a.name),h(b.name)],['Exchange',h(a.exchange),h(b.exchange)],['Sector',h(a.sector),h(b.sector)],['Description',h(a.description),h(b.description)]]))+(a.type==='etfs'?panel('Fund report statistics',table(['Metric',a.symbol,b.symbol],[['Report period',...[a,b].map(s=>h(fundReport(s)?.period??'—'))],['Net assets',...[a,b].map(s=>fundReport(s)?money(fundReport(s).netAssets):'—')],['Holdings',...[a,b].map(s=>h(fundReport(s)?.holdings??'—'))]])):panel('Financial data',table(['Metric',a.symbol,b.symbol],metrics.map(m=>[h(m.name),[a,b].map(s=>{const latest=records(s,m).at(-1);return latest?link(stockPath(s)+'metrics/'+m.id+'/',money(latest.value)+' ('+latest.end+')'):'—';})].flat()))+ '<p class="muted">Reporting dates may differ.</p>'))+panel('Profiles',list([link(stockPath(a),a.name),link(stockPath(b),b.name)]));
+    case 'comparison': return compareResearch(a,b);
     case 'mortgages': return panel('Loan structures',list(facets.map(f=>link('/mortgages/'+f.id+'/',f.title))))+panel('Estimate repayments',link('/mortgages/calculator/','Open mortgage calculator'));
     case 'facet': return panel('How it works','<p>'+h(facet.description)+'</p><p>Review the repayment term, annual rate, principal and lender fees before comparing offers.</p>'+link('/mortgages/calculator/','Calculate repayments'));
     case 'calculator': return panel('Monthly principal and interest',calculator()+'<p class="muted">Estimates exclude taxes, insurance and fees. Results assume constant interest and monthly payments.</p>');
@@ -230,4 +231,53 @@ function liquidityView(s,period){
   return panel('Short-term liquidity','<div class="summary-grid"><div class="stat"><span>Current ratio</span><strong>'+latest.value.toFixed(2)+'×</strong></div><div class="stat"><span>Working capital</span><strong>'+money(latest.capital)+'</strong></div><div class="stat"><span>As of</span><strong>'+latest.date+'</strong></div></div>'+chart+
     '<p class="muted">The current ratio divides current assets by current liabilities. Working capital subtracts current liabilities from current assets. Only matched dates from the same filing are included.</p>'+
     '<details><summary>Liquidity history</summary>'+table(['Period end','Current ratio','Working capital'],matched.reverse().map(r=>[r.date,r.value.toFixed(2)+'×',money(r.capital)]))+'</details>');
+}
+
+const fundPerformance=[
+  ...[1,5,10].map(years=>[years+'Y NAV total return'+(years>1?' · annualized':''),r=>{
+    const value=r.navReturns?.[years];
+    return Number.isFinite(value)?'<span class="'+(value<0?'negative':'positive')+'">'+value.toFixed(2)+'%</span>':'—';
+  }]),
+  ['Costs paid · annual report',r=>Number.isFinite(r.annualCostPercent)?r.annualCostPercent+'%':'—'],
+  ['Costs on hypothetical $10,000',r=>Number.isFinite(r.costPerTenThousand)?'$'+r.costPerTenThousand:'—']
+];
+
+function compareResearch(a,b){
+  const pair=[a,b];
+  const grid=rows=>table(['Metric',a.symbol,b.symbol],rows);
+  const profile=panel('Profiles',grid([['Name',...pair.map(s=>link(stockPath(s),s.name))],
+    ['Exchange',...pair.map(s=>h(s.exchange))],['Sector',...pair.map(s=>h(s.sector))],
+    ['Description',...pair.map(s=>h(s.description))]]));
+  if(a.type==='etfs'){
+    const reports=pair.map(fundReport);
+    const same=reports.every(r=>r&&r.period===reports[0]?.period);
+    const items=[['Net assets',r=>money(r.netAssets)],['Holdings',r=>h(r.holdings??'—')],
+      ['Expense ratio',r=>Number.isFinite(r.expenseRatio)?r.expenseRatio+'%':'—'],...fundPerformance];
+    return panel('Fund costs and returns','<p>'+(same?'Both reports use the same end date.':'Different end dates. The return windows do not match.')+'</p>'+
+      grid([['Period end',...pair.map((s,i)=>reports[i]?link(stockPath(s)+'fund-report/',reports[i].period):'—')],
+        ...items.map(([name,get])=>[name,...reports.map(r=>r?get(r):'—')])])+
+      '<p class="muted">NAV returns reflect fund performance through each report date. Annual costs paid can differ from the prospectus expense ratio. Past performance does not predict future returns.</p>')+profile;
+  }
+  const byPeriod=period=>{
+    const series=pair.map(s=>metrics.map(m=>records(s,m,period)));
+    const dates=series.map(group=>new Set(group.flat().map(r=>r.end)));
+    const common=[...dates[0]].filter(d=>dates[1].has(d)).sort().reverse();
+    const latest=dates.map(d=>[...d].sort().at(-1));
+    const rows=metrics.map((m,i)=>[m.name,...series.map((group,j)=>{
+      const r=group[i].find(r=>r.end===latest[j]);
+      if(!r)return '—';
+      const label=(r.subtract?'† ':r.components?'‡ ':'')+(m.id==='eps'?r.value.toLocaleString('en-US',{style:'currency',currency:'USD'}):money(r.value));
+      return link(stockPath(pair[j])+(period==='quarterly'?'quarterly/':'metrics/'+m.id+'/'),label);
+    })]);
+    const trend=common.flatMap(date=>{
+      const entries=series.map(group=>group[metrics.findIndex(m=>m.id==='revenue')].find(r=>r.end===date));
+      return entries.every(Boolean)?[[date,...entries.map(r=>(r.subtract?'† ':'')+money(r.value))]]:[];
+    });
+    return panel(period==='quarterly'?'Latest quarter':'Latest fiscal year',
+      '<p>'+(latest[0]===latest[1]?'Matching end dates.':'Different reporting dates. Each column uses its own period.')+'</p>'+
+      grid([['Period end',...latest.map(d=>d??'—')],...rows])+
+      (trend.length?'<details><summary>Revenue at matching period ends</summary>'+table(['Period end',a.symbol,b.symbol],trend)+'</details>':'')+
+      '<p class="muted">† Derived from cumulative reports. '+componentNote+' Select a value for source details.</p>');
+  };
+  return byPeriod('quarterly')+byPeriod('financials')+profile;
 }

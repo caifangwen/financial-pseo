@@ -158,7 +158,7 @@ if(screen){
     const records=[...table.rows].filter(row=>!row.hidden).map(row=>[...row.cells].map((cell,i)=>{
       const metric=metrics[i-3];
       const value=metric&&row.parentNode===screen?row.dataset[metric]:cell.textContent;
-      const unit=metric&&row.parentNode!==screen?({assets:' (USD)',revenue:' (USD)',income:' (USD)',fee:' (%)',margin:' (%)'}[metric]||''):'';
+      const unit=metric&&row.parentNode!==screen?({assets:' (USD)',revenue:' (USD)',income:' (USD)',fee:' (%)',nav1:' (%)',nav5:' (%)',nav10:' (%)',margin:' (%)'}[metric]||''):'';
       return '"'+(value+unit).replaceAll('"','""')+'"';
     }).join(','));
     const link=document.createElement('a');

@@ -214,3 +214,20 @@ test('derived balance sheet values have same-filing inputs and disclosed formula
     assert.ok(count>=70);
   }
 });
+test('fund performance preserves horizons, sign, reporting dates and cost basis',async()=>{
+  const {snapshot}=await import('../src/observations.mjs');
+  const funds=Object.values(snapshot.fundReports);
+  assert.ok(funds.every(f=>Number.isFinite(f.navReturns?.[1])));
+  assert.ok(funds.filter(f=>Number.isFinite(f.navReturns[10])).length>=31);
+  for(const f of funds){
+    for(const n of Object.values(f.navReturns))assert.ok(Number.isFinite(n)&&n>=-100);
+    if(f.annualCostPercent!=null)assert.ok(Number.isFinite(f.costPerTenThousand));
+  }
+  const tlt=snapshot.fundReports['us-tlt'];
+  if(tlt.period==='2026-02-28')assert.equal(tlt.navReturns[5],-5.76);
+  const pair=render(pages.get('/compare/nasdaq-qqq-vs-nysearca-spy/'),pages,origin);
+  assert.match(pair,/10Y NAV total return/);
+  const stocks=render(pages.get('/compare/nasdaq-aapl-vs-nasdaq-msft/'),pages,origin);
+  assert.match(stocks,/Latest quarter/);
+  assert.match(stocks,/Latest fiscal year/);
+});

@@ -5353,7 +5353,14 @@
       "netAssets": 720151759493,
       "holdings": 506,
       "advisoryFees": 200972097,
-      "turnoverPercent": 3.0
+      "turnoverPercent": 3.0,
+      "costPerTenThousand": 3,
+      "annualCostPercent": 0.03,
+      "navReturns": {
+        "1": 17.78,
+        "5": 12.03,
+        "10": 14.12
+      }
     },
     "us-iwm": {
       "period": "2026-03-31",
@@ -5361,7 +5368,14 @@
       "netAssets": 71335924545,
       "holdings": 1945,
       "advisoryFees": 127933830,
-      "turnoverPercent": 18.0
+      "turnoverPercent": 18.0,
+      "costPerTenThousand": 21,
+      "annualCostPercent": 0.19,
+      "navReturns": {
+        "1": 25.57,
+        "5": 3.65,
+        "10": 9.8
+      }
     },
     "us-iefa": {
       "period": "2026-07-31",
@@ -5369,7 +5383,14 @@
       "netAssets": 190109120411,
       "holdings": 2619,
       "advisoryFees": 118070100,
-      "turnoverPercent": 3.0
+      "turnoverPercent": 3.0,
+      "costPerTenThousand": 9,
+      "annualCostPercent": 0.08,
+      "navReturns": {
+        "1": 24.74,
+        "5": 8.94,
+        "10": 9.39
+      }
     },
     "us-iemg": {
       "period": "2026-08-31",
@@ -5377,7 +5398,14 @@
       "netAssets": 161196223495,
       "holdings": 2876,
       "advisoryFees": 121818222,
-      "turnoverPercent": 6.0
+      "turnoverPercent": 6.0,
+      "costPerTenThousand": 11,
+      "annualCostPercent": 0.09,
+      "navReturns": {
+        "1": 35.52,
+        "5": 8.07,
+        "10": 9.18
+      }
     },
     "us-itot": {
       "period": "2026-03-31",
@@ -5385,7 +5413,14 @@
       "netAssets": 79707061773,
       "holdings": 2494,
       "advisoryFees": 22495596,
-      "turnoverPercent": 3.0
+      "turnoverPercent": 3.0,
+      "costPerTenThousand": 3,
+      "annualCostPercent": 0.03,
+      "navReturns": {
+        "1": 18.1,
+        "5": 10.76,
+        "10": 13.64
+      }
     },
     "us-tlt": {
       "period": "2026-02-28",
@@ -5393,7 +5428,14 @@
       "netAssets": 45315446799,
       "holdings": 47,
       "advisoryFees": 72544941,
-      "turnoverPercent": 18.0
+      "turnoverPercent": 18.0,
+      "costPerTenThousand": 15,
+      "annualCostPercent": 0.15,
+      "navReturns": {
+        "1": 2.56,
+        "5": -5.76,
+        "10": -0.93
+      }
     },
     "us-efa": {
       "period": "2026-07-31",
@@ -5401,7 +5443,14 @@
       "netAssets": 77978126056,
       "holdings": 679,
       "advisoryFees": 216782704,
-      "turnoverPercent": 4.0
+      "turnoverPercent": 4.0,
+      "costPerTenThousand": 35,
+      "annualCostPercent": 0.31,
+      "navReturns": {
+        "1": 25.14,
+        "5": 9.26,
+        "10": 9.31
+      }
     },
     "us-eem": {
       "period": "2026-08-31",
@@ -5409,7 +5458,14 @@
       "netAssets": 31206660852,
       "holdings": 1192,
       "advisoryFees": 178032005,
-      "turnoverPercent": 12.0
+      "turnoverPercent": 12.0,
+      "costPerTenThousand": 83,
+      "annualCostPercent": 0.7,
+      "navReturns": {
+        "1": 37.5,
+        "5": 7.52,
+        "10": 8.58
+      }
     },
     "us-acwi": {
       "period": "2026-07-31",
@@ -5417,7 +5473,14 @@
       "netAssets": 32332112677,
       "holdings": 2240,
       "advisoryFees": 81534579,
-      "turnoverPercent": 4.0
+      "turnoverPercent": 4.0,
+      "costPerTenThousand": 33,
+      "annualCostPercent": 0.3,
+      "navReturns": {
+        "1": 22.17,
+        "5": 10.85,
+        "10": 12.41
+      }
     },
     "us-usmv": {
       "period": "2026-07-31",
@@ -5425,7 +5488,14 @@
       "netAssets": 23621568665,
       "holdings": 169,
       "advisoryFees": 34536257,
-      "turnoverPercent": 22.0
+      "turnoverPercent": 22.0,
+      "costPerTenThousand": 16,
+      "annualCostPercent": 0.15,
+      "navReturns": {
+        "1": 7.31,
+        "5": 6.88,
+        "10": 9.6
+      }
     },
     "us-qual": {
       "period": "2026-07-31",
@@ -5433,7 +5503,14 @@
       "netAssets": 46564431907,
       "holdings": 127,
       "advisoryFees": 74650969,
-      "turnoverPercent": 28.0
+      "turnoverPercent": 28.0,
+      "costPerTenThousand": 17,
+      "annualCostPercent": 0.15,
+      "navReturns": {
+        "1": 20.16,
+        "5": 11.12,
+        "10": 14.1
+      }
     },
     "us-shy": {
       "period": "2026-02-28",
@@ -5441,7 +5518,14 @@
       "netAssets": 25165843640,
       "holdings": 90,
       "advisoryFees": 35818400,
-      "turnoverPercent": 57.0
+      "turnoverPercent": 57.0,
+      "costPerTenThousand": 15,
+      "annualCostPercent": 0.15,
+      "navReturns": {
+        "1": 4.58,
+        "5": 1.79,
+        "10": 1.71
+      }
     },
     "us-ief": {
       "period": "2026-02-28",
@@ -5449,7 +5533,14 @@
       "netAssets": 48679653515,
       "holdings": 19,
       "advisoryFees": 58184607,
-      "turnoverPercent": 53.0
+      "turnoverPercent": 53.0,
+      "costPerTenThousand": 16,
+      "annualCostPercent": 0.15,
+      "navReturns": {
+        "1": 6.75,
+        "5": -0.68,
+        "10": 1.01
+      }
     },
     "us-voo": {
       "period": "2026-09-30",
@@ -5458,7 +5549,12 @@
       "netAssets": 1032260000000.0,
       "holdings": 505,
       "expenseRatio": 0.03,
-      "turnoverPercent": 2.4
+      "turnoverPercent": 2.4,
+      "navReturns": {
+        "1": 15.7,
+        "5": 13.75,
+        "10": 15.29
+      }
     },
     "us-vxus": {
       "period": "2026-09-30",
@@ -5467,7 +5563,12 @@
       "netAssets": 163231000000.0,
       "holdings": 8901,
       "expenseRatio": 0.05,
-      "turnoverPercent": 4.4
+      "turnoverPercent": 4.4,
+      "navReturns": {
+        "1": 18.49,
+        "5": 9.35,
+        "10": 9.2
+      }
     },
     "us-bnd": {
       "period": "2026-09-30",
@@ -5476,7 +5577,12 @@
       "netAssets": 161442000000.0,
       "holdings": 11434,
       "expenseRatio": 0.03,
-      "turnoverPercent": 37.6
+      "turnoverPercent": 37.6,
+      "navReturns": {
+        "1": -1.82,
+        "5": -0.64,
+        "10": 1.13
+      }
     },
     "us-vea": {
       "period": "2026-09-30",
@@ -5485,7 +5591,12 @@
       "netAssets": 231615000000.0,
       "holdings": 3903,
       "expenseRatio": 0.03,
-      "turnoverPercent": 4.1
+      "turnoverPercent": 4.1,
+      "navReturns": {
+        "1": 20.77,
+        "5": 10.32,
+        "10": 9.76
+      }
     },
     "us-vwo": {
       "period": "2026-09-30",
@@ -5494,7 +5605,12 @@
       "netAssets": 125416000000.0,
       "holdings": 6507,
       "expenseRatio": 0.06,
-      "turnoverPercent": 5.9
+      "turnoverPercent": 5.9,
+      "navReturns": {
+        "1": 12.54,
+        "5": 6.62,
+        "10": 7.66
+      }
     },
     "us-vig": {
       "period": "2026-09-30",
@@ -5503,7 +5619,12 @@
       "netAssets": 109120000000.0,
       "holdings": 333,
       "expenseRatio": 0.04,
-      "turnoverPercent": 8.2
+      "turnoverPercent": 8.2,
+      "navReturns": {
+        "1": 9.77,
+        "5": 10.72,
+        "10": 12.86
+      }
     },
     "us-vym": {
       "period": "2026-09-30",
@@ -5512,7 +5633,12 @@
       "netAssets": 78948000000.0,
       "holdings": 593,
       "expenseRatio": 0.04,
-      "turnoverPercent": 11.3
+      "turnoverPercent": 11.3,
+      "navReturns": {
+        "1": 12.72,
+        "5": 11.63,
+        "10": 11.28
+      }
     },
     "us-vt": {
       "period": "2026-09-30",
@@ -5521,7 +5647,12 @@
       "netAssets": 81752000000.0,
       "holdings": 10185,
       "expenseRatio": 0.06,
-      "turnoverPercent": 3.4
+      "turnoverPercent": 3.4,
+      "navReturns": {
+        "1": 16.32,
+        "5": 11.34,
+        "10": 12.32
+      }
     },
     "us-vti": {
       "period": "2026-09-30",
@@ -5530,7 +5661,12 @@
       "netAssets": 689219000000.0,
       "holdings": 3519,
       "expenseRatio": 0.03,
-      "turnoverPercent": 2.6
+      "turnoverPercent": 2.6,
+      "navReturns": {
+        "1": 15.33,
+        "5": 12.56,
+        "10": 14.7
+      }
     },
     "us-agg": {
       "period": "2026-09-30",
@@ -5538,7 +5674,12 @@
       "kind": "fact-sheet",
       "netAssets": 135651660000.0,
       "holdings": 13375,
-      "expenseRatio": 0.03
+      "expenseRatio": 0.03,
+      "navReturns": {
+        "1": -1.87,
+        "5": -0.64,
+        "10": 1.11
+      }
     },
     "us-ijh": {
       "period": "2026-09-30",
@@ -5546,7 +5687,12 @@
       "kind": "fact-sheet",
       "netAssets": 120931420000.0,
       "holdings": 408,
-      "expenseRatio": 0.05
+      "expenseRatio": 0.05,
+      "navReturns": {
+        "1": 11.66,
+        "5": 7.99,
+        "10": 10.42
+      }
     },
     "us-ijr": {
       "period": "2026-09-30",
@@ -5554,7 +5700,12 @@
       "kind": "fact-sheet",
       "netAssets": 102559450000.0,
       "holdings": 643,
-      "expenseRatio": 0.06
+      "expenseRatio": 0.06,
+      "navReturns": {
+        "1": 15.95,
+        "5": 6.15,
+        "10": 9.78
+      }
     },
     "us-hyg": {
       "period": "2026-09-30",
@@ -5562,7 +5713,12 @@
       "kind": "fact-sheet",
       "netAssets": 16778800000.0,
       "holdings": 1336,
-      "expenseRatio": 0.49
+      "expenseRatio": 0.49,
+      "navReturns": {
+        "1": 1.08,
+        "5": 3.17,
+        "10": 4.24
+      }
     },
     "us-lqd": {
       "period": "2026-09-30",
@@ -5570,7 +5726,12 @@
       "kind": "fact-sheet",
       "netAssets": 28273210000.0,
       "holdings": 3155,
-      "expenseRatio": 0.14
+      "expenseRatio": 0.14,
+      "navReturns": {
+        "1": -3.97,
+        "5": -1.3,
+        "10": 1.74
+      }
     },
     "us-spy": {
       "period": "2026-09-30",
@@ -5578,7 +5739,12 @@
       "netAssets": 815962265440,
       "expenseRatio": 0.09,
       "turnoverPercent": 3,
-      "kind": "sec-report"
+      "kind": "sec-report",
+      "navReturns": {
+        "1": 15.6,
+        "5": 13.65,
+        "10": 15.18
+      }
     },
     "us-qqq": {
       "period": "2026-09-30",
@@ -5588,7 +5754,12 @@
       "advisoryFees": 621445995,
       "expenseRatio": 0.19,
       "turnoverPercent": 16,
-      "kind": "sec-report"
+      "kind": "sec-report",
+      "navReturns": {
+        "1": 23.74,
+        "5": 16.33,
+        "10": 20.91
+      }
     },
     "us-dia": {
       "period": "2026-10-31",
@@ -5596,14 +5767,22 @@
       "netAssets": 44876983718,
       "expenseRatio": 0.16,
       "turnoverPercent": 7,
-      "kind": "sec-report"
+      "kind": "sec-report",
+      "navReturns": {
+        "1": 10.28,
+        "5": 9.49,
+        "10": 13.2
+      }
     },
     "us-gld": {
       "period": "2026-09-30",
       "source": "https://www.sec.gov/Archives/edgar/data/1222333/000143774926038190/gld20260930_10k.htm",
       "netAssets": 141702408000,
       "expenseRatio": 0.4,
-      "kind": "sec-report"
+      "kind": "sec-report",
+      "navReturns": {
+        "1": 8.74
+      }
     },
     "us-schd": {
       "period": "2026-08-31",
@@ -5613,7 +5792,12 @@
       "advisoryFees": 50454583,
       "expenseRatio": 0.06,
       "turnoverPercent": 40,
-      "kind": "sec-report"
+      "kind": "sec-report",
+      "navReturns": {
+        "1": 29.45,
+        "5": 10.01,
+        "10": 13.17
+      }
     }
   },
   "quarterly": {
