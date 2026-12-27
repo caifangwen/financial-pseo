@@ -114,7 +114,7 @@
         {
           "end": "2025-09-27",
           "filed": "2026-11-03",
-          "value": 12715000000.0,
+          "value": 12715000000,
           "accession": "0000320193-26-000026",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
@@ -124,7 +124,7 @@
         {
           "end": "2025-09-27",
           "filed": "2026-11-03",
-          "value": 35934000000.0,
+          "value": 35934000000,
           "accession": "0000320193-26-000026",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "CashAndCashEquivalentsAtCarryingValue"
@@ -160,7 +160,7 @@
         {
           "end": "2025-06-30",
           "filed": "2026-07-29",
-          "value": 281724000000.0,
+          "value": 281724000000,
           "accession": "0001193125-26-323660",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
@@ -207,7 +207,7 @@
         {
           "end": "2025-06-30",
           "filed": "2026-07-29",
-          "value": 101832000000.0,
+          "value": 101832000000,
           "accession": "0001193125-26-323660",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -217,7 +217,7 @@
         {
           "end": "2025-06-30",
           "filed": "2026-07-29",
-          "value": 136162000000.0,
+          "value": 136162000000,
           "accession": "0001193125-26-323660",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -227,7 +227,7 @@
         {
           "end": "2025-06-30",
           "filed": "2026-07-29",
-          "value": 343479000000.0,
+          "value": 343479000000,
           "accession": "0001193125-26-323660",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "StockholdersEquity"
@@ -237,7 +237,7 @@
         {
           "end": "2025-06-30",
           "filed": "2026-07-29",
-          "value": 619003000000.0,
+          "value": 619003000000,
           "accession": "0001193125-26-323660",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Assets"
@@ -247,10 +247,40 @@
         {
           "end": "2025-06-30",
           "filed": "2026-07-29",
-          "value": 275524000000.0,
+          "value": 275524000000,
           "accession": "0001193125-26-323660",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Liabilities"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "value": 64551000000.0,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "cash": [
+        {
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "value": 30242000000.0,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "CashAndCashEquivalentsAtCarryingValue"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "value": 13.64,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -307,7 +337,7 @@
         {
           "end": "2025-01-26",
           "filed": "2026-02-25",
-          "value": 64089000000.0,
+          "value": 64089000000,
           "accession": "0001045810-26-000021",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -317,7 +347,7 @@
         {
           "end": "2025-01-26",
           "filed": "2026-02-25",
-          "value": 79327000000.0,
+          "value": 79327000000,
           "accession": "0001045810-26-000021",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "StockholdersEquity"
@@ -327,7 +357,7 @@
         {
           "end": "2025-01-26",
           "filed": "2026-02-25",
-          "value": 111601000000.0,
+          "value": 111601000000,
           "accession": "0001045810-26-000021",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Assets"
@@ -337,10 +367,40 @@
         {
           "end": "2025-01-26",
           "filed": "2026-02-25",
-          "value": 32274000000.0,
+          "value": 32274000000,
           "accession": "0001045810-26-000021",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Liabilities"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 3236000000.0,
+          "accession": "0001045810-26-000021",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquireProductiveAssets"
+        }
+      ],
+      "cash": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 8589000000.0,
+          "accession": "0001045810-26-000021",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "CashAndCashEquivalentsAtCarryingValue"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 2.94,
+          "accession": "0001045810-26-000021",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -418,10 +478,30 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-05",
-          "value": 164713000000.0,
+          "value": 164713000000,
           "accession": "0001652044-26-000018",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-05",
+          "value": 91447000000.0,
+          "accession": "0001652044-26-000018",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-05",
+          "value": 10.81,
+          "accession": "0001652044-26-000018",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -499,10 +579,30 @@
         {
           "end": "2025-12-31",
           "filed": "2026-01-29",
-          "value": 115800000000.0,
+          "value": 115800000000,
           "accession": "0001628280-26-003942",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 69691000000.0,
+          "accession": "0001628280-26-003942",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 23.49,
+          "accession": "0001628280-26-003942",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -559,10 +659,30 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-06",
-          "value": 139514000000.0,
+          "value": 139514000000,
           "accession": "0001018724-26-000004",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-06",
+          "value": 131819000000.0,
+          "accession": "0001018724-26-000004",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquireProductiveAssets"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-06",
+          "value": 7.17,
+          "accession": "0001018724-26-000004",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -601,7 +721,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-04",
-          "value": 974000000.0,
+          "value": 974000000,
           "accession": "0000002488-26-000018",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
@@ -643,7 +763,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-13",
-          "value": 2821000000.0,
+          "value": 2821000000,
           "accession": "0000018230-26-000008",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
@@ -737,7 +857,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-20",
-          "value": 2112000000.0,
+          "value": 2112000000,
           "accession": "0001628280-26-010047",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
@@ -789,7 +909,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-18",
-          "value": 28358000000.0,
+          "value": 28358000000,
           "accession": "0000034088-26-000045",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
@@ -925,7 +1045,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-03",
-          "value": 4415000000.0,
+          "value": 4415000000,
           "accession": "0000077476-26-000007",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquireProductiveAssets"
@@ -935,7 +1055,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-03",
-          "value": 6.0,
+          "value": 6,
           "accession": "0000077476-26-000007",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "EarningsPerShareDiluted"
@@ -977,7 +1097,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-24",
-          "value": 17347000000.0,
+          "value": 17347000000,
           "accession": "0000093410-26-000078",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquireProductiveAssets"
@@ -1049,7 +1169,7 @@
         {
           "end": "2025-01-31",
           "filed": "2026-03-13",
-          "value": 23783000000.0,
+          "value": 23783000000,
           "accession": "0000104169-26-000055",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
@@ -1059,7 +1179,7 @@
         {
           "end": "2025-01-31",
           "filed": "2026-03-13",
-          "value": 9037000000.0,
+          "value": 9037000000,
           "accession": "0000104169-26-000055",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "CashAndCashEquivalentsAtCarryingValue"
@@ -1111,7 +1231,7 @@
         {
           "end": "2025-12-28",
           "filed": "2026-02-11",
-          "value": 4832000000.0,
+          "value": 4832000000,
           "accession": "0000200406-26-000016",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
@@ -1163,7 +1283,7 @@
         {
           "end": "2026-02-01",
           "filed": "2026-03-18",
-          "value": 3679000000.0,
+          "value": 3679000000,
           "accession": "0001628280-26-019436",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "PaymentsToAcquireProductiveAssets"
@@ -1185,7 +1305,7 @@
         {
           "end": "2025-08-31",
           "filed": "2026-10-07",
-          "value": 8099000000.0,
+          "value": 8099000000,
           "accession": "0000909832-26-000093",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -1195,7 +1315,7 @@
         {
           "end": "2025-08-31",
           "filed": "2026-10-07",
-          "value": 13335000000.0,
+          "value": 13335000000,
           "accession": "0000909832-26-000093",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -1205,7 +1325,7 @@
         {
           "end": "2025-08-31",
           "filed": "2025-10-08",
-          "value": 275235000000.0,
+          "value": 275235000000,
           "accession": "0000909832-25-000101",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -1215,7 +1335,7 @@
         {
           "end": "2025-08-31",
           "filed": "2026-10-07",
-          "value": 29164000000.0,
+          "value": 29164000000,
           "accession": "0000909832-26-000093",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "StockholdersEquity"
@@ -1225,7 +1345,7 @@
         {
           "end": "2025-08-31",
           "filed": "2026-10-07",
-          "value": 77099000000.0,
+          "value": 77099000000,
           "accession": "0000909832-26-000093",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Assets"
@@ -1235,10 +1355,40 @@
         {
           "end": "2025-08-31",
           "filed": "2026-10-07",
-          "value": 47935000000.0,
+          "value": 47935000000,
           "accession": "0000909832-26-000093",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Liabilities"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-08-31",
+          "filed": "2026-10-07",
+          "value": 5498000000.0,
+          "accession": "0000909832-26-000093",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "cash": [
+        {
+          "end": "2025-08-31",
+          "filed": "2026-10-07",
+          "value": 14161000000.0,
+          "accession": "0000909832-26-000093",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "CashAndCashEquivalentsAtCarryingValue"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-08-31",
+          "filed": "2026-10-07",
+          "value": 18.21,
+          "accession": "0000909832-26-000093",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -1247,7 +1397,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-01-23",
-          "value": 10981201000.0,
+          "value": 10981201000,
           "accession": "0001065280-26-000034",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -1257,7 +1407,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-01-23",
-          "value": 10149273000.0,
+          "value": 10149273000,
           "accession": "0001065280-26-000034",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -1267,10 +1417,30 @@
         {
           "end": "2025-12-31",
           "filed": "2026-01-23",
-          "value": 45183036000.0,
+          "value": 45183036000,
           "accession": "0001065280-26-000034",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-23",
+          "value": 688220000.0,
+          "accession": "0001065280-26-000034",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-23",
+          "value": 2.53,
+          "accession": "0001065280-26-000034",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -1279,7 +1449,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-11",
-          "value": 17648000000.0,
+          "value": 17648000000,
           "accession": "0001141391-26-000013",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -1289,10 +1459,30 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-11",
-          "value": 32791000000.0,
+          "value": 32791000000,
           "accession": "0001141391-26-000013",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-11",
+          "value": 489000000.0,
+          "accession": "0001141391-26-000013",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-11",
+          "value": 16.52,
+          "accession": "0001141391-26-000013",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -1301,7 +1491,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-01-29",
-          "value": 3794000000.0,
+          "value": 3794000000,
           "accession": "0001628280-26-003952",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -1311,7 +1501,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-01-29",
-          "value": 14747000000.0,
+          "value": 14747000000,
           "accession": "0001628280-26-003952",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -1321,10 +1511,30 @@
         {
           "end": "2025-12-31",
           "filed": "2026-01-29",
-          "value": 94827000000.0,
+          "value": 94827000000,
           "accession": "0001628280-26-003952",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 8527000000.0,
+          "accession": "0001628280-26-003952",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 1.08,
+          "accession": "0001628280-26-003952",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -1333,7 +1543,7 @@
         {
           "end": "2025-05-31",
           "filed": "2026-06-22",
-          "value": 12443000000.0,
+          "value": 12443000000,
           "accession": "0001193125-26-277521",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -1343,7 +1553,7 @@
         {
           "end": "2025-05-31",
           "filed": "2026-06-22",
-          "value": 20821000000.0,
+          "value": 20821000000,
           "accession": "0001193125-26-277521",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -1353,7 +1563,7 @@
         {
           "end": "2025-05-31",
           "filed": "2026-06-22",
-          "value": 57399000000.0,
+          "value": 57399000000,
           "accession": "0001193125-26-277521",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -1363,7 +1573,7 @@
         {
           "end": "2025-05-31",
           "filed": "2026-06-22",
-          "value": 20451000000.0,
+          "value": 20451000000,
           "accession": "0001193125-26-277521",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "StockholdersEquity"
@@ -1373,10 +1583,40 @@
         {
           "end": "2025-05-31",
           "filed": "2026-06-22",
-          "value": 168361000000.0,
+          "value": 168361000000,
           "accession": "0001193125-26-277521",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Assets"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-05-31",
+          "filed": "2026-06-22",
+          "value": 21215000000.0,
+          "accession": "0001193125-26-277521",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "cash": [
+        {
+          "end": "2025-05-31",
+          "filed": "2026-06-22",
+          "value": 10786000000.0,
+          "accession": "0001193125-26-277521",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "CashAndCashEquivalentsAtCarryingValue"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-05-31",
+          "filed": "2026-06-22",
+          "value": 4.34,
+          "accession": "0001193125-26-277521",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     },
@@ -1385,7 +1625,7 @@
         {
           "end": "2025-09-30",
           "filed": "2026-11-05",
-          "value": 20058000000.0,
+          "value": 20058000000,
           "accession": "0001403161-26-000134",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -1395,7 +1635,7 @@
         {
           "end": "2025-09-30",
           "filed": "2026-11-05",
-          "value": 23059000000.0,
+          "value": 23059000000,
           "accession": "0001403161-26-000134",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -1405,7 +1645,7 @@
         {
           "end": "2025-09-30",
           "filed": "2026-11-05",
-          "value": 40000000000.0,
+          "value": 40000000000,
           "accession": "0001403161-26-000134",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
@@ -1415,7 +1655,7 @@
         {
           "end": "2025-09-30",
           "filed": "2026-11-05",
-          "value": 99627000000.0,
+          "value": 99627000000,
           "accession": "0001403161-26-000134",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Assets"
@@ -1425,10 +1665,30 @@
         {
           "end": "2025-09-30",
           "filed": "2026-11-05",
-          "value": 61718000000.0,
+          "value": 61718000000,
           "accession": "0001403161-26-000134",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Liabilities"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "value": 1482000000.0,
+          "accession": "0001403161-26-000134",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquireProductiveAssets"
+        }
+      ],
+      "cash": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "value": 17164000000.0,
+          "accession": "0001403161-26-000134",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "CashAndCashEquivalentsAtCarryingValue"
         }
       ]
     },
@@ -1437,7 +1697,7 @@
         {
           "end": "2025-11-02",
           "filed": "2025-12-18",
-          "value": 27537000000.0,
+          "value": 27537000000,
           "accession": "0001730168-25-000121",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -1447,10 +1707,30 @@
         {
           "end": "2025-11-02",
           "filed": "2025-12-18",
-          "value": 63887000000.0,
+          "value": 63887000000,
           "accession": "0001730168-25-000121",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+        }
+      ],
+      "capex": [
+        {
+          "end": "2025-11-02",
+          "filed": "2025-12-18",
+          "value": 623000000.0,
+          "accession": "0001730168-25-000121",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2025-11-02",
+          "filed": "2025-12-18",
+          "value": 4.77,
+          "accession": "0001730168-25-000121",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "EarningsPerShareDiluted"
         }
       ]
     }
@@ -1542,7 +1822,7 @@
   },
   "quarterly": {},
   "refreshStatus": {
-    "attemptedAt": "2026-12-27T12:02:08.843Z",
+    "attemptedAt": "2026-12-27T15:24:20.692Z",
     "fx": true,
     "stockReports": 0,
     "stockFailures": 25
