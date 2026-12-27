@@ -289,3 +289,18 @@ if(valuation){
   valuation.addEventListener('input',updateMultiples);
   updateMultiples();
 }
+
+const coverage=document.querySelector('#coverage-ledger');
+if(coverage){
+  const rows=[...coverage.querySelectorAll('tbody tr')];
+  coverage.addEventListener('input',()=>{
+    const search=coverage.querySelector('#coverage-query').value.trim().toLowerCase();
+    const type=coverage.querySelector('#coverage-type').value;
+    let count=0;
+    for(const row of rows){
+      row.hidden=!!(type&&row.dataset.type!==type)||!row.dataset.match.toLowerCase().includes(search);
+      if(!row.hidden)count++;
+    }
+    coverage.querySelector('#coverage-total').textContent=count?count+(count===1?' security':' securities'):'No matches';
+  });
+}

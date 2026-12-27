@@ -1,7 +1,7 @@
 import {seriesChart} from './series-chart.mjs';
-import {maturities} from './treasury.mjs';
+import {maturities,treasuryLatest} from './treasury.mjs';
 import { securities, currencies, widgetSymbol, metrics } from '../data/catalog.mjs';
-import { stockPath, records, fundReport, snapshot } from './model.mjs';
+import { stockPath, records, fundReport, snapshot, pairHistory } from './model.mjs';
 import { ratioDefinitions, ratios } from './research.mjs';
 
 const escape = value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -92,18 +92,19 @@ export function fxHistoryView(a,b,history){
 export function dataStatus(pages){
   const count=kind=>[...pages.values()].filter(p=>p.kind===kind).length;
   const status=snapshot.refreshStatus??{};
+  const fxDates=pairHistory(currencies[0],currencies[1]);
   const items=[
     ['TradingView','Market prices and charts','Provider-hosted','Updates on provider schedule'],
-    ['SEC Company Facts','Annual and quarterly filings',status.stockFailures?'Source access limited':'Refresh enabled',status.attemptedAt??'Pending'],
+    ['SEC Company Facts','Direct API check',status.attemptedAt?status.stockReports+' refreshed · '+status.stockFailures+' failed · '+(status.stockSkipped??0)+' skipped':'Pending',status.attemptedAt??'Pending'],
     ['Quarterly reports','SEC mirror and issuer releases',count('quarterly')+' company pages','Daily check for new mirror revisions and Microsoft releases'],
     ['Cash dividends','SEC declarations, cash paid and issuer schedules', [...pages.values()].filter(p=>p.kind==='dividends'&&p.indexable).length+' company pages','Microsoft workbook checked daily · Apple manually verified'],
     ['RowShelf / SEC','Dated annual filing sample',count('financials')+' company pages','FY2025 sample and verified disclosures'],
     ['Fund issuers / SEC','Annual reports and fact sheets',count('fund-report')+' ETF reports','Latest verified reporting date per fund; SEC filing snapshots manually verified when direct access is unavailable'],
     ['Frankfurter','FX reference rates',snapshot.fx?'Available':'Pending',snapshot.fx?.date??'—'],
-    ['Frankfurter','Historical FX',count('fx-history')+' pair histories','Daily reference dates'],
-    ['U.S. Treasury','Par yield curve',count('treasury-rate')+' maturity histories','Official daily observations']
+    ['Frankfurter','Historical FX',count('fx-history')+' pair histories',fxDates.length+' dates through '+(fxDates.at(-1)?.date??'—')],
+    ['U.S. Treasury','Par yield curve',count('treasury-rate')+' maturity histories','Latest curve '+(treasuryLatest()?.[0]??'—')]
   ];
-  return '<section class="panel"><div class="table-wrap"><table><thead><tr><th>Source</th><th>Data</th><th>Coverage</th><th>Freshness</th></tr></thead><tbody>'+items.map(item=>'<tr>'+item.map(x=>'<td>'+escape(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="muted">Reports are dated and retained after source failures. Provider-hosted prices and current estimates can differ from the saved annual observations.</p></section>';
+  return '<section class="panel"><div class="table-wrap"><table><thead><tr><th>Source</th><th>Data</th><th>Coverage</th><th>Freshness</th></tr></thead><tbody>'+items.map(item=>'<tr>'+item.map(x=>'<td>'+escape(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="muted">Reports are dated and retained after source failures. Provider-hosted prices and current estimates can differ from the saved annual observations.</p></section>'+coverageLedger(pages);
 }
 
 export function treasuryView(page,pages){
@@ -117,4 +118,34 @@ export function treasuryView(page,pages){
   const history=page.data.history;
   const first=history[0],last=history.at(-1);
   return '<section class="panel"><div class="fx-summary"><strong>'+last.value.toFixed(2)+'%</strong><span>'+last.date+'</span><span class="'+(last.value>=first.value?'positive':'negative')+'">'+((last.value-first.value)*100).toFixed(0)+' bp change over period</span></div>'+seriesChart(history,{unit:'percent',label:'Historical Treasury yield chart'})+''+source+'</section><section class="panel"><h2>Daily yields</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Yield</th></tr></thead><tbody>'+history.slice().reverse().map(r=>'<tr><td>'+r.date+'</td><td>'+r.value.toFixed(2)+'%</td></tr>').join('')+'</tbody></table></div>'+anchor('/treasury/','View all maturities')+'</section>';
+}
+
+function coverageLedger(pages){
+  const entries=securities.map(s=>{
+    const path=stockPath(s);
+    const fund=fundReport(s);
+    const quarters=metrics.map(metric=>records(s,metric,'quarterly'));
+    const periods=new Set(quarters.flat().map(r=>r.end));
+    const latest=[...periods].sort().at(-1);
+    const missing=metrics.filter((_,index)=>!quarters[index].some(r=>r.end===latest));
+    const annual=metrics.flatMap(metric=>records(s,metric)).map(r=>r.end).sort().at(-1);
+    const div=pages.get(path+'dividends/');
+    const report=fund?.period??annual;
+    const dividend=div?.data.events?.length?'Schedule':div?.indexable?'Fiscal totals':'—';
+    const detail=latest?'<details><summary>'+(metrics.length-missing.length)+' / '+metrics.length+'</summary>'+
+      (missing.length?'Missing '+missing.map(m=>escape(m.name)).join(', '):'All tracked items available')+'</details>':'—';
+    const cells=[anchor(path,s.symbol),fund?'ETF':'Stock',
+      report?anchor(path+(fund?'fund-report/':'financials/'),report):'—',
+      latest?anchor(path+'quarterly/',latest):'—',latest?periods.size:'—',detail,
+      div?.indexable?anchor(div.path,dividend):'—'];
+    return {latest:latest??report,html:'<tr data-type="'+s.type+'" data-match="'+escape(s.symbol+' '+s.name)+'"><td>'+cells.join('</td><td>')+'</td></tr>'};
+  }).sort((a,b)=>(a.latest??'').localeCompare(b.latest??''));
+  return `<section class="panel" id="coverage-ledger"><h2>Report coverage by security</h2>
+    <p>Sorted by latest quarter or fund report, oldest first. Dates refer to the end of each reporting period. Select the metric count to see gaps in the latest quarter.</p>
+    <div class="screener-controls"><label>Find a security<input type="search" id="coverage-query" placeholder="Ticker or name"></label>
+    <label>Asset class<select id="coverage-type"><option value="">All securities</option><option value="stocks">Stocks</option><option value="etfs">ETFs</option></select></label>
+    <p id="coverage-total" role="status">${entries.length} securities</p></div>
+    <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Type</th><th>Annual / fund report</th><th>Latest quarter</th><th>Quarters</th><th>Metrics</th><th>Dividends</th></tr></thead>
+    <tbody>${entries.map(r=>r.html).join('')}</tbody></table></div>
+    <p class="muted">Fiscal totals cover declarations or payments by reporting period. Schedules include specific payable dates. A dash indicates unavailable or inapplicable data.</p></section>`;
 }

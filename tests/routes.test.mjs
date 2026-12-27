@@ -160,3 +160,13 @@ test('valuation inputs use matching fiscal periods and separate missing data fro
     if(s.symbol==='AMZN')assert.ok(history.every(r=>r.end.endsWith('-12-31')));
   }
 });
+test('report coverage ledger lists every security and dated source ranges',async()=>{
+  const {securities}=await import('../data/catalog.mjs');
+  const html=render(pages.get('/data-status/'),pages,origin);
+  for(const type of ['stocks','etfs']){
+    const count=securities.filter(s=>s.type===type).length;
+    assert.equal(html.split('<tr data-type="'+type+'"').length-1,count);
+  }
+  assert.match(html,/dates through \d{4}-\d{2}-\d{2}/);
+  assert.match(html,/Latest curve \d{4}-\d{2}-\d{2}/);
+});
