@@ -5,7 +5,8 @@ export const snapshot = JSON.parse(readFileSync(new URL('../data/snapshot.json',
 export const stockPath = s => '/'+s.type+'/'+slug(s)+'/';
 export const currencyPath = c => '/currencies/'+c.code.toLowerCase()+'/';
 export const pairPath = (a,b) => '/convert/'+a.code.toLowerCase()+'-to-'+b.code.toLowerCase()+'/';
-export const records = (s,m) => (snapshot.financials[s.id]?.[m.id] ?? []).filter(r=>Number.isFinite(r.value)&&r.end&&r.filed).sort((a,b)=>a.end.localeCompare(b.end));
+export const records = (s,m,period='financials') => (snapshot[period]?.[s.id]?.[m.id] ?? []).filter(r=>Number.isFinite(r.value)&&r.end&&r.filed).sort((a,b)=>a.end.localeCompare(b.end));
+export const fundReport = s => snapshot.fundReports?.[s.id];
 export function rate(a,b) {
   const rates=snapshot.fx?.rates;
   if(!rates || !snapshot.fx.date || !Number.isFinite(rates[a.code]) || !Number.isFinite(rates[b.code]) || rates[a.code]<=0 || rates[b.code]<=0) return null;
@@ -23,6 +24,12 @@ export function registry() {
     for(const s of securities.filter(s=>s.type===type)) {
       add(stockPath(s),'entity',s.symbol+' — '+s.name,s.description,{s});
       const available=metrics.filter(m=>records(s,m).length);
+      if(s.type==='etfs'){
+        const report=fundReport(s);
+        if(report) add(stockPath(s)+'fund-report/','fund-report',s.symbol+' annual fund report','Net assets and portfolio statistics from '+s.name+' annual shareholder report.',{s,report},true,report.period);
+      }
+      const quarterly=metrics.filter(m=>records(s,m,'quarterly').length);
+      if(quarterly.length) add(stockPath(s)+'quarterly/','quarterly',s.symbol+' quarterly financials','Quarterly SEC financial observations for '+s.name,{s,available:quarterly},true,quarterly.flatMap(m=>records(s,m,'quarterly')).map(r=>r.filed).sort().at(-1));
       if(available.length) {
         const lastmod=available.flatMap(m=>records(s,m).map(r=>r.filed)).sort().at(-1);
         add(stockPath(s)+'financials/','financials',s.symbol+' financial statements','Annual financial data for '+s.name,{s,available},true,lastmod);
@@ -49,7 +56,7 @@ export function registry() {
   add('/compare/','comparisons','Compare securities','Explore side-by-side company and ETF profiles.');
   for(const type of ['stocks','etfs']) {
     const list=securities.filter(s=>s.type===type).sort((a,b)=>slug(a).localeCompare(slug(b)));
-    list.forEach((a,i)=>list.slice(i+1).forEach(b=>add('/compare/'+slug(a)+'-vs-'+slug(b)+'/','comparison',a.symbol+' vs '+b.symbol,'Compare '+a.name+' and '+b.name+' by listing and business profile.',{a,b})));
+    list.forEach((a,i)=>list.slice(i+1).filter(b=>a.sector===b.sector||(['AAPL','MSFT','NVDA','JPM','V','SPY','QQQ'].includes(a.symbol)&&['AAPL','MSFT','NVDA','JPM','V','SPY','QQQ'].includes(b.symbol))).forEach(b=>add('/compare/'+slug(a)+'-vs-'+slug(b)+'/','comparison',a.symbol+' vs '+b.symbol,'Compare '+a.name+' and '+b.name+' by listing and business profile.',{a,b})));
   }
   add('/mortgages/','mortgages','Mortgage research','Compare repayment structures and loan scenarios.');
   for(const facet of facets) add('/mortgages/'+facet.id+'/','facet',facet.title,facet.description,{facet});

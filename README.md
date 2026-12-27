@@ -44,10 +44,31 @@ npm run build
 
 Frankfurter supplies dated reference rates. SEC Company Facts supplies annual USD statements where the API is accessible. The source snapshot is updated atomically and prior records remain available when requests fail. The refresh exits with a nonzero status on errors.
 
-Initial coverage includes seven stock/ETF identities, eight currencies, 56 directed conversion pairs and manually verified annual financial observations from Apple and Microsoft published annual reports. SEC API access returned HTTP 403 during development, so other financial datasets are not populated. Apple and Microsoft sources are linked on their metric pages. Data are dated research snapshots, not live quotes. No fabricated prices or rates are generated.
+Initial structured-data coverage includes verified annual financial observations from six public companies and six ETF shareholder reports, eight currencies and 56 directed conversion pairs. SEC API access returned HTTP 403 from the local environment, so the last verified observations remain available until the scheduled SEC fetch succeeds. Source reports are linked on the relevant metric pages.
 
-The publishing registry creates financial sections only where observations exist, requires at least two annual observations for indexable metric detail pages, and omits noindex pages from sitemaps. Other sections include educational mortgage content and a calculator. Product-specific recommendations, live stock quotes, historical market prices, ETF holdings and provider offers require additional licensed data sources before publication.
+The publishing registry creates financial sections only where observations exist, requires at least two annual observations for indexable metric detail pages, and omits noindex pages from sitemaps. Other sections include educational mortgage content and a calculator. Market quotes and historical price charts are displayed through TradingView widgets. Structured OHLC history, individual ETF holdings, product-specific recommendations and provider offers require additional authorized sources.
 
 ## License
 
 MIT for the original application code. Source data is subject to the applicable data providers' terms.
+
+## Live deployment and automatic refresh
+
+Production: https://financial-pseo.pages.dev/
+
+The catalog covers 25 U.S. stocks and 16 ETFs. Each security has a TradingView
+symbol overview widget, which displays provider-hosted prices and charts. Quote
+latency depends on exchange licensing and is indicated by the provider. Market
+data are not copied into the public data repository.
+
+The automated refresh runs daily at 03:23 UTC using GitHub Actions, plus manual
+dispatch. It reads SEC Company Facts for annual and individual-quarter figures,
+Frankfurter for exchange rates, and official iShares annual shareholder PDFs for
+fund-specific net assets, holdings, advisory fees and turnover. Install
+`requirements.txt` and run `python src/refresh-etfs.py` to refresh ETF data locally.
+Only successfully parsed observations are merged. Scanned reports may require
+manual verification; fund pages link directly to their issuer.
+
+The workflow validates and commits refreshed snapshots. Pages deployment uses
+a configured repository deployment secret if available, otherwise an
+authenticated local deployment timer can publish the validated commit.

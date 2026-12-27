@@ -141,6 +141,248 @@
           "source": "https://www.microsoft.com/investor/reports/ar25/"
         }
       ]
+    },
+    "us-nvidia": {
+      "revenue": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 130497000000,
+          "accession": "0001045810-26-000021",
+          "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+        },
+        {
+          "end": "2026-01-25",
+          "filed": "2026-02-25",
+          "value": 215938000000,
+          "accession": "0001045810-26-000021",
+          "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+        }
+      ],
+      "operating-income": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 81453000000,
+          "accession": "0001045810-26-000021",
+          "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+        },
+        {
+          "end": "2026-01-25",
+          "filed": "2026-02-25",
+          "value": 130387000000,
+          "accession": "0001045810-26-000021",
+          "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+        }
+      ],
+      "net-income": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 72880000000,
+          "accession": "0001045810-26-000021",
+          "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+        },
+        {
+          "end": "2026-01-25",
+          "filed": "2026-02-25",
+          "value": 120067000000,
+          "accession": "0001045810-26-000021",
+          "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+        }
+      ]
+    },
+    "us-alphabet": {
+      "revenue": [
+        {
+          "end": "2023-12-31",
+          "filed": "2026-02-05",
+          "value": 307394000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "filed": "2026-02-05",
+          "value": 350018000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-05",
+          "value": 402836000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        }
+      ],
+      "operating-income": [
+        {
+          "end": "2023-12-31",
+          "filed": "2026-02-05",
+          "value": 84293000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "filed": "2026-02-05",
+          "value": 112390000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-05",
+          "value": 129039000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        }
+      ],
+      "net-income": [
+        {
+          "end": "2023-12-31",
+          "filed": "2026-02-05",
+          "value": 73795000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "filed": "2026-02-05",
+          "value": 100118000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-05",
+          "value": 132170000000,
+          "accession": "0001652044-26-000018",
+          "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        }
+      ]
+    },
+    "us-meta": {
+      "revenue": [
+        {
+          "end": "2023-12-31",
+          "filed": "2026-01-29",
+          "value": 134902000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "filed": "2026-01-29",
+          "value": 164501000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 200966000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        }
+      ],
+      "operating-income": [
+        {
+          "end": "2023-12-31",
+          "filed": "2026-01-29",
+          "value": 46751000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "filed": "2026-01-29",
+          "value": 69380000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 83276000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        }
+      ],
+      "net-income": [
+        {
+          "end": "2023-12-31",
+          "filed": "2026-01-29",
+          "value": 39098000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        },
+        {
+          "end": "2024-12-31",
+          "filed": "2026-01-29",
+          "value": 62360000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 60458000000,
+          "accession": "0001628280-26-003942",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        }
+      ]
+    },
+    "us-amazon": {
+      "revenue": [
+        {
+          "end": "2024-12-31",
+          "filed": "2026-02-06",
+          "value": 637959000000,
+          "accession": "0001018724-26-000004",
+          "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-06",
+          "value": 716924000000,
+          "accession": "0001018724-26-000004",
+          "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        }
+      ],
+      "operating-income": [
+        {
+          "end": "2024-12-31",
+          "filed": "2026-02-06",
+          "value": 68593000000,
+          "accession": "0001018724-26-000004",
+          "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-06",
+          "value": 79975000000,
+          "accession": "0001018724-26-000004",
+          "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        }
+      ],
+      "net-income": [
+        {
+          "end": "2024-12-31",
+          "filed": "2026-02-06",
+          "value": 59248000000,
+          "accession": "0001018724-26-000004",
+          "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-06",
+          "value": 77670000000,
+          "accession": "0001018724-26-000004",
+          "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        }
+      ]
     }
   },
   "fx": {
@@ -176,6 +418,56 @@
       "TRY": 55.1905,
       "USD": 1.0695,
       "ZAR": 18.9841
+    }
+  },
+  "fundReports": {
+    "us-ivv": {
+      "period": "2026-03-31",
+      "source": "https://www.ishares.com/us/literature/annual-report/ar-ivv-en.pdf",
+      "netAssets": 720151759493,
+      "holdings": 506,
+      "advisoryFees": 200972097,
+      "turnoverPercent": 3
+    },
+    "us-iwm": {
+      "period": "2026-03-31",
+      "source": "https://www.ishares.com/us/literature/annual-report/ar-iwm-en.pdf",
+      "netAssets": 71335924545,
+      "holdings": 1945,
+      "advisoryFees": 127933830,
+      "turnoverPercent": 18
+    },
+    "us-iefa": {
+      "period": "2026-07-31",
+      "source": "https://www.ishares.com/us/literature/annual-report/ar-iefa-en.pdf",
+      "netAssets": 190109120411,
+      "holdings": 2619,
+      "advisoryFees": 118070100,
+      "turnoverPercent": 3
+    },
+    "us-iemg": {
+      "period": "2026-08-31",
+      "source": "https://www.ishares.com/us/literature/annual-report/ar-iemg-en.pdf",
+      "netAssets": 161196223495,
+      "holdings": 2876,
+      "advisoryFees": 121818222,
+      "turnoverPercent": 6
+    },
+    "us-itot": {
+      "period": "2026-03-31",
+      "source": "https://www.ishares.com/us/literature/annual-report/ar-itot-en.pdf",
+      "netAssets": 79707061773,
+      "holdings": 2494,
+      "advisoryFees": 22495596,
+      "turnoverPercent": 3
+    },
+    "us-tlt": {
+      "period": "2026-02-28",
+      "source": "https://www.ishares.com/us/literature/annual-report/ar-tlt-en.pdf",
+      "netAssets": 45315446799,
+      "holdings": 47,
+      "advisoryFees": 72544941,
+      "turnoverPercent": 18
     }
   }
 }
