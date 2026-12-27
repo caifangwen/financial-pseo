@@ -1,3 +1,4 @@
+import {bulkSource} from './observations.mjs';
 import {seriesChart} from './series-chart.mjs';
 import {portalHeader,portalFooter,portalHome,securityNavigator,historyWidget,ratiosView,screener,toolsHome,investmentTool,marketDiscovery,statements,fxHistoryView,dataStatus,treasuryView} from './portal.mjs';
 import { securities, currencies, metrics, facets, slug, widgetSymbol } from '../data/catalog.mjs';
@@ -41,7 +42,7 @@ function content(page,pages) {
     case 'home': return portalHome(securityTable);
     case 'screener': return screener(type);
     case 'valuation': return panel('Market valuation & fundamentals',fundamentalsWidget(s))+panel('Reported earnings per share',(()=>{const eps=metrics.find(m=>m.id==='eps');const latest=records(s,eps).at(-1);return latest?'<p>Latest reported diluted EPS: <strong>'+money(latest.value)+'</strong> · '+h(latest.end)+'</p>'+link(stockPath(s)+'metrics/eps/','See reported EPS history'):'<p>Reported EPS is currently unavailable in the structured dataset.</p>';})());
-    case 'dividends': return dividendHistory(s,page.data.events)+panel('Dividend and financial data',fundamentalsWidget(s))+panel('Dividend income calculator',link('/tools/dividend-income/','Estimate dividend income')+'<p>Dividend distributions and yields vary with corporate declarations and market prices.</p>');
+    case 'dividends': return dividendHistory(s,page.data.events)+declaredDividends(s,page.data)+panel('Dividend and financial data',fundamentalsWidget(s))+panel('Dividend income calculator',link('/tools/dividend-income/','Estimate dividend income')+'<p>Dividend distributions and yields vary with corporate declarations and market prices.</p>');
     case 'forecast': return panel('Analyst research and earnings','<p>Review provider-hosted analyst estimates and reported earnings.</p>'+link('https://www.tradingview.com/symbols/'+widgetSymbol(s).replace(':','-')+'/forecast/','View analyst estimates on TradingView')+'<p>Forecasts are subject to revision.</p>')+investmentTool('earnings-scenario',(()=>{const latest=records(s,metrics.find(m=>m.id==='eps')).at(-1);return latest&&latest.value>=0?{eps:latest.value}:{};})());
     case 'history': return panel('Historical prices',historyWidget(s));
     case 'ratios': return ratiosView(s,page.data.calculated);
@@ -63,7 +64,7 @@ function content(page,pages) {
     case 'quarterly': return quarterlyView(s,available);
     case 'statement': return panel(page.data.statementTitle,statements(s,available)+factsSource(s));
     case 'financials': return panel('Financial overview',fundamentalsWidget(s))+panel('Annual financial statement',table(['Metric','Latest annual value','Period','Filed'],available.map(m=>{const latest=records(s,m).at(-1);return [link(stockPath(s)+'metrics/'+m.id+'/',m.name),money(latest.value),h(latest.end),h(latest.filed)];}))+factsSource(s));
-    case 'metric': {const maximum=Math.max(...rows.map(r=>Math.abs(r.value)),1);return panel(m.name+' by fiscal year','<p>'+h(m.definition)+'</p><div class="bars">'+rows.map(r=>'<div class="bar-row"><span>'+h(r.end)+'</span><div class="bar-track"><i style="width:'+Math.abs(r.value)/maximum*100+'%"></i></div><strong>'+money(r.value)+'</strong></div>').join('')+'</div>'+table(['Period end','Reported value','Filed'],rows.slice().reverse().map(r=>[h(r.end),money(r.value),h(r.filed)+(r.dataset?' · '+link(r.dataset,'SEC data compiled by RowShelf'):'')+(r.source?' · '+link(r.source,'Annual report'):r.accession?' · '+link('https://www.sec.gov/Archives/edgar/data/'+Number(s.cik)+'/'+r.accession.replaceAll('-','')+'/'+r.accession+'-index.htm','Filing'):'')]))+factsSource(s))+panel('More financial metrics',sectionLinks(s,pages));}
+    case 'metric': {const maximum=Math.max(...rows.map(r=>Math.abs(r.value)),1);return panel(m.name+' by fiscal year','<p>'+h(m.definition)+'</p><div class="bars">'+rows.map(r=>'<div class="bar-row"><span>'+h(r.end)+'</span><div class="bar-track"><i style="width:'+Math.abs(r.value)/maximum*100+'%"></i></div><strong>'+money(r.value)+'</strong></div>').join('')+'</div>'+table(['Period end','Reported value','Filed'],rows.slice().reverse().map(r=>[h(r.end),money(r.value),h(r.filed)+(r.tag?' · '+link(bulkSource,'SEC bulk data'):'')+(r.dataset?' · '+link(r.dataset,'SEC data compiled by RowShelf'):'')+(r.source?' · '+link(r.source,'Annual report'):r.accession?' · '+link('https://www.sec.gov/Archives/edgar/data/'+Number(s.cik)+'/'+r.accession.replaceAll('-','')+'/'+r.accession+'-index.htm','Filing'):'')]))+factsSource(s))+panel('More financial metrics',sectionLinks(s,pages));}
     case 'currencies': return panel('Currency directory',table(['Code','Currency','Region'],currencies.map(c=>[link(currencyPath(c),c.code),h(c.name),h(c.region)])));
     case 'currency': return panel('Currency profile','<p>'+h(a.name)+' is the currency associated with '+h(a.region)+'.</p>')+panel('Convert '+a.code,currencyLinks(a));
     case 'pairs': return panel('Choose a base currency',list(currencies.map(c=>link(currencyPath(c),c.name+' ('+c.code+')'))));
@@ -78,7 +79,7 @@ function content(page,pages) {
     case 'facet': return panel('How it works','<p>'+h(facet.description)+'</p><p>Review the repayment term, annual rate, principal and lender fees before comparing offers.</p>'+link('/mortgages/calculator/','Calculate repayments'));
     case 'calculator': return panel('Monthly principal and interest',calculator()+'<p class="muted">Estimates exclude taxes, insurance and fees. Results assume constant interest and monthly payments.</p>');
     case 'data-status': return dataStatus(pages);
-    case 'methodology': return panel('Sources & coverage','<p>Fallback financial sample: '+link('https://huggingface.co/datasets/rowshelf/us-company-financials','SEC data compiled and normalized by RowShelf')+'. The sample contains FY2025 facts from SEC bulk files retrieved November 24, 2026. </p><p>Company financial data comes from SEC annual and quarterly filings and verified issuer reports. ETF fund statistics are extracted from issuer shareholder reports. When SEC Company Facts is unavailable, structured annual figures may come from the attributed FY2025 public SEC data sample. Market charts and quotes are embedded from TradingView; data may be delayed by the exchange. Currency conversion uses Frankfurter dated reference rates.</p><p>Metric pages require at least two annual observations for indexing. Conversion pages require a valid dated rate. All calculations use the latest saved source snapshot and show its date. The refresh preserves previous valid observations if a data provider is unavailable.</p><p>Mortgage estimates use standard monthly amortization. Information is for research and education.</p>');
+    case 'methodology': return panel('Sources & coverage','<p>SEC Company Facts via '+link(bulkSource,'Japan Open Data Lab (CC0)')+'. Fiscal data uses US GAAP filings within 120 days of period end. Historical amounts can differ from later restatements. For additive metrics, a single quarter may be calculated from two cumulative reports with the same fiscal start and XBRL tag. EPS and dividend per share values are never differenced.</p><p>Fallback financial sample: '+link('https://huggingface.co/datasets/rowshelf/us-company-financials','SEC data compiled and normalized by RowShelf')+'. The sample contains FY2025 facts from SEC bulk files retrieved November 24, 2026. </p><p>Company financial data comes from SEC annual and quarterly filings and verified issuer reports. ETF fund statistics are extracted from issuer shareholder reports. When SEC Company Facts is unavailable, structured annual figures may come from the attributed FY2025 public SEC data sample. Market charts and quotes are embedded from TradingView; data may be delayed by the exchange. Currency conversion uses Frankfurter dated reference rates.</p><p>Metric pages require at least two annual observations for indexing. Conversion pages require a valid dated rate. All calculations use the latest saved source snapshot and show its date. The refresh preserves previous valid observations if a data provider is unavailable.</p><p>Mortgage estimates use standard monthly amortization. Information is for research and education.</p>');
   }
 }
 export function render(page,pages,origin) {
@@ -117,13 +118,30 @@ function quarterlyView(s,available){
     const rows=ends.flatMap(end=>{
       const entries=columns.map(m=>series.get(m.id).find(r=>r.end===end));
       if(!entries.some(Boolean))return [];
-      return [[h(end),...entries.map((r,i)=>r?'$'+(columns[i].id==='eps'?r.value:r.value/1e6).toLocaleString('en-US',{minimumFractionDigits:columns[i].id==='eps'?2:0,maximumFractionDigits:3}):'—')]];
+      return [[h(end),...entries.map((r,i)=>r?(r.subtract?'† ':'')+'$'+(columns[i].id==='eps'?r.value:r.value/1e6).toLocaleString('en-US',{minimumFractionDigits:columns[i].id==='eps'?2:0,maximumFractionDigits:3}):'—')]];
     });
     return panel(title,table(['Quarter end',...columns.map(m=>m.name)],rows));
   }).join('');
   const sources=ends.flatMap(end=>{
-    const unique=new Map([...series.values()].flat().filter(r=>r.end===end).map(r=>[r.source??('https://www.sec.gov/edgar/browse/?CIK='+s.cik),r]));
-    return [...unique].map(([url,r])=>[h(end),h(r.filed),link(url,r.source?'Issuer release':'SEC filings')]);
+    const unique=new Map();
+    for(const row of [...series.values()].flat().filter(r=>r.end===end)){
+      unique.set(row.source??filing(s,row.accession),[h(end),h(row.filed),link(row.source??filing(s,row.accession),row.source?'Issuer release':'SEC filing')]);
+      if(row.subtract)unique.set(row.subtract,[h(end),'Prior period',link(filing(s,row.subtract),'Cumulative through '+row.priorEnd)]);
+    }
+    return [...unique.values()];
   });
-  return chart+'<p>USD millions except diluted EPS in USD per share. Income and cash flow cover a single quarter. Balance sheet figures are period-end snapshots. Capital expenditure is shown as a positive outlay.</p>'+tables+panel('Report sources',table(['Quarter end','Published','Source'],sources));
+  return chart+'<p>USD millions except diluted EPS in USD per share. Income and cash flow cover a single quarter. Balance sheet figures are period-end snapshots. Capital expenditure is shown as a positive outlay. † Calculated by subtracting the prior cumulative figure. Missing values are shown as —.</p><p>'+link(bulkSource,'SEC bulk data via Japan Open Data Lab')+'</p>'+tables+panel('Report sources',table(['Quarter end','Published','Source'],sources));
+}
+
+function filing(s,acc){
+  return 'https://www.sec.gov/Archives/edgar/data/'+Number(s.cik)+'/'+acc.replaceAll('-','')+'/'+acc+'-index.htm';
+}
+function declaredDividends(s,{declared,quarterlyDeclared,paid,quarterlyPaid}){
+  if(!declared.length&&!quarterlyDeclared.length&&!paid.length&&!quarterlyPaid.length)return '';
+  const section=(label,rows)=>rows.length?panel(label,table(['Fiscal period end','USD per share','Filed'],rows.slice().reverse().map(r=>[
+    h(r.end),'$'+r.value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:6}),link(filing(s,r.accession),r.filed)
+  ]))):'';
+  return '<p>Dividend amounts in USD per common share from '+link(bulkSource,'SEC Company Facts')+'. Fiscal period ends are not payment dates. Annual and quarterly figures overlap. Missing periods do not imply a zero dividend. Figures reflect the share basis of the cited filing.</p>'+
+    section('Annual declarations',declared)+section('Quarterly declarations',quarterlyDeclared)+
+    section('Annual cash dividends paid',paid)+section('Quarterly cash dividends paid',quarterlyPaid);
 }

@@ -90,3 +90,9 @@ Historical currency pages show the last year of dated Frankfurter daily referenc
 Treasury yield curve and maturity history pages use daily U.S. Treasury Department CSV data. Fund fact sheets distinguish ETF-class assets from total fund assets; fees and source dates are displayed with each observation.
 
 Five fund disclosures (SPY, QQQ, DIA, GLD and SCHD) use verified 2026 SEC annual filings while direct SEC access is unavailable. The remaining ETF issuer PDFs refresh through the automated task.
+
+### SEC quarterly and annual history
+
+The daily workflow checks the [Japan Open Data Lab CC0 mirror of SEC Company Facts](https://huggingface.co/datasets/japan-opendata/us-sec-edgar-company-facts-xbrl) for a changed revision. To rebuild locally, install the Python dependencies in requirements.txt and run `python src/import-xbrl.py`. An optional directory argument caches the roughly 650 MB of source Parquet shards. Every file is checked against the revision's SHA-256 manifest. Only the selected company observations are published in data/xbrl.json.
+
+The importer uses USD and USD/share US GAAP facts from 10-K and 10-Q filings and amendments within 120 days of period end. It retains up to five annual and twelve quarterly fiscal periods per issuer in this mirror. Direct single-quarter facts take precedence. For additive metrics, a dagger marks a calculated quarter using same-tag cumulative amounts with identical fiscal starts. Both filings are linked. EPS and declared dividends use reported facts only. Fiscal declarations are separate from payment schedules. Historical per-share amounts reflect the filing's share basis and can be affected by subsequent splits. Missing facts are left blank. Snapshot coverage varies by issuer and may lag the most recent report.

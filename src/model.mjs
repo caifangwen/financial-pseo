@@ -36,7 +36,13 @@ export function registry() {
         const calculated=ratios(s);
         add(stockPath(s)+'valuation/','valuation',s.symbol+' valuation','Explore market valuation and earnings per share for '+s.name,{s},false);
         const events=dividends[s.symbol];
-        add(stockPath(s)+'dividends/','dividends',s.symbol+' dividends','Review dividend information and estimate income from '+s.name,{s,events},!!events?.length,events?.[0]?.declared);
+        const declared=records(s,{id:'declared'});
+        const quarterlyDeclared=records(s,{id:'declared'},'quarterly');
+        const paid=records(s,{id:'paid'});
+        const quarterlyPaid=records(s,{id:'paid'},'quarterly');
+        const dates=[...declared,...quarterlyDeclared,...paid,...quarterlyPaid].map(r=>r.filed);
+        if(events)dates.push(events[0].declared);
+        add(stockPath(s)+'dividends/','dividends',s.symbol+' dividends','Review dividend information and estimate income from '+s.name,{s,events,declared,quarterlyDeclared,paid,quarterlyPaid},dates.length>0,dates.sort().at(-1));
         add(stockPath(s)+'forecast/','forecast',s.symbol+' earnings outlook','Explore reported earnings and build a transparent investment scenario for '+s.name,{s},false);
         if(ratioDefinitions.some(r=>calculated[r.id].length)) add(stockPath(s)+'ratios/','ratios',s.symbol+' financial ratios','Profitability, balance sheet leverage and annual revenue trends for '+s.name,{s,calculated},true,ratioDefinitions.flatMap(r=>calculated[r.id]).map(r=>r.filed).sort().at(-1));
       }

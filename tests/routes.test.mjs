@@ -79,7 +79,7 @@ test('issuer dividends have ordered dates, matching charts and independent index
   for(const ticker of ['aapl','msft','adbe']){
     const page=pages.get('/stocks/nasdaq-'+ticker+'/dividends/');
     const events=page.data.events;
-    assert.equal(page.indexable,!!events?.length);
+    assert.equal(page.indexable,!!(events?.length||page.data.declared.length||page.data.quarterlyDeclared.length||page.data.paid.length||page.data.quarterlyPaid.length));
     if(!events)continue;
     const html=render(page,pages,origin);
     assert.match(html,/data-chart-unit="dividend"/);
@@ -109,4 +109,37 @@ test('Microsoft quarterly disclosures contain reconciled single-quarter data',as
   const html=render(pages.get('/stocks/nasdaq-msft/quarterly/'),pages,origin);
   assert.match(html,/data-chart-unit="quarterly"/);
   assert.match(html,/Report sources/);
+});
+test('SEC mirror data has distinct fiscal ends, valid filing IDs and traceable differences',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const data=JSON.parse(readFileSync(new URL('../data/xbrl.json',import.meta.url)));
+  const acc=/^\d{10}-\d{2}-\d{6}$/;
+  assert.match(data.revision,/^[a-f0-9]{40}$/);
+  for(const period of ['financials','quarterly']){
+    for(const series of Object.values(data[period])){
+      for(const [metric,rows] of Object.entries(series)){
+        assert.equal(new Set(rows.map(r=>r.end)).size,rows.length);
+        for(const r of rows){
+          assert.match(r.accession,acc);
+          assert.ok(Number.isFinite(r.value)&&r.filed>=r.end);
+          if(r.subtract){
+            assert.equal(period,'quarterly');
+            assert.match(r.subtract,acc);
+            assert.ok(!['eps','declared','paid'].includes(metric));
+            const days=(Date.parse(r.end)-Date.parse(r.priorEnd))/86400000;
+            assert.ok(days>=76&&days<=106);
+          }else if(r.days){
+            assert.ok(period==='financials'?r.days>=330&&r.days<=390:r.days>=76&&r.days<=106);
+          }
+        }
+      }
+    }
+  }
+  const quarters=[...pages.values()].filter(p=>p.kind==='quarterly');
+  assert.ok(quarters.length>=80);
+  assert.ok([...pages.values()].filter(p=>p.kind==='dividends'&&p.indexable).length>=45);
+  for(const page of quarters){
+    const html=render(page,pages,origin);
+    assert.ok(html.includes('Report sources')&&!html.includes('undefined-index.htm'));
+  }
 });

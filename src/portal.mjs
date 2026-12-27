@@ -95,8 +95,8 @@ export function dataStatus(pages){
   const items=[
     ['TradingView','Market prices and charts','Provider-hosted','Updates on provider schedule'],
     ['SEC Company Facts','Annual and quarterly filings',status.stockFailures?'Source access limited':'Refresh enabled',status.attemptedAt??'Pending'],
-    ['Quarterly reports','Issuer earnings releases and SEC filings',count('quarterly')+' company pages','Microsoft quarterly releases checked daily'],
-    ['Cash dividends','Issuer schedules', [...pages.values()].filter(p=>p.kind==='dividends'&&p.data.events?.length).length+' company pages','Microsoft workbook checked daily · Apple manually verified'],
+    ['Quarterly reports','SEC mirror and issuer releases',count('quarterly')+' company pages','Daily check for new mirror revisions and Microsoft releases'],
+    ['Cash dividends','SEC declarations, cash paid and issuer schedules', [...pages.values()].filter(p=>p.kind==='dividends'&&p.indexable).length+' company pages','Microsoft workbook checked daily · Apple manually verified'],
     ['RowShelf / SEC','Dated annual filing sample',count('financials')+' company pages','FY2025 sample and verified disclosures'],
     ['Fund issuers / SEC','Annual reports and fact sheets',count('fund-report')+' ETF reports','Latest verified reporting date per fund; SEC filing snapshots manually verified when direct access is unavailable'],
     ['Frankfurter','FX reference rates',snapshot.fx?'Available':'Pending',snapshot.fx?.date??'—'],
