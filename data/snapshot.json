@@ -427,7 +427,7 @@
       "netAssets": 720151759493,
       "holdings": 506,
       "advisoryFees": 200972097,
-      "turnoverPercent": 3
+      "turnoverPercent": 3.0
     },
     "us-iwm": {
       "period": "2026-03-31",
@@ -435,7 +435,7 @@
       "netAssets": 71335924545,
       "holdings": 1945,
       "advisoryFees": 127933830,
-      "turnoverPercent": 18
+      "turnoverPercent": 18.0
     },
     "us-iefa": {
       "period": "2026-07-31",
@@ -443,7 +443,7 @@
       "netAssets": 190109120411,
       "holdings": 2619,
       "advisoryFees": 118070100,
-      "turnoverPercent": 3
+      "turnoverPercent": 3.0
     },
     "us-iemg": {
       "period": "2026-08-31",
@@ -451,7 +451,7 @@
       "netAssets": 161196223495,
       "holdings": 2876,
       "advisoryFees": 121818222,
-      "turnoverPercent": 6
+      "turnoverPercent": 6.0
     },
     "us-itot": {
       "period": "2026-03-31",
@@ -459,7 +459,7 @@
       "netAssets": 79707061773,
       "holdings": 2494,
       "advisoryFees": 22495596,
-      "turnoverPercent": 3
+      "turnoverPercent": 3.0
     },
     "us-tlt": {
       "period": "2026-02-28",
@@ -467,7 +467,14 @@
       "netAssets": 45315446799,
       "holdings": 47,
       "advisoryFees": 72544941,
-      "turnoverPercent": 18
+      "turnoverPercent": 18.0
     }
+  },
+  "quarterly": {},
+  "refreshStatus": {
+    "attemptedAt": "2026-12-27T10:42:07.668Z",
+    "fx": true,
+    "stockReports": 0,
+    "stockFailures": 25
   }
 }
