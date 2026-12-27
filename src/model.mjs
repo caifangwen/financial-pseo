@@ -1,3 +1,4 @@
+import {maturities,treasuryLatest,treasurySeries} from './treasury.mjs';
 import {readFileSync} from 'node:fs';
 import { ratios, ratioDefinitions } from './research.mjs';
 import { securities, currencies, metrics, facets, slug } from '../data/catalog.mjs';
@@ -39,7 +40,7 @@ export function registry() {
       }
       if(s.type==='etfs'){
         const report=fundReport(s);
-        if(report) add(stockPath(s)+'fund-report/','fund-report',s.symbol+' annual fund report','Net assets and portfolio statistics from '+s.name+' annual shareholder report.',{s,report},true,report.period);
+        if(report) add(stockPath(s)+'fund-report/','fund-report',s.symbol+(report.kind==='fact-sheet'?' fund fact sheet':' annual fund report'),'Net assets and portfolio statistics from '+s.name+' issuer disclosure.',{s,report},true,report.period);
       }
       const quarterly=metrics.filter(m=>records(s,m,'quarterly').length);
       if(quarterly.length) add(stockPath(s)+'quarterly/','quarterly',s.symbol+' quarterly financials','Quarterly SEC financial observations for '+s.name,{s,available:quarterly},true,quarterly.flatMap(m=>records(s,m,'quarterly')).map(r=>r.filed).sort().at(-1));
@@ -70,6 +71,14 @@ export function registry() {
     ['investment-return','Investment return calculator','Calculate total return and annualized return.'],
     ['dividend-income','Dividend income calculator','Estimate annual dividend income based on share count and dividend per share.']
   ]) add('/tools/'+id+'/','investment-tool',title,description,{id});
+  const latestTreasury=treasuryLatest();
+  if(latestTreasury){
+    add('/treasury/','treasury','US Treasury yields','Daily Treasury par yield curve rates across maturities.',{latest:latestTreasury},true,latestTreasury[0]);
+    for(const [id,name] of maturities){
+      const history=treasurySeries(id);
+      if(history.length>=5) add('/treasury/'+id+'/','treasury-rate',name+' Treasury yield','Historical daily US Treasury par yield for the '+name+' maturity.',{id,name,history},true,history.at(-1).date);
+    }
+  }
   add('/markets/','markets','Markets & sectors','Explore listed assets grouped by their business sector.');
   add('/markets/movers/','movers','Market movers','Monitor US stocks with the largest gains, declines and trading activity.');
   add('/markets/sector-performance/','sector-performance','Sector performance','Compare market performance across major US equity sectors.');
@@ -98,6 +107,7 @@ export function registry() {
   add('/mortgages/','mortgages','Mortgage research','Compare repayment structures and loan scenarios.');
   for(const facet of facets) add('/mortgages/'+facet.id+'/','facet',facet.title,facet.description,{facet});
   add('/mortgages/calculator/','calculator','Mortgage calculator','Estimate monthly principal and interest using your inputs.');
+  add('/data-status/','data-status','Data coverage & update status','Check source freshness and research coverage for financial datasets.');
   add('/methodology/','methodology','Data & methodology','Sources, publication criteria and calculations used on Market Atlas.');
   return pages;
 }

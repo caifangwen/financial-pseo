@@ -6,7 +6,7 @@ const agent=process.env.SEC_USER_AGENT;
 const status={attemptedAt:new Date().toISOString(),fx:false,stockReports:0,stockFailures:0};
 async function json(url,headers={}) {
   const response=await fetch(url,{headers,signal:AbortSignal.timeout(30000)});
-  if(!response.ok) throw Error(url+' '+response.status);
+  if(!response.ok){const error=Error(url+' '+response.status);error.status=response.status;throw error}
   return response.json();
 }
 function collect(facts, metric, annual, original) {
@@ -35,7 +35,9 @@ try {
 }catch(e){console.error(e.message);}
 snapshot.quarterly??={};
 if(agent) {
-  for(const s of securities.filter(s=>s.cik)){
+  let blocked=0;
+  const stocks=securities.filter(s=>s.cik);
+  for(const s of stocks){
     try {
       const facts=await json('https://data.sec.gov/api/xbrl/companyfacts/CIK'+s.cik+'.json',{'User-Agent':agent});
       if(Number(facts.cik)!==Number(s.cik)||!facts.facts?.['us-gaap']) throw Error('Invalid filing identity');
@@ -44,9 +46,14 @@ if(agent) {
         const result=Object.fromEntries(metrics.map(m=>[m.id,collect(facts,m,annual,original[m.id]??[])]));
         if(Object.values(result).some(rows=>rows.length)) snapshot[key][s.id]=result;
       }
+      blocked=0;
       status.stockReports++;
       console.log('SEC updated',s.symbol);
-    }catch(e){console.error(e.message);status.stockFailures++;}
+    }catch(e){
+      console.error(e.message);status.stockFailures++;
+      blocked=[403,429].includes(e.status)?blocked+1:0;
+      if(blocked>=3){status.stockSkipped=stocks.length-status.stockReports-status.stockFailures;console.error('SEC repeatedly denied or throttled access; remaining requests deferred to the next refresh.');break;}
+    }
     await new Promise(resolve=>setTimeout(resolve,250));
   }
 }else console.log('Set SEC_USER_AGENT to refresh financial statements.');

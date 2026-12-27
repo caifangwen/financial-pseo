@@ -52,3 +52,12 @@ test('historical FX is reciprocal and has an indexable route when populated',()=
   }
   if(forward.length>=5) assert.ok(pages.get('/convert/usd-to-eur/history/').indexable);
 });
+
+test('Treasury research links to available maturity histories',()=>{
+  const home=pages.get('/treasury/');
+  if(!home)return;
+  const tenYear=pages.get('/treasury/10-year/');
+  assert.ok(tenYear?.data.history.length>=5);
+  assert.ok(render(home,pages,origin).includes('/treasury/10-year/'));
+  assert.ok(render(tenYear,pages,origin).includes('Daily yields'));
+});

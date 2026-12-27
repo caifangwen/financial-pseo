@@ -5450,6 +5450,87 @@
       "holdings": 19,
       "advisoryFees": 58184607,
       "turnoverPercent": 53.0
+    },
+    "us-voo": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F0968.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 1032260000000.0,
+      "holdings": 505,
+      "expenseRatio": 0.03,
+      "turnoverPercent": 2.4
+    },
+    "us-vxus": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F3369.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 163231000000.0,
+      "holdings": 8901,
+      "expenseRatio": 0.05,
+      "turnoverPercent": 4.4
+    },
+    "us-bnd": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F0928.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 161442000000.0,
+      "holdings": 11434,
+      "expenseRatio": 0.03,
+      "turnoverPercent": 37.6
+    },
+    "us-vea": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F0936.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 231615000000.0,
+      "holdings": 3903,
+      "expenseRatio": 0.03,
+      "turnoverPercent": 4.1
+    },
+    "us-vwo": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F0964.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 125416000000.0,
+      "holdings": 6507,
+      "expenseRatio": 0.06,
+      "turnoverPercent": 5.9
+    },
+    "us-vig": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F0920.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 109120000000.0,
+      "holdings": 333,
+      "expenseRatio": 0.04,
+      "turnoverPercent": 8.2
+    },
+    "us-vym": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F0923.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 78948000000.0,
+      "holdings": 593,
+      "expenseRatio": 0.04,
+      "turnoverPercent": 11.3
+    },
+    "us-vt": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F3141.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 81752000000.0,
+      "holdings": 10185,
+      "expenseRatio": 0.06,
+      "turnoverPercent": 3.4
+    },
+    "us-vti": {
+      "period": "2026-09-30",
+      "source": "https://fund-docs.vanguard.com/F0970.pdf",
+      "kind": "fact-sheet",
+      "netAssets": 689219000000.0,
+      "holdings": 3519,
+      "expenseRatio": 0.03,
+      "turnoverPercent": 2.6
     }
   },
   "quarterly": {},

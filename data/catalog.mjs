@@ -43,7 +43,7 @@ const additionalEtfs = [
   ['TLT','NASDAQ','iShares 20+ Year Treasury Bond ETF','bonds','Tracks long-duration U.S. Treasury securities.','239454'],
   ['HYG','NYSEARCA','iShares iBoxx $ High Yield Corporate Bond ETF','bonds','Tracks U.S. dollar high-yield corporate bonds.','239565'],
   ['VOO','NYSEARCA','Vanguard S&P 500 ETF','broad-market','Tracks the S&P 500 Index.',null,'https://investor.vanguard.com/investment-products/etfs/profile/voo'],
-  ['VTI','NYSEARCA','Vanguard Total Stock Market ETF','broad-market','Tracks the broad U.S. equity market.',null,'https://investor.vanguard.com/investment-products/etfs/profile/vti'],
+  ['VTI','NYSEARCA','Vanguard Morningstar Total Stock Market ETF','broad-market','Tracks the broad U.S. equity market.',null,'https://investor.vanguard.com/investment-products/etfs/profile/vti'],
   ['VXUS','NASDAQ','Vanguard Total International Stock ETF','international','Tracks international equities outside the United States.',null,'https://investor.vanguard.com/investment-products/etfs/profile/vxus'],
   ['BND','NASDAQ','Vanguard Total Bond Market ETF','bonds','Tracks a broad U.S. investment-grade bond market index.',null,'https://investor.vanguard.com/investment-products/etfs/profile/bnd']
 ].map(([symbol,exchange,name,sector,description,product,issuer])=>({
@@ -579,6 +579,11 @@ const expandedStocks = [
   ]
 ].map(([symbol,exchange,name,sector,cik,description])=>({id:'us-stock-'+symbol.toLowerCase(),symbol,exchange,name,sector,type:'stocks',cik:cik.padStart(10,'0'),description}));
 export const securities = [...initialSecurities,...additionalStocks,...expandedStocks,...additionalEtfs,...expandedEtfs];
+const vanguardFactsheets={VOO:'0968',VTI:'0970',VXUS:'3369',BND:'0928',VEA:'0936',VWO:'0964',VIG:'0920',VYM:'0923',VT:'3141'};
+for(const s of securities.filter(s=>vanguardFactsheets[s.symbol])){
+  s.report='https://fund-docs.vanguard.com/F'+vanguardFactsheets[s.symbol]+'.pdf';
+  s.reportKind='fact-sheet';
+}
 export const widgetSymbol = s => (s.widgetExchange || (s.exchange==='NYSEARCA'?'AMEX':s.exchange))+':'+s.symbol;
 
 export const currencies = [

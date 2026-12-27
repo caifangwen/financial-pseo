@@ -1,4 +1,4 @@
-import {portalHeader,portalFooter,portalHome,securityNavigator,historyWidget,ratiosView,screener,toolsHome,investmentTool,marketDiscovery,statements,fxHistoryView} from './portal.mjs';
+import {portalHeader,portalFooter,portalHome,securityNavigator,historyWidget,ratiosView,screener,toolsHome,investmentTool,marketDiscovery,statements,fxHistoryView,dataStatus,treasuryView} from './portal.mjs';
 import { securities, currencies, metrics, facets, slug, widgetSymbol } from '../data/catalog.mjs';
 import { stockPath,currencyPath,pairPath,records,snapshot,fundReport } from './model.mjs';
 const h = value => String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -24,14 +24,15 @@ const fundamentalsWidget = s => {
   const symbol=widgetSymbol(s);
   return '<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/'+h(symbol.replace(':','-'))+'/financials-overview/" rel="noopener nofollow" target="_blank">'+h(s.symbol)+' fundamentals</a> by TradingView</div><script type="application/json" data-widget-src="https://s3.tradingview.com/external-embedding/embed-widget-financials.js">'+JSON.stringify({symbol,colorTheme:'light',displayMode:'adaptive',isTransparent:false,locale:'en',width:'100%',height:550})+'</script></div><p class="muted">Fundamental data is hosted and refreshed by TradingView. Fiscal periods and availability are displayed by the provider.</p>';
 };
-const fundLinks = s => '<p>'+link(s.issuer,'Issuer fund profile and disclosures')+(s.report?' · '+link(s.report,'Annual shareholder report (PDF)'):'')+'</p>';
+const fundLinks = s => '<p>'+link(s.issuer,'Issuer fund profile and disclosures')+(s.report?' · '+link(s.report,s.reportKind==='fact-sheet'?'Fund fact sheet (PDF)':'Annual shareholder report (PDF)'):'')+'</p>';
 const fundDetails = (s,report) => table(['Fund statistic','Reported value'],[
   ['Reporting period',h(report.period)],
   ['Net assets',money(report.netAssets)],
   ['Number of portfolio holdings',h(report.holdings?.toLocaleString('en-US')??'—')],
+  ['Expense ratio',Number.isFinite(report.expenseRatio)?h(report.expenseRatio)+'%':'—'],
   ['Net investment advisory fees',Number.isFinite(report.advisoryFees)?money(report.advisoryFees):'—'],
   ['Portfolio turnover rate',Number.isFinite(report.turnoverPercent)?h(report.turnoverPercent)+'%':'—']
-])+ '<p class="muted">Source: '+link(report.source,'Issuer annual shareholder report')+'. Values are as of the reporting period.</p>'+fundLinks(s);
+])+ '<p class="muted">Source: '+link(report.source,report.kind==='fact-sheet'?'Issuer fund fact sheet':'Issuer annual shareholder report')+'. Values are as of the reporting period.</p>'+fundLinks(s);
 const calculator = () => '<form id="mortgage-form" class="calculator"><label>Loan amount (USD)<input id="principal" type="number" min="0" step="1000" value="300000" required></label><label>Annual interest (%)<input id="interest" type="number" min="0" max="100" step="0.01" value="6" required></label><label>Term (years)<input id="years" type="number" min="1" max="50" step="1" value="30" required></label><button>Calculate</button><div class="result" aria-live="polite" id="mortgage-result"></div></form>';
 function content(page,pages) {
   const {s,m,rows,a,b,value,type,sector,facet,available}=page.data;
@@ -47,15 +48,17 @@ function content(page,pages) {
     case 'tools': return toolsHome();
     case 'investment-tool': return investmentTool(page.data.id);
     case 'directory': return '<div class="directory-actions">'+link(type==='stocks'?'/screener/':'/etf-screener/','Open '+(type==='stocks'?'stock':'ETF')+' screener →')+'</div>'+panel('Listed '+type,securityTable(securities.filter(s=>s.type===type)));
+    case 'treasury':
+    case 'treasury-rate': return treasuryView(page,pages);
     case 'movers':
     case 'sector-performance':
     case 'live-screener':
     case 'etf-heatmap':
     case 'heatmap': return panel(page.title,marketDiscovery(page.kind))+panel('Explore markets',list([link('/markets/','All sectors'),link('/markets/movers/','Market movers'),link('/markets/sector-performance/','Sector performance'),link('/markets/heatmap/','Market heatmap'),link('/markets/etf-heatmap/','ETF heatmap'),link('/markets/live-screener/','Live stock screener')]));
-    case 'markets': return '<div class="tool-card-grid">'+[['/markets/movers/','Market movers'],['/markets/sector-performance/','Sector performance'],['/markets/heatmap/','Market heatmap'],['/markets/live-screener/','Live stock screener'],['/markets/etf-heatmap/','ETF heatmap'],['/screener/','Fundamental screener']].map(([url,title])=>'<a class="tool-card" href="'+url+'"><span class="tool-icon">↗</span><h3>'+title+'</h3></a>').join('')+'</div>'+panel('Sectors',list([...new Set(securities.map(s=>s.sector))].map(sec=>link('/markets/'+sec+'/',sec))));
+    case 'markets': return '<div class="tool-card-grid">'+[...(pages.has('/treasury/')?[['/treasury/','US Treasury yields']]:[]),['/markets/movers/','Market movers'],['/markets/sector-performance/','Sector performance'],['/markets/heatmap/','Market heatmap'],['/markets/live-screener/','Live stock screener'],['/markets/etf-heatmap/','ETF heatmap'],['/screener/','Fundamental screener']].map(([url,title])=>'<a class="tool-card" href="'+url+'"><span class="tool-icon">↗</span><h3>'+title+'</h3></a>').join('')+'</div>'+panel('Sectors',list([...new Set(securities.map(s=>s.sector))].map(sec=>link('/markets/'+sec+'/',sec))));
     case 'sector': return panel('Securities',securityTable(securities.filter(s=>s.sector===sector)));
     case 'entity': return '<div class="summary-grid"><div class="stat"><span>Symbol</span><strong>'+h(s.symbol)+'</strong></div><div class="stat"><span>Exchange</span><strong>'+h(s.exchange)+'</strong></div><div class="stat"><span>Sector</span>'+link('/markets/'+s.sector+'/',s.sector)+'</div></div>'+panel('Market price & chart',marketWidget(s))+panel(s.type==='etfs'?'Fund profile':'Company profile','<p>'+h(s.description)+'</p>'+(s.cik?factsSource(s):fundLinks(s)))+(fundReport(s)?panel('Fund statistics',fundDetails(s,fundReport(s))):'')+(s.type==='stocks'?panel('Company fundamentals',fundamentalsWidget(s)):'')+panel('Financial research',sectionLinks(s,pages)||'')+panel('Compare related securities',list(securities.filter(x=>x.type===s.type&&x.id!==s.id&&pages.has(comparePath(s,x))).map(x=>link(comparePath(s,x),s.symbol+' vs '+x.symbol))));
-    case 'fund-report': return panel('Annual shareholder report',fundDetails(s,page.data.report))+panel('Fund profile',link(stockPath(s),s.name));
+    case 'fund-report': return panel(page.data.report.kind==='fact-sheet'?'Issuer fund fact sheet':'Annual shareholder report',fundDetails(s,page.data.report))+panel('Fund profile',link(stockPath(s),s.name));
     case 'quarterly': return panel('Quarterly financial observations',table(['Metric','Latest reported value','Quarter end','Filed'],available.map(m=>{const latest=records(s,m,'quarterly').at(-1);return [h(m.name),money(latest.value),h(latest.end),h(latest.filed)];}))+ '<p class="muted">Quarterly flow figures cover approximately three months; balance sheet figures are period-end values.</p>'+factsSource(s));
     case 'statement': return panel(page.data.statementTitle,statements(s,available)+factsSource(s));
     case 'financials': return panel('Financial overview',fundamentalsWidget(s))+panel('Annual financial statement',table(['Metric','Latest annual value','Period','Filed'],available.map(m=>{const latest=records(s,m).at(-1);return [link(stockPath(s)+'metrics/'+m.id+'/',m.name),money(latest.value),h(latest.end),h(latest.filed)];}))+factsSource(s));
@@ -73,6 +76,7 @@ function content(page,pages) {
     case 'mortgages': return panel('Loan structures',list(facets.map(f=>link('/mortgages/'+f.id+'/',f.title))))+panel('Estimate repayments',link('/mortgages/calculator/','Open mortgage calculator'));
     case 'facet': return panel('How it works','<p>'+h(facet.description)+'</p><p>Review the repayment term, annual rate, principal and lender fees before comparing offers.</p>'+link('/mortgages/calculator/','Calculate repayments'));
     case 'calculator': return panel('Monthly principal and interest',calculator()+'<p class="muted">Estimates exclude taxes, insurance and fees. Results assume constant interest and monthly payments.</p>');
+    case 'data-status': return dataStatus(pages);
     case 'methodology': return panel('Sources & coverage','<p>Fallback financial sample: '+link('https://huggingface.co/datasets/rowshelf/us-company-financials','SEC data compiled and normalized by RowShelf')+'. The sample contains FY2025 facts from SEC bulk files retrieved November 24, 2026. </p><p>Company financial data comes from SEC annual and quarterly filings and verified issuer reports. ETF fund statistics are extracted from issuer shareholder reports. When SEC Company Facts is unavailable, structured annual figures may come from the attributed FY2025 public SEC data sample. Market charts and quotes are embedded from TradingView; data may be delayed by the exchange. Currency conversion uses Frankfurter dated reference rates.</p><p>Metric pages require at least two annual observations for indexing. Conversion pages require a valid dated rate. All calculations use the latest saved source snapshot and show its date. The refresh preserves previous valid observations if a data provider is unavailable.</p><p>Mortgage estimates use standard monthly amortization. Information is for research and education.</p>');
   }
 }

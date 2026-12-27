@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Extract fund-level data from issuer-published annual shareholder reports."""
 import concurrent.futures
+import argparse
 import datetime
 import io
 import json
@@ -21,7 +22,27 @@ fields = {
 def normalize(value):
     return re.sub(r'[^a-z0-9]','',value.casefold())
 
+def parse_vanguard_report(fund,first,text):
+    if normalize(fund['name']) not in normalize(first) or not re.search(r'Ticker symbol[ \t]+'+re.escape(fund['symbol'])+r'\b',first):
+        raise ValueError('Fact sheet identity does not match '+fund['symbol'])
+    date=re.search(r'As of ([A-Za-z]+ \d{1,2}, \d{4})',first)
+    net_assets=re.search(r'ETF total net assets[ \t]+\$([\d,.]+)[ \t]+million',first)
+    holdings=re.search(r'Number of (?:stocks|bonds|holdings)[ \t]+([\d,]+)',text)
+    expenses=re.search(r'Expense ratio(?:[ \t]*\d{1,2})?[ \t]+([\d.]+)%',first)
+    turnover=re.search(r'Turnover rate(?:[ \t]+\d{1,2})?[ \t]+([\d.]+)%?',text)
+    if not (date and net_assets and holdings and expenses):
+        raise ValueError('Missing fact sheet fields')
+    result={'period':datetime.datetime.strptime(date.group(1),'%B %d, %Y').date().isoformat(),
+            'source':fund['report'],'kind':'fact-sheet','netAssets':float(net_assets.group(1).replace(',',''))*1_000_000,
+            'holdings':int(holdings.group(1).replace(',','')),'expenseRatio':float(expenses.group(1))}
+    if turnover: result['turnoverPercent']=float(turnover.group(1))
+    if not (result['netAssets']>0 and 0<result['holdings']<100000 and 0<=result['expenseRatio']<5):
+        raise ValueError('Invalid fact sheet fields')
+    return result
+
 def parse_report(fund, first, text):
+    if fund.get('reportKind')=='fact-sheet':
+        return parse_vanguard_report(fund,first,text)
     if normalize(fund['name']) not in normalize(first):
         raise ValueError('Report identity does not match '+fund['name'])
     date = re.search(r'Annual Shareholder Report\s*[—–-]?\s*([A-Za-z]+ \d{1,2}, \d{4})',text)
@@ -69,9 +90,15 @@ def read_report(fund):
         return fund['id'],result
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--symbols',nargs='+',help='Optional ticker list to refresh')
+    args=parser.parse_args()
     file = ROOT/'data/snapshot.json'
     snapshot = json.loads(file.read_text())
     funds = json.loads(subprocess.check_output(['node',str(ROOT/'src/etf-catalog.mjs')]))
+    if args.symbols:
+        wanted=set(args.symbols)
+        funds=[fund for fund in funds if fund['symbol'] in wanted]
     reports = snapshot.setdefault('fundReports',{})
     failures = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
