@@ -63,20 +63,61 @@ document.addEventListener('keydown',event=>{
   if(event.key==='Enter'&&dialog?.open&&document.activeElement===search){const first=document.querySelector('#search-results a');if(first)location.href=first.href}
 });
 dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
-function loadMarketWidgets(theme){
-  for(const config of document.querySelectorAll('script[data-widget-src]')){
-    const container=config.parentElement;
-    if(!container)continue;
-    const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';
-    const previous=container.querySelector('.tradingview-widget-container__widget');
-    if(previous)previous.replaceWith(widget);else container.prepend(widget);
-    for(const old of container.querySelectorAll('script[data-widget-runtime],iframe'))old.remove();
-    try{
-      const options=JSON.parse(config.textContent);
-      if('theme' in options)options.theme=theme;else options.colorTheme=theme;
-      const script=document.createElement('script');script.src=config.dataset.widgetSrc;script.async=true;script.dataset.widgetRuntime='true';script.textContent=JSON.stringify(options);container.append(script);
-    }catch{}
+const widgetJobs=new WeakMap();
+function loadWidget(config,theme){
+  const container=config.parentElement;
+  if(!container)return;
+  widgetJobs.get(config)?.();
+  const widget=document.createElement('div');
+  widget.className='tradingview-widget-container__widget';
+  const previous=container.querySelector('.tradingview-widget-container__widget');
+  if(previous)previous.replaceWith(widget);else container.prepend(widget);
+  for(const old of container.querySelectorAll('script[data-widget-runtime],iframe,.widget-warning'))old.remove();
+  const script=document.createElement('script');
+  const observer=new MutationObserver(checkFrame);
+  let timer;
+  function cleanup(){
+    clearTimeout(timer);
+    observer.disconnect();
+    script.onerror=null;
   }
+  function checkFrame(){
+    if(container.querySelector('iframe[src]')){
+      container.querySelector('.widget-warning')?.remove();
+      cleanup();
+    }
+  }
+  function warn(){
+    if(container.querySelector('iframe[src],.widget-warning'))return;
+    const box=document.createElement('div');
+    box.className='widget-warning';
+    box.setAttribute('role','status');
+    const retry=document.createElement('button');
+    retry.type='button';
+    retry.textContent='Retry';
+    retry.onclick=()=>loadWidget(config,document.documentElement.dataset.theme);
+    const reports=document.createElement('a');
+    reports.href=location.pathname.startsWith('/etfs/')?'/etf-screener/':'/data-status/';
+    reports.textContent='Browse reports';
+    box.append('Market data unavailable or delayed.',retry,reports);
+    container.prepend(box);
+  }
+  widgetJobs.set(config,cleanup);
+  observer.observe(container,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+  timer=setTimeout(warn,12000);
+  try{
+    const options=JSON.parse(config.textContent);
+    if('theme' in options)options.theme=theme;else options.colorTheme=theme;
+    script.src=config.dataset.widgetSrc;
+    script.async=true;
+    script.dataset.widgetRuntime='true';
+    script.onerror=warn;
+    script.textContent=JSON.stringify(options);
+    container.append(script);
+  }catch{warn()}
+}
+function loadMarketWidgets(theme){
+  for(const config of document.querySelectorAll('script[data-widget-src]'))loadWidget(config,theme);
   for(const heatmap of document.querySelectorAll('tv-heatmap'))heatmap.setAttribute('theme',theme);
 }
 const theme=document.querySelector('#theme-toggle');
@@ -428,4 +469,24 @@ if(principalInput){
       result.textContent=principalInput.validity.valid&&Number.isFinite(amount)?usd.format(amount*Number(result.dataset.navFactor)):'—';
     }
   });
+}
+
+const disclosureMap=document.querySelector('#disclosure-map');
+if(disclosureMap){
+  const controls=disclosureMap.querySelector('.map-controls');
+  const group=controls.querySelector('select');
+  controls.hidden=false;
+  group.addEventListener('change',()=>{
+    for(const section of disclosureMap.querySelectorAll('[data-map-sector]')){
+      section.hidden=!!group.value&&section.dataset.mapSector!==group.value;
+    }
+  });
+  const choices=controls.querySelectorAll('button');
+  for(const button of choices){
+    button.addEventListener('click',()=>{
+      for(const choice of choices)choice.setAttribute('aria-pressed',String(choice===button));
+      for(const cell of disclosureMap.querySelectorAll('[data-layer]'))cell.hidden=cell.dataset.layer!==button.dataset.mapIndex;
+      disclosureMap.querySelector('.map-scale strong').textContent=button.textContent;
+    });
+  }
 }

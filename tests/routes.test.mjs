@@ -241,3 +241,16 @@ test('GLD compounds contiguous annual returns and rejects gaps or mismatched dat
   assert.equal(annualizedNav(rows,'2026-12-31',5),null);
   assert.ok(Math.abs(annualizedNav([{date:'2024-09-30',value:25},{date:'2025-09-30',value:-20}],'2025-09-30',2))<1e-9);
 });
+test('native market maps cover each security with dated metrics and internal research links',async()=>{
+  const {securities}=await import('../data/catalog.mjs');
+  const {stockPath}=await import('../src/model.mjs');
+  for(const [path,type,layers] of [['/markets/heatmap/','stocks',2],['/markets/etf-heatmap/','etfs',3]]){
+    const html=render(pages.get(path),pages,origin);
+    const items=securities.filter(s=>s.type===type);
+    assert.equal(html.split('data-layer=').length-1,items.length*layers);
+    for(const s of items){
+      assert.ok(html.includes('href="'+stockPath(s)+(type==='stocks'?'financials/':'fund-report/')+'"'));
+    }
+    assert.match(html,/data-layer="0" [^>]*><b>[^<]+<\/b><span>[^<]+%<\/span><small>\d{4}-\d{2}-\d{2}/);
+  }
+});

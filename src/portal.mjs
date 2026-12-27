@@ -75,8 +75,8 @@ export function marketDiscovery(kind){
   if(kind==='movers')return widget('embed-widget-hotlists',{colorTheme:'light',dateRange:'1D',exchange:'US',showChart:true,locale:'en',largeChartUrl:'',isTransparent:false,showSymbolLogo:true,width:'100%',height:590},600,'US market movers');
   if(kind==='sector-performance')return widget('embed-widget-market-overview',{colorTheme:'light',dateRange:'12M',showChart:true,locale:'en',width:'100%',height:650,isTransparent:false,showSymbolLogo:true,tabs:[{title:'US sector ETFs',symbols:sectors.map(([name,s])=>({s,d:name}))}]},660,'US sector ETFs')+'<p class="muted">Select Sector SPDR ETFs are used as tradable proxies for US sector performance.</p>';
   if(kind==='live-screener')return widget('embed-widget-screener',{width:'100%',height:680,defaultColumn:'overview',defaultScreen:'most_capitalized',showToolbar:true,locale:'en',market:'us',colorTheme:'light'},690,'US stock screener');
-  if(kind==='etf-heatmap')return '<div class="market-embed" style="--embed-height:660px"><script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-heatmap.js"></script><tv-heatmap heatmap-type="etf" data-source="AllUSEtf" grouping="asset_class" block-size="volume" block-color="change" style="display:block;height:650px;width:100%"></tv-heatmap><p class="muted"><a href="https://www.tradingview.com/heatmap/etf/" rel="noopener nofollow">ETF heatmap by TradingView</a></p></div>';
-  if(kind==='heatmap')return '<div class="market-embed" style="--embed-height:660px"><script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-heatmap.js"></script><tv-heatmap heatmap-type="stock" data-source="SPX500" grouping="sector" block-size="market_cap_basic" block-color="change" style="display:block;height:650px;width:100%"></tv-heatmap><p class="muted"><a href="https://www.tradingview.com/heatmap/stock/" rel="noopener nofollow">Stock heatmap by TradingView</a></p></div>';
+  if(kind==='etf-heatmap')return '<div class="market-embed" style="--embed-height:660px"><script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-heatmap.js"></script><p class="heatmap-help">ETF market chart unavailable or loading. <a href="/etf-screener/">Explore fund disclosures</a></p><tv-heatmap heatmap-type="etf" data-source="AllUSEtf" grouping="asset_class" block-size="volume" block-color="change" style="display:block;height:650px;width:100%"></tv-heatmap><p class="muted"><a href="https://www.tradingview.com/heatmap/etf/" rel="noopener nofollow">ETF heatmap by TradingView</a></p></div>';
+  if(kind==='heatmap')return '<div class="market-embed" style="--embed-height:660px"><script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-heatmap.js"></script><p class="heatmap-help">Stock market chart unavailable or loading. <a href="/screener/">Explore financial reports</a></p><tv-heatmap heatmap-type="stock" data-source="SPX500" grouping="sector" block-size="market_cap_basic" block-color="change" style="display:block;height:650px;width:100%"></tv-heatmap><p class="muted"><a href="https://www.tradingview.com/heatmap/stock/" rel="noopener nofollow">Stock heatmap by TradingView</a></p></div>';
   return '';
 }
 export function statements(s,available){
@@ -149,4 +149,35 @@ function coverageLedger(pages){
     <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Type</th><th>Annual / fund report</th><th>Latest quarter</th><th>Quarters</th><th>Metrics</th><th>Dividends</th></tr></thead>
     <tbody>${entries.map(r=>r.html).join('')}</tbody></table></div>
     <p class="muted">Fiscal totals cover declarations or payments by reporting period. Schedules include specific payable dates. A dash indicates unavailable or inapplicable data.</p></section>`;
+}
+
+export function disclosureMap(kind){
+  const funds=kind==='etf-heatmap';
+  if(!funds&&kind!=='heatmap')return '';
+  const list=securities.filter(s=>s.type===(funds?'etfs':'stocks'));
+  const choices=funds?['1Y NAV return','5Y annualized','10Y annualized']:['Annual revenue growth','Net profit margin'];
+  const groups=Map.groupBy(list.sort((a,b)=>a.sector.localeCompare(b.sector)||a.symbol.localeCompare(b.symbol)),s=>s.sector);
+  const tile=s=>{
+    const report=fundReport(s);
+    const figures=funds?[1,5,10].map(n=>({value:report?.navReturns?.[n],period:report?.period})):
+      ['revenue-growth','net-margin'].map(id=>ratios(s)[id].at(-1));
+    const cells=figures.map((r,i)=>{
+      const valid=Number.isFinite(r?.value);
+      const intensity=valid?Math.min(3,Math.ceil(Math.abs(r.value)/10)):0;
+      const color=intensity?(r.value<0?'loss':'gain')+intensity:'neutral';
+      const value=valid?(r.value>0?'+':'')+r.value.toFixed(2)+'%':'—';
+      return `<span class="map-cell ${color}" data-layer="${i}" ${i?'hidden':''}><b>${escape(s.symbol)}</b><span>${value}</span><small>${valid?r.period:'Unavailable'}</small></span>`;
+    }).join('');
+    return '<a href="'+stockPath(s)+(funds?'fund-report/':'financials/')+'" title="'+escape(s.name)+'">'+cells+'</a>';
+  };
+  const sections=[...groups].map(([sector,members])=>'<section data-map-sector="'+escape(sector)+'"><h3>'+escape(sector.replaceAll('-',' '))+'</h3><div class="map-grid">'+members.map(tile).join('')+'</div></section>').join('');
+  const sectors=[...groups.keys()].map(s=>'<option value="'+escape(s)+'">'+escape(s.replaceAll('-',' '))+'</option>').join('');
+  return `<section class="panel" id="disclosure-map">
+    <h2>${funds?'Fund NAV returns':'Company fundamentals'}</h2>
+    <p class="muted">${funds?'Total returns at net asset value through each report date. GLD multi-year returns use compounded annual figures.':'Annual filing metrics through the fiscal dates shown.'} These figures can cover different periods. Daily market moves appear in the provider chart below.</p>
+    <div class="map-controls" hidden><div role="group" aria-label="Metric">${choices.map((label,i)=>'<button type="button" data-map-index="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')}</div>
+    <select aria-label="Filter by sector"><option value="">All groups</option>${sectors}</select></div>
+    <div class="map-scale"><strong aria-live="polite">${choices[0]}</strong><span>−30% <i></i> +30%</span></div>
+    ${sections}<p class="muted">Equal-size tiles. Color intensity caps at 30% in either direction. Gray indicates zero or unavailable data. Select a tile to open the report.</p>
+  </section>`;
 }

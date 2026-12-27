@@ -36,3 +36,22 @@ body{background:var(--page);color:var(--ink)}a{color:var(--accent)}.muted,.page-
 .fund-principal{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;margin:18px 0}
 .fund-principal input{max-width:100%;background:var(--surface-soft);color:var(--ink);border:1px solid var(--border);padding:10px 12px;border-radius:8px;font:inherit}
 [data-nav-factor]{overflow-wrap:anywhere}
+.market-embed:has(tv-heatmap:not(:defined)){min-height:0}
+tv-heatmap:not(:defined),.market-embed:has(tv-heatmap:defined) .heatmap-help{display:none!important}
+.heatmap-help{padding:12px}
+.map-controls:not([hidden]),.map-scale,.map-controls div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.map-controls div{justify-content:flex-start}
+.map-controls :is(button,select){border:1px solid var(--border);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface-soft);cursor:pointer;max-width:100%}
+.map-controls button[aria-pressed=true]{background:#1559ba;color:white;border-color:#1559ba}
+.map-scale{font-size:13px;margin:20px 0}.map-scale span{display:flex;gap:8px;align-items:center}.map-scale i{display:block;width:112px;height:9px;border-radius:8px;background:linear-gradient(90deg,#932a44,#f8c1c7,#e2e8ef,#9decce,#08674f)}
+#disclosure-map h3{text-transform:capitalize;font-size:15px;margin:18px 0 8px}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(108px,100%),1fr));gap:6px}
+.map-grid a{border-radius:9px;overflow:hidden;text-decoration:none;position:relative}
+.map-cell:not([hidden]){display:grid;gap:1px;padding:11px;font-size:15px;font-variant-numeric:tabular-nums}
+.map-cell small{font-size:11px}.neutral{background:var(--surface-soft);color:var(--ink)}
+.gain1{background:#beefde;color:#084938}.gain2{background:#77d3af;color:#073c30}.gain3{background:#08674f;color:#fff}
+.loss1{background:#fcd8de;color:#70213a}.loss2{background:#f3a0ad;color:#58162b}.loss3{background:#932a44;color:#fff}
+@media(prefers-reduced-motion:no-preference){.map-grid a{transition:transform .18s}.map-grid a:hover{transform:translateY(-3px)}.map-cell:not([hidden]){animation:screen-in .22s ease-out}}
+.market-embed:has(.widget-warning){min-height:0}
+.widget-warning{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface-soft);color:var(--ink);font-size:14px;padding:14px;border-radius:8px}
+.widget-warning button{background:var(--surface);border:1px solid var(--border);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}

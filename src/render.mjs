@@ -1,6 +1,6 @@
 import {bulkSource} from './observations.mjs';
 import {seriesChart} from './series-chart.mjs';
-import {portalHeader,portalFooter,portalHome,securityNavigator,historyWidget,ratiosView,screener,toolsHome,investmentTool,marketDiscovery,statements,fxHistoryView,dataStatus,treasuryView} from './portal.mjs';
+import {portalHeader,portalFooter,portalHome,securityNavigator,historyWidget,ratiosView,screener,toolsHome,investmentTool,marketDiscovery,disclosureMap,statements,fxHistoryView,dataStatus,treasuryView} from './portal.mjs';
 import { securities, currencies, metrics, facets, slug, widgetSymbol } from '../data/catalog.mjs';
 import { stockPath,currencyPath,pairPath,records,snapshot,fundReport } from './model.mjs';
 const h = value => String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -59,7 +59,7 @@ function content(page,pages) {
     case 'sector-performance':
     case 'live-screener':
     case 'etf-heatmap':
-    case 'heatmap': return panel(page.title,marketDiscovery(page.kind))+panel('Explore markets',list([link('/markets/','All sectors'),link('/markets/movers/','Market movers'),link('/markets/sector-performance/','Sector performance'),link('/markets/heatmap/','Market heatmap'),link('/markets/etf-heatmap/','ETF heatmap'),link('/markets/live-screener/','Live stock screener')]));
+    case 'heatmap': return disclosureMap(page.kind)+panel(page.title,marketDiscovery(page.kind))+panel('Explore markets',list([link('/markets/','All sectors'),link('/markets/movers/','Market movers'),link('/markets/sector-performance/','Sector performance'),link('/markets/heatmap/','Market heatmap'),link('/markets/etf-heatmap/','ETF heatmap'),link('/markets/live-screener/','Live stock screener')]));
     case 'markets': return '<div class="tool-card-grid">'+[...(pages.has('/treasury/')?[['/treasury/','US Treasury yields']]:[]),['/markets/movers/','Market movers'],['/markets/sector-performance/','Sector performance'],['/markets/heatmap/','Market heatmap'],['/markets/live-screener/','Live stock screener'],['/markets/etf-heatmap/','ETF heatmap'],['/screener/','Fundamental screener']].map(([url,title])=>'<a class="tool-card" href="'+url+'"><span class="tool-icon">↗</span><h3>'+title+'</h3></a>').join('')+'</div>'+panel('Sectors',list([...new Set(securities.map(s=>s.sector))].map(sec=>link('/markets/'+sec+'/',sec))));
     case 'sector': return panel('Securities',securityTable(securities.filter(s=>s.sector===sector)));
     case 'entity': return '<div class="summary-grid"><div class="stat"><span>Symbol</span><strong>'+h(s.symbol)+'</strong></div><div class="stat"><span>Exchange</span><strong>'+h(s.exchange)+'</strong></div><div class="stat"><span>Sector</span>'+link('/markets/'+s.sector+'/',s.sector)+'</div></div>'+panel('Market price & chart',marketWidget(s))+panel(s.type==='etfs'?'Fund profile':'Company profile','<p>'+h(s.description)+'</p>'+(s.cik?factsSource(s):fundLinks(s)))+(fundReport(s)?panel('Fund statistics',fundDetails(s,fundReport(s))):'')+(s.type==='stocks'?panel('Company fundamentals',fundamentalsWidget(s)):'')+panel('Financial research',sectionLinks(s,pages)||'')+panel('Compare related securities',list(securities.filter(x=>x.type===s.type&&x.id!==s.id&&pages.has(comparePath(s,x))).map(x=>link(comparePath(s,x),s.symbol+' vs '+x.symbol))));
