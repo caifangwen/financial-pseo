@@ -256,6 +256,7 @@ for(const chart of document.querySelectorAll('.series-chart')){
   });
   svg.addEventListener('pointerleave',clearInspection);
   svg.addEventListener('keydown',event=>{
+    if(event.key==='Home'||event.key==='End'){event.preventDefault();show(event.key==='Home'?0:visible.length-1)}
     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
       event.preventDefault();
       const index=selected<0?visible.length-1:selected+(event.key==='ArrowRight'?1:-1);show(index);

@@ -75,3 +75,20 @@ test('screeners supply numeric inputs and preserve missing observations',()=>{
     }
   }
 });
+test('issuer dividends have ordered dates, matching charts and independent indexing',()=>{
+  for(const ticker of ['aapl','msft','adbe']){
+    const page=pages.get('/stocks/nasdaq-'+ticker+'/dividends/');
+    const events=page.data.events;
+    assert.equal(page.indexable,!!events?.length);
+    if(!events)continue;
+    const html=render(page,pages,origin);
+    assert.match(html,/data-chart-unit="dividend"/);
+    assert.ok(events.length>=24);
+    events.forEach((event,i)=>{
+      assert.ok(event.amount>0 && event.declared<=event.record && event.record<=event.payable);
+      assert.ok(!i||event.payable<events[i-1].payable);
+      assert.ok(html.includes(event.payable));
+    });
+    if(ticker==='aapl')assert.ok(events.some(e=>e.payable==='2026-11-16'&&e.amount===0.27));
+  }
+});

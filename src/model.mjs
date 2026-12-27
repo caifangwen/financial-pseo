@@ -6,6 +6,7 @@ import {snapshot,stockPath,records,fundReport} from './observations.mjs';
 export {snapshot,stockPath,records,fundReport};
 export const currencyPath = c => '/currencies/'+c.code.toLowerCase()+'/';
 export const pairPath = (a,b) => '/convert/'+a.code.toLowerCase()+'-to-'+b.code.toLowerCase()+'/';
+const dividends=JSON.parse(readFileSync(new URL('../data/dividends.json',import.meta.url)));
 const historicalRates=JSON.parse(readFileSync(new URL('../data/fx-history.json',import.meta.url)));
 export function pairHistory(a,b){
   return Object.entries(historicalRates.observations).sort(([a],[b])=>a.localeCompare(b)).flatMap(([date,rates])=>{
@@ -34,7 +35,8 @@ export function registry() {
       if(s.type==='stocks'){
         const calculated=ratios(s);
         add(stockPath(s)+'valuation/','valuation',s.symbol+' valuation','Explore market valuation and earnings per share for '+s.name,{s},false);
-        add(stockPath(s)+'dividends/','dividends',s.symbol+' dividends','Review dividend information and estimate income from '+s.name,{s},false);
+        const events=dividends[s.symbol];
+        add(stockPath(s)+'dividends/','dividends',s.symbol+' dividends','Review dividend information and estimate income from '+s.name,{s,events},!!events?.length,events?.[0]?.declared);
         add(stockPath(s)+'forecast/','forecast',s.symbol+' earnings outlook','Explore reported earnings and build a transparent investment scenario for '+s.name,{s},false);
         if(ratioDefinitions.some(r=>calculated[r.id].length)) add(stockPath(s)+'ratios/','ratios',s.symbol+' financial ratios','Profitability, balance sheet leverage and annual revenue trends for '+s.name,{s,calculated},true,ratioDefinitions.flatMap(r=>calculated[r.id]).map(r=>r.filed).sort().at(-1));
       }

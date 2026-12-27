@@ -35,6 +35,8 @@ jobs:
           npm run refresh || echo "::warning::Some SEC or FX sources failed; prior observations retained."
       - name: Refresh historical FX rates
         run: node src/refresh-fx-history.mjs || echo "::warning::FX history source unavailable."
+      - name: Refresh Microsoft cash dividends
+        run: python src/refresh-dividends.py || echo "::warning::Dividend workbook unavailable or invalid. Prior observations retained."
       - name: Refresh Treasury yield curves
         run: python src/refresh-treasury.py || echo "::warning::Treasury source unavailable."
       - name: Import public annual SEC sample
@@ -54,7 +56,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/snapshot.json data/fx-history.json data/treasury.json
+          git add data/dividends.json data/snapshot.json data/fx-history.json data/treasury.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh financial source snapshots'
             git push origin HEAD:main

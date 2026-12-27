@@ -1,3 +1,4 @@
+import {seriesChart} from './series-chart.mjs';
 import {portalHeader,portalFooter,portalHome,securityNavigator,historyWidget,ratiosView,screener,toolsHome,investmentTool,marketDiscovery,statements,fxHistoryView,dataStatus,treasuryView} from './portal.mjs';
 import { securities, currencies, metrics, facets, slug, widgetSymbol } from '../data/catalog.mjs';
 import { stockPath,currencyPath,pairPath,records,snapshot,fundReport } from './model.mjs';
@@ -40,7 +41,7 @@ function content(page,pages) {
     case 'home': return portalHome(securityTable);
     case 'screener': return screener(type);
     case 'valuation': return panel('Market valuation & fundamentals',fundamentalsWidget(s))+panel('Reported earnings per share',(()=>{const eps=metrics.find(m=>m.id==='eps');const latest=records(s,eps).at(-1);return latest?'<p>Latest reported diluted EPS: <strong>'+money(latest.value)+'</strong> · '+h(latest.end)+'</p>'+link(stockPath(s)+'metrics/eps/','See reported EPS history'):'<p>Reported EPS is currently unavailable in the structured dataset.</p>';})());
-    case 'dividends': return panel('Dividend and financial data',fundamentalsWidget(s))+panel('Dividend income calculator',link('/tools/dividend-income/','Estimate dividend income')+'<p>Dividend distributions and yields vary with corporate declarations and market prices.</p>');
+    case 'dividends': return dividendHistory(s,page.data.events)+panel('Dividend and financial data',fundamentalsWidget(s))+panel('Dividend income calculator',link('/tools/dividend-income/','Estimate dividend income')+'<p>Dividend distributions and yields vary with corporate declarations and market prices.</p>');
     case 'forecast': return panel('Analyst research and earnings','<p>Review provider-hosted analyst estimates and reported earnings.</p>'+link('https://www.tradingview.com/symbols/'+widgetSymbol(s).replace(':','-')+'/forecast/','View analyst estimates on TradingView')+'<p>Forecasts are subject to revision.</p>')+investmentTool('earnings-scenario',(()=>{const latest=records(s,metrics.find(m=>m.id==='eps')).at(-1);return latest&&latest.value>=0?{eps:latest.value}:{};})());
     case 'history': return panel('Historical prices',historyWidget(s));
     case 'ratios': return ratiosView(s,page.data.calculated);
@@ -87,4 +88,18 @@ export function render(page,pages,origin) {
   const canonical=origin+page.path;
   const related=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,item:origin+c.path}))}).replaceAll('<','\\u003c');
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(page.title)+' | Market Atlas</title><meta name="description" content="'+h(page.description)+'"><meta name="robots" content="'+(page.indexable?'index,follow':'noindex,follow')+'"><link rel="canonical" href="'+h(canonical)+'"><meta property="og:title" content="'+h(page.title)+'"><meta property="og:description" content="'+h(page.description)+'"><meta property="og:url" content="'+h(canonical)+'"><script type="application/ld+json">'+related+'</script><script>try{const t=JSON.parse(localStorage.getItem("atlas-theme"));document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}</script><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>'+portalHeader(page)+'<main id="content">'+ (page.kind==='home'?'':'<div class="breadcrumbs">'+crumbs.map(c=>link(c.path,c.title)).join(' <span>›</span> ')+'</div><div class="page-heading"><h1>'+h(page.title)+'</h1><p>'+h(page.description)+'</p></div>')+(page.data.s?securityNavigator(page.data.s,pages,page.path):'')+content(page,pages)+'</main>'+portalFooter()+'</body></html>';
+}
+
+function dividendHistory(s,events){
+  if(!events?.length)return '';
+  const apple=s.symbol==='AAPL';
+  const source=apple?'https://investor.apple.com/dividend-history/default.aspx':'https://www.microsoft.com/en-us/Investor/dividends-and-stock-history.aspx';
+  const note=apple?'Manually verified from 2021 onward. Apple reports unadjusted amounts and does not list ex-dividend dates in this table.':'Quarterly declarations from the Microsoft workbook. Special distributions outside this series are excluded.';
+  const points=events.map(e=>({date:e.payable,value:e.amount})).reverse();
+  return panel('Declared dividends · USD per share',
+    '<p>'+events.length+' declarations by payable date. Future dates are scheduled. Payment is not independently confirmed.</p>'+
+    seriesChart(points,{unit:'dividend',label:s.symbol+' quarterly dividend per share by payable date'})+
+    '<p class="muted">'+link(source,s.name+' investor relations')+' · '+note+'</p>')+
+    panel('Cash dividend schedule',table(['Payable','USD per share','Declared',...(apple?[]:['Ex-dividend']),'Record'],
+      events.map(e=>[h(e.payable),'$'+e.amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}),h(e.declared),...(apple?[]:[h(e.ex)]),h(e.record)])));
 }
