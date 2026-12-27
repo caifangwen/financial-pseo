@@ -60,7 +60,7 @@ function content(page,pages) {
     case 'sector': return panel('Securities',securityTable(securities.filter(s=>s.sector===sector)));
     case 'entity': return '<div class="summary-grid"><div class="stat"><span>Symbol</span><strong>'+h(s.symbol)+'</strong></div><div class="stat"><span>Exchange</span><strong>'+h(s.exchange)+'</strong></div><div class="stat"><span>Sector</span>'+link('/markets/'+s.sector+'/',s.sector)+'</div></div>'+panel('Market price & chart',marketWidget(s))+panel(s.type==='etfs'?'Fund profile':'Company profile','<p>'+h(s.description)+'</p>'+(s.cik?factsSource(s):fundLinks(s)))+(fundReport(s)?panel('Fund statistics',fundDetails(s,fundReport(s))):'')+(s.type==='stocks'?panel('Company fundamentals',fundamentalsWidget(s)):'')+panel('Financial research',sectionLinks(s,pages)||'')+panel('Compare related securities',list(securities.filter(x=>x.type===s.type&&x.id!==s.id&&pages.has(comparePath(s,x))).map(x=>link(comparePath(s,x),s.symbol+' vs '+x.symbol))));
     case 'fund-report': return panel(page.data.report.kind==='fact-sheet'?'Issuer fund fact sheet':page.data.report.kind==='sec-report'?'SEC annual financial disclosure':'Annual shareholder report',fundDetails(s,page.data.report))+panel('Fund profile',link(stockPath(s),s.name));
-    case 'quarterly': return panel('Quarterly financial observations',table(['Metric','Latest reported value','Quarter end','Filed'],available.map(m=>{const latest=records(s,m,'quarterly').at(-1);return [h(m.name),money(latest.value),h(latest.end),h(latest.filed)];}))+ '<p class="muted">Quarterly flow figures cover approximately three months; balance sheet figures are period-end values.</p>'+factsSource(s));
+    case 'quarterly': return quarterlyView(s,available);
     case 'statement': return panel(page.data.statementTitle,statements(s,available)+factsSource(s));
     case 'financials': return panel('Financial overview',fundamentalsWidget(s))+panel('Annual financial statement',table(['Metric','Latest annual value','Period','Filed'],available.map(m=>{const latest=records(s,m).at(-1);return [link(stockPath(s)+'metrics/'+m.id+'/',m.name),money(latest.value),h(latest.end),h(latest.filed)];}))+factsSource(s));
     case 'metric': {const maximum=Math.max(...rows.map(r=>Math.abs(r.value)),1);return panel(m.name+' by fiscal year','<p>'+h(m.definition)+'</p><div class="bars">'+rows.map(r=>'<div class="bar-row"><span>'+h(r.end)+'</span><div class="bar-track"><i style="width:'+Math.abs(r.value)/maximum*100+'%"></i></div><strong>'+money(r.value)+'</strong></div>').join('')+'</div>'+table(['Period end','Reported value','Filed'],rows.slice().reverse().map(r=>[h(r.end),money(r.value),h(r.filed)+(r.dataset?' · '+link(r.dataset,'SEC data compiled by RowShelf'):'')+(r.source?' · '+link(r.source,'Annual report'):r.accession?' · '+link('https://www.sec.gov/Archives/edgar/data/'+Number(s.cik)+'/'+r.accession.replaceAll('-','')+'/'+r.accession+'-index.htm','Filing'):'')]))+factsSource(s))+panel('More financial metrics',sectionLinks(s,pages));}
@@ -102,4 +102,28 @@ function dividendHistory(s,events){
     '<p class="muted">'+link(source,s.name+' investor relations')+' · '+note+'</p>')+
     panel('Cash dividend schedule',table(['Payable','USD per share','Declared',...(apple?[]:['Ex-dividend']),'Record'],
       events.map(e=>[h(e.payable),'$'+e.amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}),h(e.declared),...(apple?[]:[h(e.ex)]),h(e.record)])));
+}
+
+function quarterlyView(s,available){
+  const series=new Map(available.map(m=>[m.id,records(s,m,'quarterly')]));
+  const ends=[...new Set([...series.values()].flat().map(r=>r.end))].sort().reverse();
+  const revenue=series.get('revenue')??[];
+  const chart=revenue.length>1?panel('Quarterly revenue · USD millions',
+    seriesChart(revenue.map(r=>({date:r.end,value:r.value/1e6})),{unit:'quarterly',label:s.symbol+' quarterly revenue'})):'';
+  const tables=[['Income statement',['revenue','operating-income','net-income','eps']],
+    ['Cash flow',['operating-cash-flow','capex']],['Balance sheet',['cash','assets','liabilities','equity']]].map(([title,ids])=>{
+    const columns=ids.map(id=>available.find(m=>m.id===id)).filter(Boolean);
+    if(!columns.length)return '';
+    const rows=ends.flatMap(end=>{
+      const entries=columns.map(m=>series.get(m.id).find(r=>r.end===end));
+      if(!entries.some(Boolean))return [];
+      return [[h(end),...entries.map((r,i)=>r?'$'+(columns[i].id==='eps'?r.value:r.value/1e6).toLocaleString('en-US',{minimumFractionDigits:columns[i].id==='eps'?2:0,maximumFractionDigits:3}):'—')]];
+    });
+    return panel(title,table(['Quarter end',...columns.map(m=>m.name)],rows));
+  }).join('');
+  const sources=ends.flatMap(end=>{
+    const unique=new Map([...series.values()].flat().filter(r=>r.end===end).map(r=>[r.source??('https://www.sec.gov/edgar/browse/?CIK='+s.cik),r]));
+    return [...unique].map(([url,r])=>[h(end),h(r.filed),link(url,r.source?'Issuer release':'SEC filings')]);
+  });
+  return chart+'<p>USD millions except diluted EPS in USD per share. Income and cash flow cover a single quarter. Balance sheet figures are period-end snapshots. Capital expenditure is shown as a positive outlay.</p>'+tables+panel('Report sources',table(['Quarter end','Published','Source'],sources));
 }

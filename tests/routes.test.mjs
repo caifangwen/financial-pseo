@@ -92,3 +92,21 @@ test('issuer dividends have ordered dates, matching charts and independent index
     if(ticker==='aapl')assert.ok(events.some(e=>e.payable==='2026-11-16'&&e.amount===0.27));
   }
 });
+test('Microsoft quarterly disclosures contain reconciled single-quarter data',async()=>{
+  const {snapshot}=await import('../src/observations.mjs');
+  const reports=snapshot.quarterly['us-microsoft'];
+  assert.ok(reports.revenue.length>=12);
+  for(const {end,source} of reports.revenue){
+    if(!source?.includes('microsoft.com'))continue;
+    const value=key=>reports[key].find(r=>r.end===end).value;
+    assert.equal(value('assets'),value('liabilities')+value('equity'));
+    assert.ok(value('eps')>0&&value('eps')<100);
+    if(end==='2026-06-30'){
+      assert.equal(value('revenue'),90007000000);
+      assert.equal(value('operating-cash-flow'),55441000000);
+    }
+  }
+  const html=render(pages.get('/stocks/nasdaq-msft/quarterly/'),pages,origin);
+  assert.match(html,/data-chart-unit="quarterly"/);
+  assert.match(html,/Report sources/);
+});

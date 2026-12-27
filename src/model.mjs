@@ -45,7 +45,7 @@ export function registry() {
         if(report) add(stockPath(s)+'fund-report/','fund-report',s.symbol+(report.kind==='fact-sheet'?' fund fact sheet':' annual fund report'),'Net assets and portfolio statistics from '+s.name+' issuer disclosure.',{s,report},true,report.period);
       }
       const quarterly=metrics.filter(m=>records(s,m,'quarterly').length);
-      if(quarterly.length) add(stockPath(s)+'quarterly/','quarterly',s.symbol+' quarterly financials','Quarterly SEC financial observations for '+s.name,{s,available:quarterly},true,quarterly.flatMap(m=>records(s,m,'quarterly')).map(r=>r.filed).sort().at(-1));
+      if(quarterly.length) add(stockPath(s)+'quarterly/','quarterly',s.symbol+' quarterly financials','Quarterly financial statements and disclosures for '+s.name,{s,available:quarterly},true,quarterly.flatMap(m=>records(s,m,'quarterly')).map(r=>r.filed).sort().at(-1));
       if(available.length) {
         const lastmod=available.flatMap(m=>records(s,m).map(r=>r.filed)).sort().at(-1);
         add(stockPath(s)+'financials/','financials',s.symbol+' financial statements','Annual financial data for '+s.name,{s,available},true,lastmod);
