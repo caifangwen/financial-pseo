@@ -103,20 +103,73 @@ personalList('#recent-items','atlas-recent');
 const screen=document.querySelector('#screen-rows');
 if(screen){
   const rows=[...screen.rows];
+  const controls=[...document.querySelectorAll('.screener-controls input,.screener-controls select')];
+  const feedback=document.querySelector('#screen-feedback');
+  const params=new URLSearchParams(location.search);
+  const key=input=>input.id.slice(7);
+  for(const input of controls){
+    const initial=params.get(key(input));
+    if(initial!==null && (!input.options||[...input.options].some(o=>o.value===initial)))input.value=initial;
+    input.addEventListener('input',filter);
+  }
   function filter(){
-    const q=document.querySelector('#screen-search').value.trim().toLowerCase(),sector=document.querySelector('#screen-sector').value,sort=document.querySelector('#screen-sort').value;
+    feedback.textContent='';
+    const q=document.querySelector('#screen-search').value.trim().toLowerCase();
+    const sector=document.querySelector('#screen-sector').value;
+    const [field,dir]=document.querySelector('#screen-sort').value.split('-');
+    const limits=controls.filter(i=>i.dataset.limit&&i.value!=='');
     const sorted=[...rows].sort((a,b)=>{
-      if(sort==='symbol')return a.dataset.name.localeCompare(b.dataset.name);
-      if(a.dataset.value===''||b.dataset.value==='')return Number(a.dataset.value==='')-Number(b.dataset.value==='');
-      return (Number(a.dataset.value)-Number(b.dataset.value))*(sort==='desc'?-1:1);
+      if(field==='symbol')return a.dataset.name.localeCompare(b.dataset.name);
+      const x=a.dataset[field],y=b.dataset[field];
+      if(!x||!y)return Number(!x)-Number(!y);
+      return (x-y)*(dir==='desc'?-1:1);
     });
     let count=0;
-    for(const row of sorted){const visible=row.dataset.name.toLowerCase().includes(q)&&(!sector||row.dataset.sector===sector);row.hidden=!visible;if(visible)count++;screen.append(row)}
-    document.querySelector('#screen-count').textContent=count+(count===1?' security':' securities');
+    for(const row of sorted){
+      const data=row.dataset;
+      row.hidden=!data.name.toLowerCase().includes(q)||(sector&&data.sector!==sector)||!limits.every(input=>{
+        const metric=input.dataset.limit,value=data[metric],bound=input.valueAsNumber*input.dataset.scale;
+        return value!==''&&(metric==='fee'?Number(value)<=bound:Number(value)>=bound);
+      });
+      if(!row.hidden)count++;
+    }
+    screen.replaceChildren(...sorted);
+    document.querySelector('#screen-count').textContent=count?count+(count===1?' security':' securities'):'No matches. Try resetting your filters.';
+    document.querySelector('#screen-export').disabled=!count;
+    const url=new URL(location.href);
+    for(const input of controls){
+      const name=key(input);
+      if(input.value && !(name==='sort'&&input.value==='symbol'))url.searchParams.set(name,input.value);
+      else url.searchParams.delete(name);
+    }
+    if(url.href!==location.href)history.replaceState(null,'',url);
   }
-  for(const id of ['screen-search','screen-sector','screen-sort'])document.querySelector('#'+id).addEventListener('input',filter);
+  document.querySelector('#screen-clear').onclick=()=>{
+    for(const input of controls)if(input.options)input.selectedIndex=0;else input.value='';
+    filter();
+  };
+  document.querySelector('#screen-copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(location.href);feedback.textContent='Link copied'}
+    catch{feedback.textContent='Copy the link from your address bar'}
+  };
+  document.querySelector('#screen-export').onclick=()=>{
+    const metrics=controls.filter(i=>i.dataset.limit).map(i=>i.dataset.limit);
+    const table=screen.closest('table');
+    const records=[...table.rows].filter(row=>!row.hidden).map(row=>[...row.cells].map((cell,i)=>{
+      const metric=metrics[i-3];
+      const value=metric&&row.parentNode===screen?row.dataset[metric]:cell.textContent;
+      const unit=metric&&row.parentNode!==screen?({assets:' (USD)',revenue:' (USD)',income:' (USD)',fee:' (%)',margin:' (%)'}[metric]||''):'';
+      return '"'+(value+unit).replaceAll('"','""')+'"';
+    }).join(','));
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([records.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    link.download='market-atlas'+location.pathname.replaceAll('/','-')+'reports.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
   filter();
 }
+
 const investment=document.querySelector('#investment-form');
 if(investment){
   const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});

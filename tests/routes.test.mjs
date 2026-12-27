@@ -61,3 +61,17 @@ test('Treasury research links to available maturity histories',()=>{
   assert.ok(render(home,pages,origin).includes('/treasury/10-year/'));
   assert.ok(render(tenYear,pages,origin).includes('Daily yields'));
 });
+test('screeners supply numeric inputs and preserve missing observations',()=>{
+  for(const [path,keys] of [['/screener/',['revenue','income','margin']],['/etf-screener/',['assets','holdings','fee']]]){
+    const html=render(pages.get(path),pages,origin);
+    const rows=html.match(/<tr data-name="[^>]+>/g);
+    assert.ok(rows.length);
+    for(const key of keys){
+      assert.ok(html.includes('data-limit="'+key+'"'));
+      for(const row of rows){
+        const raw=row.match(new RegExp('data-'+key+'="([^"]*)"'))?.[1];
+        assert.ok(raw===''||Number.isFinite(Number(raw)));
+      }
+    }
+  }
+});
