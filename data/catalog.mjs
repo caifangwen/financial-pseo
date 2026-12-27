@@ -584,6 +584,18 @@ for(const s of securities.filter(s=>vanguardFactsheets[s.symbol])){
   s.report='https://fund-docs.vanguard.com/F'+vanguardFactsheets[s.symbol]+'.pdf';
   s.reportKind='fact-sheet';
 }
+const isharesFactsheets={
+  AGG:'agg-ishares-core-u-s-aggregate-bond-etf',
+  IJH:'ijh-ishares-core-s-p-mid-cap-etf',
+  IJR:'ijr-ishares-core-s-p-small-cap-etf',
+  HYG:'hyg-ishares-iboxx-high-yield-corporate-bond-etf',
+  LQD:'lqd-ishares-iboxx-investment-grade-corporate-bond-etf'
+};
+for(const s of securities.filter(s=>isharesFactsheets[s.symbol])){
+  s.annualReport=s.report;
+  s.report='https://www.blackrock.com/us/individual/literature/fact-sheet/'+isharesFactsheets[s.symbol]+'-fund-fact-sheet-en-us.pdf';
+  s.reportKind='ishares-fact-sheet';
+}
 export const widgetSymbol = s => (s.widgetExchange || (s.exchange==='NYSEARCA'?'AMEX':s.exchange))+':'+s.symbol;
 
 export const currencies = [

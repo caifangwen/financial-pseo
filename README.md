@@ -63,7 +63,7 @@ data are not copied into the public data repository.
 
 The automated refresh runs daily at 03:23 UTC using GitHub Actions, plus manual
 dispatch. It reads SEC Company Facts for annual and individual-quarter figures,
-Frankfurter for exchange rates, the RowShelf public FY2025 SEC sample, and official iShares annual shareholder PDFs and Vanguard fund fact sheets for
+Frankfurter for exchange rates, the RowShelf public FY2025 SEC sample, and official iShares annual shareholder PDFs, BlackRock and Vanguard fund fact sheets for
 fund-specific net assets, holdings, advisory fees and turnover. Install
 `requirements.txt` and run `python src/refresh-etfs.py` to refresh ETF data locally.
 Only successfully parsed observations are merged. Scanned reports may require
@@ -88,3 +88,5 @@ tools are illustrative and use explicitly entered assumptions.
 Historical currency pages show the last year of dated Frankfurter daily reference rates. The refresh retains prior observations after a source error, and cross-rates are computed from the same EUR reference date.
 
 Treasury yield curve and maturity history pages use daily U.S. Treasury Department CSV data. Fund fact sheets distinguish ETF-class assets from total fund assets; fees and source dates are displayed with each observation.
+
+Five fund disclosures (SPY, QQQ, DIA, GLD and SCHD) use verified 2026 SEC annual filings while direct SEC access is unavailable. The remaining ETF issuer PDFs refresh through the automated task.

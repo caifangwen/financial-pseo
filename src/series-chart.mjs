@@ -1,0 +1,8 @@
+export function seriesChart(rows,{unit='rate',label='Historical series'}={}){
+  const values=rows.map(row=>row.value);
+  const min=Math.min(...values),max=Math.max(...values),spread=max-min||Math.abs(max)*.01||1;
+  const points=rows.map((row,index)=>[30+index/Math.max(rows.length-1,1)*640,184-(row.value-min)/spread*145]);
+  const line=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
+  const format=value=>unit==='percent'?value.toFixed(2)+'%':value.toLocaleString('en-US',{maximumSignificantDigits:7});
+  return '<div class="series-chart" data-chart-unit="'+unit+'"><div class="chart-controls" role="group" aria-label="Chart time range">'+[['30','1M'],['90','3M'],['180','6M'],['365','1Y'],['all','All']].map(([days,title])=>'<button type="button" data-chart-range="'+days+'" aria-pressed="'+(days==='all')+'">'+title+'</button>').join('')+'<span class="chart-inspection" aria-live="polite"></span></div><svg class="fx-chart" viewBox="0 0 700 230" role="img" aria-label="'+label+'" tabindex="0"><path class="chart-grid" d="M30 39H670 M30 111H670 M30 184H670"/><path class="chart-area" d="'+line+' L670 184 L30 184Z"/><path class="chart-line" d="'+line+'"/><text class="chart-max" x="30" y="25">'+format(max)+'</text><text class="chart-min" x="30" y="202">'+format(min)+'</text><text class="chart-start" x="30" y="222">'+rows[0].date+'</text><text class="chart-end" x="670" y="222" text-anchor="end">'+rows.at(-1).date+'</text><path class="chart-guide" d="" visibility="hidden"/><circle class="chart-point" r="4" visibility="hidden"/></svg><script type="application/json" data-series-json>'+JSON.stringify(rows)+'</script></div>';
+}

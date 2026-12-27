@@ -40,7 +40,25 @@ def parse_vanguard_report(fund,first,text):
         raise ValueError('Invalid fact sheet fields')
     return result
 
+def parse_ishares_fact_sheet(fund,first):
+    if normalize(fund['name']) not in normalize(first) or not re.search(r'\b'+re.escape(fund['symbol'])+r'\b',first[:350]):
+        raise ValueError('Fact sheet identity does not match '+fund['symbol'])
+    date=re.search(r'Fact Sheet as of ([A-Za-z]+ \d{1,2}, \d{4})',first)
+    assets=re.search(r'Net Assets of Fund \(M\)\s*:\s*\$([\d,.]+)',first)
+    holdings=re.search(r'Number of Holdings\s*:\s*([\d,]+)',first)
+    expense=re.search(r'Expense Ratio[ \t]+([\d.]+)%',first)
+    if not (date and assets and holdings and expense):
+        raise ValueError('Missing iShares fact sheet fields')
+    result={'period':datetime.datetime.strptime(date.group(1),'%B %d, %Y').date().isoformat(),
+            'source':fund['report'],'kind':'fact-sheet','netAssets':float(assets.group(1).replace(',',''))*1_000_000,
+            'holdings':int(holdings.group(1).replace(',','')),'expenseRatio':float(expense.group(1))}
+    if not (result['netAssets']>0 and 0<result['holdings']<100000 and 0<=result['expenseRatio']<5):
+        raise ValueError('Invalid iShares fact sheet fields')
+    return result
+
 def parse_report(fund, first, text):
+    if fund.get('reportKind')=='ishares-fact-sheet':
+        return parse_ishares_fact_sheet(fund,first)
     if fund.get('reportKind')=='fact-sheet':
         return parse_vanguard_report(fund,first,text)
     if normalize(fund['name']) not in normalize(first):

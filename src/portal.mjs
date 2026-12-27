@@ -1,3 +1,4 @@
+import {seriesChart} from './series-chart.mjs';
 import {maturities} from './treasury.mjs';
 import { securities, currencies, widgetSymbol, metrics } from '../data/catalog.mjs';
 import { stockPath, records, fundReport, snapshot } from './model.mjs';
@@ -76,13 +77,9 @@ export function statements(s,available){
 }
 
 export function fxHistoryView(a,b,history){
-  const min=Math.min(...history.map(r=>r.value)),max=Math.max(...history.map(r=>r.value));
-  const spread=max-min||max*.01||1;
-  const points=history.map((r,index)=>[25+index/(history.length-1)*650,190-(r.value-min)/spread*155]);
-  const path=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
   const first=history[0],last=history.at(-1),change=(last.value/first.value-1)*100;
   const format=value=>value.toLocaleString('en-US',{maximumSignificantDigits:7});
-  return '<section class="panel"><div class="panel-heading"><div><h2>'+a.code+' / '+b.code+' exchange rate</h2><p>Official daily reference rates · '+first.date+' to '+last.date+'</p></div></div><div class="fx-summary"><strong>'+format(last.value)+' '+b.code+'</strong><span class="'+(change>=0?'positive':'negative')+'">'+(change>=0?'+':'')+change.toFixed(2)+'% over period</span></div><svg class="fx-chart" viewBox="0 0 700 235" role="img" aria-label="Historical exchange-rate line chart"><path class="chart-grid" d="M25 35H675 M25 112H675 M25 190H675"/><path class="chart-area" d="'+path+' L675 190 L25 190Z"/><path class="chart-line" d="'+path+'"/><text x="28" y="25">'+format(max)+'</text><text x="28" y="205">'+format(min)+'</text><text x="25" y="225">'+first.date+'</text><text x="675" y="225" text-anchor="end">'+last.date+'</text></svg><p class="muted">Source: <a href="https://frankfurter.dev/">Frankfurter official reference rates</a>. Bank and transaction rates may differ.</p></section><section class="panel"><h2>Daily exchange rates</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>1 '+a.code+' in '+b.code+'</th></tr></thead><tbody>'+history.slice().reverse().map(r=>'<tr><td>'+r.date+'</td><td>'+format(r.value)+'</td></tr>').join('')+'</tbody></table></div></section>';
+  return '<section class="panel"><div class="panel-heading"><div><h2>'+a.code+' / '+b.code+' exchange rate</h2><p>Official daily reference rates · '+first.date+' to '+last.date+'</p></div></div><div class="fx-summary"><strong>'+format(last.value)+' '+b.code+'</strong><span class="'+(change>=0?'positive':'negative')+'">'+(change>=0?'+':'')+change.toFixed(2)+'% over period</span></div>'+seriesChart(history,{label:'Historical exchange-rate chart'})+'<p class="muted">Source: <a href="https://frankfurter.dev/">Frankfurter official reference rates</a>. Bank and transaction rates may differ.</p></section><section class="panel"><h2>Daily exchange rates</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>1 '+a.code+' in '+b.code+'</th></tr></thead><tbody>'+history.slice().reverse().map(r=>'<tr><td>'+r.date+'</td><td>'+format(r.value)+'</td></tr>').join('')+'</tbody></table></div></section>';
 }
 
 export function dataStatus(pages){
@@ -92,7 +89,7 @@ export function dataStatus(pages){
     ['TradingView','Market prices and charts','Provider-hosted','Updates on provider schedule'],
     ['SEC Company Facts','Annual and quarterly filings',status.stockFailures?'Source access limited':'Refresh enabled',status.attemptedAt??'Pending'],
     ['RowShelf / SEC','Dated annual filing sample',count('financials')+' company pages','FY2025 sample and verified disclosures'],
-    ['Fund issuers','Annual reports and fact sheets',count('fund-report')+' ETF reports','Latest verified reporting date per fund'],
+    ['Fund issuers / SEC','Annual reports and fact sheets',count('fund-report')+' ETF reports','Latest verified reporting date per fund; SEC filing snapshots manually verified when direct access is unavailable'],
     ['Frankfurter','FX reference rates',snapshot.fx?'Available':'Pending',snapshot.fx?.date??'—'],
     ['Frankfurter','Historical FX',count('fx-history')+' pair histories','Daily reference dates'],
     ['U.S. Treasury','Par yield curve',count('treasury-rate')+' maturity histories','Official daily observations']
@@ -109,7 +106,6 @@ export function treasuryView(page,pages){
     return '<section class="panel"><div class="panel-heading"><div><h2>Yield curve</h2><p>Reference date '+date+'</p></div></div><div class="yield-curve">'+entries.map(([id,label])=>'<div><strong>'+values[id].toFixed(2)+'%</strong><div class="yield-track"><i style="height:'+Math.max(0,values[id]/max*100)+'%"></i></div><span>'+label+'</span></div>').join('')+'</div>'+source+'</section><section class="panel"><h2>Explore maturities</h2><div class="table-wrap"><table><thead><tr><th>Maturity</th><th>Yield</th><th>Reference date</th></tr></thead><tbody>'+entries.map(([id,label])=>'<tr><td>'+(pages.has('/treasury/'+id+'/')?anchor('/treasury/'+id+'/',label):label)+'</td><td>'+values[id].toFixed(2)+'%</td><td>'+date+'</td></tr>').join('')+'</tbody></table></div></section>';
   }
   const history=page.data.history;
-  const first=history[0],last=history.at(-1),min=Math.min(...history.map(x=>x.value)),max=Math.max(...history.map(x=>x.value)),spread=max-min||1;
-  const path=history.map((r,i)=>(i?'L':'M')+(25+i/(history.length-1)*650).toFixed(2)+' '+(190-(r.value-min)/spread*155).toFixed(2)).join(' ');
-  return '<section class="panel"><div class="fx-summary"><strong>'+last.value.toFixed(2)+'%</strong><span>'+last.date+'</span><span class="'+(last.value>=first.value?'positive':'negative')+'">'+((last.value-first.value)*100).toFixed(0)+' bp change over period</span></div><svg class="fx-chart" viewBox="0 0 700 235" role="img" aria-label="Historical Treasury yield chart"><path class="chart-grid" d="M25 35H675 M25 112H675 M25 190H675"/><path class="chart-line" d="'+path+'"/><text x="28" y="25">'+max.toFixed(2)+'%</text><text x="28" y="205">'+min.toFixed(2)+'%</text><text x="25" y="225">'+first.date+'</text><text x="675" y="225" text-anchor="end">'+last.date+'</text></svg>'+source+'</section><section class="panel"><h2>Daily yields</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Yield</th></tr></thead><tbody>'+history.slice().reverse().map(r=>'<tr><td>'+r.date+'</td><td>'+r.value.toFixed(2)+'%</td></tr>').join('')+'</tbody></table></div>'+anchor('/treasury/','View all maturities')+'</section>';
+  const first=history[0],last=history.at(-1);
+  return '<section class="panel"><div class="fx-summary"><strong>'+last.value.toFixed(2)+'%</strong><span>'+last.date+'</span><span class="'+(last.value>=first.value?'positive':'negative')+'">'+((last.value-first.value)*100).toFixed(0)+' bp change over period</span></div>'+seriesChart(history,{unit:'percent',label:'Historical Treasury yield chart'})+''+source+'</section><section class="panel"><h2>Daily yields</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Yield</th></tr></thead><tbody>'+history.slice().reverse().map(r=>'<tr><td>'+r.date+'</td><td>'+r.value.toFixed(2)+'%</td></tr>').join('')+'</tbody></table></div>'+anchor('/treasury/','View all maturities')+'</section>';
 }
