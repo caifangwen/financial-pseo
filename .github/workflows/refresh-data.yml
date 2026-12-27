@@ -56,6 +56,9 @@ jobs:
           python src/refresh-etfs.py || echo "::warning::Some fund reports could not be read; prior observations retained."
       - run: npm test
       - run: npm run build
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          FMP_PUBLIC_DATA: ${{ vars.FMP_PUBLIC_DATA }}
       - name: Commit validated snapshot
         run: |
           git config user.name 'github-actions[bot]'

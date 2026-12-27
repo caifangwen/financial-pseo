@@ -43,8 +43,8 @@ function content(page,pages) {
     case 'screener': return screener(type);
     case 'valuation': return valuationView(s,page.data.history)+panel('Market valuation & fundamentals',fundamentalsWidget(s));
     case 'dividends': return dividendHistory(s,page.data.events)+declaredDividends(s,page.data)+panel('Dividend and financial data',fundamentalsWidget(s))+panel('Dividend income calculator',link('/tools/dividend-income/','Estimate dividend income')+'<p>Dividend distributions and yields vary with corporate declarations and market prices.</p>');
-    case 'forecast': return panel('Analyst research and earnings','<p>Review provider-hosted analyst estimates and reported earnings.</p>'+link('https://www.tradingview.com/symbols/'+widgetSymbol(s).replace(':','-')+'/forecast/','View analyst estimates on TradingView')+'<p>Forecasts are subject to revision.</p>')+investmentTool('earnings-scenario',(()=>{const latest=records(s,metrics.find(m=>m.id==='eps')).at(-1);return latest&&latest.value>=0?{eps:latest.value}:{};})());
-    case 'history': return panel('Historical prices',historyWidget(s));
+    case 'forecast': return targetView(page.data.market)+panel('Analyst research and earnings','<p>Review provider-hosted analyst estimates and reported earnings.</p>'+link('https://www.tradingview.com/symbols/'+widgetSymbol(s).replace(':','-')+'/forecast/','View analyst estimates on TradingView')+'<p>Forecasts are subject to revision.</p>')+investmentTool('earnings-scenario',(()=>{const latest=records(s,metrics.find(m=>m.id==='eps')).at(-1);return latest&&latest.value>=0?{eps:latest.value}:{};})());
+    case 'history': return priceView(s,page.data.market);
     case 'ratios': return ratiosView(s,page.data.calculated);
     case 'watchlist': return '<section class="panel"><div id="watchlist-items" aria-live="polite"></div></section><section class="panel"><h2>Recently viewed</h2><div id="recent-items"></div></section>';
     case 'tools': return toolsHome();
@@ -170,4 +170,24 @@ function valuationView(s,history){
     '<p>Free cash flow equals operating cash flow less capital expenditure for the same fiscal period. Book equity is fiscal year-end stockholders’ equity. These measures can be less informative for financial institutions. EPS is shown as reported and may reflect different share bases after splits.</p>'+
     link(stockPath(s)+'financials/','Review financial statements and filings'))+
     (cash.length>=2?panel('Free cash flow · USD millions',seriesChart(cash,{unit:'annual',label:s.symbol+' annual free cash flow'})):'');
+}
+
+function targetView(market){
+  if(!market?.targets)return '';
+  const {low,mean,median,high}=market.targets;
+  const price=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'});
+  return panel('Analyst price targets · USD',table(['Low','Consensus','Median','High'],[[low,mean,median,high].map(price)])+
+    '<p>Retrieved '+market.date+' from '+link('https://site.financialmodelingprep.com/developer/docs/stable/price-target-consensus','Financial Modeling Prep')+'. Targets are analyst opinions and can change. The retrieval date does not identify when each analyst revised a target.</p>');
+}
+function priceView(s,market){
+  const rows=market?.prices;
+  const chart=rows?panel('Daily closes · USD',seriesChart(rows.map(r=>({date:r.date,value:r.close})),{label:s.symbol+' closing prices'})+
+    '<p>Through '+rows.at(-1).date+' · '+link('https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full','Financial Modeling Prep')+' · Closing prices exclude dividend reinvestment.</p>'+
+    '<details><summary>Daily prices and volume</summary>'+table(['Date','Open','High','Low','Close','Volume'],rows.slice().reverse().map(r=>[r.date,r.open,r.high,r.low,r.close,r.volume.toLocaleString('en-US')]))+'</details>'):'';
+  const local=panel('Explore your own price history',`<div class="price-import" data-symbol="${h(s.symbol)}">
+    <p>Load a daily CSV for ${h(s.symbol)}. Your file stays in this tab and clears on reload.</p>
+    <p class="muted">Use Date, Open, High, Low, Close, Volume and optionally Symbol. Use YYYY-MM-DD dates and ungrouped numbers. Maximum 10,000 rows or 2 MB.</p>
+    <label>Daily price CSV <input type="file" accept=".csv,text/csv"></label>
+    <button type="button" hidden>Clear</button><p role="status"></p><div data-import-result></div></div>`);
+  return chart+panel('Historical prices',historyWidget(s))+local;
 }

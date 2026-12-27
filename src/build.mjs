@@ -1,10 +1,12 @@
+import {loadMarkets} from './market-data.mjs';
+import {securities} from '../data/catalog.mjs';
 import {mkdir,writeFile,rm,cp} from 'node:fs/promises';
 import {registry} from './model.mjs';
 import {searchCatalog} from './research.mjs';
 import {render} from './render.mjs';
 const origin=(process.env.SITE_URL||'https://example.com').replace(/\/$/,'');
 if(!/^https?:\/\/[^/]+$/.test(origin)) throw Error('SITE_URL must be an absolute origin without a subpath.');
-const pages=registry();
+const pages=registry(await loadMarkets(securities));
 const output=new URL('../dist/',import.meta.url);
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});

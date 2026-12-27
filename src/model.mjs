@@ -19,7 +19,7 @@ export function rate(a,b) {
   if(!rates || !snapshot.fx.date || !Number.isFinite(rates[a.code]) || !Number.isFinite(rates[b.code]) || rates[a.code]<=0 || rates[b.code]<=0) return null;
   return rates[b.code]/rates[a.code];
 }
-export function registry() {
+export function registry(markets=new Map()) {
   const pages = new Map();
   const add = (path,kind,title,description,data={},indexable=true,lastmod) => {
     if(pages.has(path)) throw Error('Duplicate path '+path);
@@ -31,7 +31,8 @@ export function registry() {
     for(const s of securities.filter(s=>s.type===type)) {
       add(stockPath(s),'entity',s.symbol+' — '+s.name,s.description,{s});
       const available=metrics.filter(m=>records(s,m).length);
-      add(stockPath(s)+'history/','history',s.symbol+' historical price chart','Explore historical price movements for '+s.name,{s},false);
+      const market=markets.get(s.symbol);
+      add(stockPath(s)+'history/','history',s.symbol+' historical price chart','Explore historical price movements for '+s.name,{s,market},!!market?.prices,market?.prices?.at(-1)?.date);
       if(s.type==='stocks'){
         const calculated=ratios(s);
         const history=valuationHistory(s);
@@ -44,7 +45,7 @@ export function registry() {
         const dates=[...declared,...quarterlyDeclared,...paid,...quarterlyPaid].map(r=>r.filed);
         if(events)dates.push(events[0].declared);
         add(stockPath(s)+'dividends/','dividends',s.symbol+' dividends','Review dividend information and estimate income from '+s.name,{s,events,declared,quarterlyDeclared,paid,quarterlyPaid},dates.length>0,dates.sort().at(-1));
-        add(stockPath(s)+'forecast/','forecast',s.symbol+' earnings outlook','Explore reported earnings and build a transparent investment scenario for '+s.name,{s},false);
+        add(stockPath(s)+'forecast/','forecast',s.symbol+' earnings outlook','Explore reported earnings and build a transparent investment scenario for '+s.name,{s,market},!!market?.targets,market?.date);
         if(ratioDefinitions.some(r=>calculated[r.id].length)) add(stockPath(s)+'ratios/','ratios',s.symbol+' financial ratios','Profitability, balance sheet leverage and annual revenue trends for '+s.name,{s,calculated},true,ratioDefinitions.flatMap(r=>calculated[r.id]).map(r=>r.filed).sort().at(-1));
       }
       if(s.type==='etfs'){

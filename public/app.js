@@ -304,3 +304,80 @@ if(coverage){
     coverage.querySelector('#coverage-total').textContent=count?count+(count===1?' security':' securities'):'No matches';
   });
 }
+
+const importer=document.querySelector('.price-import');
+if(importer){
+  const file=importer.querySelector('input');
+  const reset=importer.querySelector('button');
+  const status=importer.querySelector('[role=status]');
+  const output=importer.querySelector('[data-import-result]');
+  let observer,revision=0;
+  function clearPrices(){
+    revision++;
+    observer?.disconnect();
+    output.replaceChildren();
+    status.textContent='';
+    reset.hidden=true;
+  }
+  reset.onclick=()=>{clearPrices();file.value=''};
+  file.onchange=async()=>{
+    clearPrices();
+    const selected=file.files[0],current=revision;
+    if(!selected)return;
+    reset.hidden=false;
+    try{
+      if(selected.size>2000000)throw Error('Choose a CSV smaller than 2 MB.');
+      const {parsePrices}=await import('/prices.js');
+      const rows=parsePrices(await selected.text(),importer.dataset.symbol);
+      if(revision!==current)return;
+      const range=document.createElement('select');
+      range.setAttribute('aria-label','Trading sessions');
+      for(const size of [20,60,120,250])range.add(new Option('Last '+size+' sessions',size));
+      range.value='60';
+      const canvas=document.createElement('canvas');
+      canvas.tabIndex=0;
+      canvas.setAttribute('aria-label','Daily candlesticks. Use left and right arrows to inspect a session.');
+      const readout=document.createElement('p');
+      readout.setAttribute('aria-live','polite');
+      output.append(range,canvas,readout);
+      let visible,index;
+      function draw(){
+        const w=canvas.clientWidth,h=260,dpr=window.devicePixelRatio||1;
+        canvas.width=w*dpr;canvas.height=h*dpr;
+        const ctx=canvas.getContext('2d');
+        ctx.scale(dpr,dpr);
+        const low=Math.min(...visible.map(r=>r.low)),high=Math.max(...visible.map(r=>r.high));
+        const maxVolume=Math.max(1,...visible.map(r=>r.volume));
+        const y=v=>12+(high-v)/(high-low||1)*188;
+        const step=w/visible.length;
+        visible.forEach((r,i)=>{
+          const x=(i+.5)*step,b=Math.max(1,step*.64);
+          if(i===index){ctx.fillStyle='rgba(95,145,230,.2)';ctx.fillRect(x-step/2,0,step,h)}
+          ctx.fillStyle=r.close>=r.open?'#149a75':'#da5058';
+          ctx.fillRect(x-.5,y(r.high),1,Math.max(1,y(r.low)-y(r.high)));
+          ctx.fillRect(x-b/2,y(Math.max(r.open,r.close)),b,Math.max(1,Math.abs(y(r.open)-y(r.close))));
+          ctx.globalAlpha=.55;ctx.fillRect(x-b/2,h,b,-r.volume/maxVolume*42);ctx.globalAlpha=1;
+        });
+        const r=visible[index];
+        readout.textContent=r.date+' · Open '+r.open+' · High '+r.high+' · Low '+r.low+' · Close '+r.close+' · Volume '+r.volume.toLocaleString('en-US');
+      }
+      range.onchange=()=>{
+        visible=rows.slice(-Number(range.value));index=visible.length-1;
+        const first=visible[0],last=visible[index];
+        status.textContent=rows.length+' local records · '+first.date+' – '+last.date+' · Close change '+((last.close/first.close-1)*100).toFixed(2)+'%';
+        draw();
+      };
+      canvas.onpointermove=e=>{
+        index=Math.min(visible.length-1,Math.max(0,Math.floor(e.offsetX/canvas.clientWidth*visible.length)));draw();
+      };
+      canvas.onkeydown=e=>{
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+        e.preventDefault();
+        index=e.key==='Home'?0:e.key==='End'?visible.length-1:Math.max(0,Math.min(visible.length-1,index+(e.key==='ArrowLeft'?-1:1)));
+        draw();
+      };
+      range.onchange();
+      observer=new ResizeObserver(draw);observer.observe(canvas);
+    }catch(error){if(current===revision)status.textContent=error.message}
+  };
+}
