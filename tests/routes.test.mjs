@@ -1,0 +1,29 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {registry,rate} from '../src/model.mjs';
+import {render} from '../src/render.mjs';
+import {currencies} from '../data/catalog.mjs';
+const pages=registry();
+const origin='https://example.com';
+test('all internal links resolve to registered URLs and each page has a canonical',()=>{
+  for(const page of pages.values()){
+    const html=render(page,pages,origin);
+    assert.ok(html.includes('rel="canonical" href="'+origin+page.path+'"'),page.path);
+    for(const [,path] of html.matchAll(/href="(\/[^"]*)"/g)){
+      if(path==='/style.css') continue;
+      assert.ok(pages.has(path),page.path+' links to '+path);
+    }
+  }
+});
+test('route registry includes all four architecture patterns',()=>{
+  for(const path of ['/stocks/nasdaq-aapl/','/stocks/nasdaq-aapl/metrics/revenue/','/convert/usd-to-eur/','/mortgages/fixed-rate/']) assert.ok(pages.has(path),path);
+  assert.ok(!pages.has('/convert/usd-to-usd/'));
+  assert.ok(!pages.has('/etfs/nasdaq-qqq/financials/'));
+  assert.ok(!pages.has('/compare/nasdaq-msft-vs-nasdaq-aapl/'));
+});
+test('reference rates are reciprocal and dated',()=>{
+  const a=currencies.find(c=>c.code==='USD'), b=currencies.find(c=>c.code==='EUR');
+  const ab=rate(a,b),ba=rate(b,a);
+  if(ab!==null) assert.ok(Math.abs(ab*ba-1)<1e-12);
+  assert.equal(pages.get('/convert/usd-to-eur/').indexable,ab!==null);
+});

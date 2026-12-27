@@ -1,0 +1,59 @@
+import { securities, currencies, metrics, facets, slug } from '../data/catalog.mjs';
+import { readFileSync } from 'node:fs';
+
+export const snapshot = JSON.parse(readFileSync(new URL('../data/snapshot.json', import.meta.url)));
+export const stockPath = s => '/'+s.type+'/'+slug(s)+'/';
+export const currencyPath = c => '/currencies/'+c.code.toLowerCase()+'/';
+export const pairPath = (a,b) => '/convert/'+a.code.toLowerCase()+'-to-'+b.code.toLowerCase()+'/';
+export const records = (s,m) => (snapshot.financials[s.id]?.[m.id] ?? []).filter(r=>Number.isFinite(r.value)&&r.end&&r.filed).sort((a,b)=>a.end.localeCompare(b.end));
+export function rate(a,b) {
+  const rates=snapshot.fx?.rates;
+  if(!rates || !snapshot.fx.date || !Number.isFinite(rates[a.code]) || !Number.isFinite(rates[b.code]) || rates[a.code]<=0 || rates[b.code]<=0) return null;
+  return rates[b.code]/rates[a.code];
+}
+export function registry() {
+  const pages = new Map();
+  const add = (path,kind,title,description,data={},indexable=true,lastmod) => {
+    if(pages.has(path)) throw Error('Duplicate path '+path);
+    pages.set(path,{path,kind,title,description,data,indexable,lastmod});
+  };
+  add('/','home','Market Atlas','Explore public financial research, securities and currency tools.');
+  for(const type of ['stocks','etfs']) {
+    add('/'+type+'/','directory',type==='stocks'?'Stocks':'ETFs','Browse listed securities by market and sector.',{type});
+    for(const s of securities.filter(s=>s.type===type)) {
+      add(stockPath(s),'entity',s.symbol+' — '+s.name,s.description,{s});
+      const available=metrics.filter(m=>records(s,m).length);
+      if(available.length) {
+        const lastmod=available.flatMap(m=>records(s,m).map(r=>r.filed)).sort().at(-1);
+        add(stockPath(s)+'financials/','financials',s.symbol+' financial statements','Annual financial data for '+s.name,{s,available},true,lastmod);
+        for(const m of available) {
+          const rows=records(s,m);
+          add(stockPath(s)+'metrics/'+m.id+'/','metric',s.symbol+' '+m.name,m.definition+' Historical data for '+s.name,{s,m,rows},rows.length>=2,rows.map(r=>r.filed).sort().at(-1));
+        }
+      }
+    }
+  }
+  add('/markets/','markets','Markets & sectors','Explore listed assets grouped by their business sector.');
+  for(const sector of new Set(securities.map(s=>s.sector))) {
+    add('/markets/'+sector+'/','sector',sector.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase()),'Listed securities in the '+sector+' category.',{sector});
+  }
+  add('/currencies/','currencies','Currencies','Browse currency profiles and conversion tools.');
+  add('/convert/','pairs','Currency converter','Choose a source and destination currency.');
+  for(const a of currencies) {
+    add(currencyPath(a),'currency',a.name+' ('+a.code+')','Currency profile and exchange tools for '+a.region,{a});
+    for(const b of currencies.filter(b=>a.code!==b.code)) {
+      const value=rate(a,b);
+      add(pairPath(a,b),'pair',a.code+' to '+b.code+' conversion','Convert '+a.name+' to '+b.name+' using dated reference rates.',{a,b,value},value!==null,snapshot.fx?.date);
+    }
+  }
+  add('/compare/','comparisons','Compare securities','Explore side-by-side company and ETF profiles.');
+  for(const type of ['stocks','etfs']) {
+    const list=securities.filter(s=>s.type===type).sort((a,b)=>slug(a).localeCompare(slug(b)));
+    list.forEach((a,i)=>list.slice(i+1).forEach(b=>add('/compare/'+slug(a)+'-vs-'+slug(b)+'/','comparison',a.symbol+' vs '+b.symbol,'Compare '+a.name+' and '+b.name+' by listing and business profile.',{a,b})));
+  }
+  add('/mortgages/','mortgages','Mortgage research','Compare repayment structures and loan scenarios.');
+  for(const facet of facets) add('/mortgages/'+facet.id+'/','facet',facet.title,facet.description,{facet});
+  add('/mortgages/calculator/','calculator','Mortgage calculator','Estimate monthly principal and interest using your inputs.');
+  add('/methodology/','methodology','Data & methodology','Sources, publication criteria and calculations used on Market Atlas.');
+  return pages;
+}

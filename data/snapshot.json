@@ -1,0 +1,181 @@
+{
+  "financials": {
+    "us-apple": {
+      "revenue": [
+        {
+          "end": "2024-09-28",
+          "filed": "2026-11-03",
+          "value": 391035000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        },
+        {
+          "end": "2025-09-27",
+          "filed": "2026-11-03",
+          "value": 416161000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        },
+        {
+          "end": "2026-09-26",
+          "filed": "2026-11-03",
+          "value": 478834000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        }
+      ],
+      "operating-income": [
+        {
+          "end": "2024-09-28",
+          "filed": "2026-11-03",
+          "value": 123216000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        },
+        {
+          "end": "2025-09-27",
+          "filed": "2026-11-03",
+          "value": 133050000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        },
+        {
+          "end": "2026-09-26",
+          "filed": "2026-11-03",
+          "value": 158063000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        }
+      ],
+      "net-income": [
+        {
+          "end": "2024-09-28",
+          "filed": "2026-11-03",
+          "value": 93736000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        },
+        {
+          "end": "2025-09-27",
+          "filed": "2026-11-03",
+          "value": 112010000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        },
+        {
+          "end": "2026-09-26",
+          "filed": "2026-11-03",
+          "value": 132175000000,
+          "accession": "0000320193-26-000026",
+          "source": "https://s2.q4cdn.com/470004039/files/doc_earnings/2026/q4/filing/10K-Q4-2026-as-filed.pdf"
+        }
+      ]
+    },
+    "us-microsoft": {
+      "revenue": [
+        {
+          "end": "2023-06-30",
+          "filed": "2025-07-30",
+          "value": 211915000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        },
+        {
+          "end": "2024-06-30",
+          "filed": "2025-07-30",
+          "value": 245122000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        },
+        {
+          "end": "2025-06-30",
+          "filed": "2025-07-30",
+          "value": 281724000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        }
+      ],
+      "operating-income": [
+        {
+          "end": "2023-06-30",
+          "filed": "2025-07-30",
+          "value": 88523000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        },
+        {
+          "end": "2024-06-30",
+          "filed": "2025-07-30",
+          "value": 109433000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        },
+        {
+          "end": "2025-06-30",
+          "filed": "2025-07-30",
+          "value": 128528000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        }
+      ],
+      "net-income": [
+        {
+          "end": "2023-06-30",
+          "filed": "2025-07-30",
+          "value": 72361000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        },
+        {
+          "end": "2024-06-30",
+          "filed": "2025-07-30",
+          "value": 88136000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        },
+        {
+          "end": "2025-06-30",
+          "filed": "2025-07-30",
+          "value": 101832000000,
+          "accession": "0000950170-25-100235",
+          "source": "https://www.microsoft.com/investor/reports/ar25/"
+        }
+      ]
+    }
+  },
+  "fx": {
+    "date": "2026-12-24",
+    "rates": {
+      "EUR": 1,
+      "AUD": 1.6412,
+      "BRL": 6.0418,
+      "CAD": 1.5362,
+      "CHF": 0.9249,
+      "CNY": 7.1433,
+      "CZK": 24.493,
+      "DKK": 7.4748,
+      "GBP": 0.83718,
+      "HKD": 8.3825,
+      "HUF": 365.58,
+      "IDR": 19709.66,
+      "ILS": 3.5323,
+      "INR": 99.3505,
+      "ISK": 135.8,
+      "JPY": 173.21,
+      "KRW": 1427.52,
+      "MXN": 21.322,
+      "MYR": 4.4481,
+      "NOK": 10.664,
+      "NZD": 1.9855,
+      "PHP": 68.56,
+      "PLN": 4.4243,
+      "RON": 5.3489,
+      "SEK": 11.238,
+      "SGD": 1.3894,
+      "THB": 36.267,
+      "TRY": 55.1905,
+      "USD": 1.0695,
+      "ZAR": 18.9841
+    }
+  }
+}
