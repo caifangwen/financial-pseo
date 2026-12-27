@@ -7,13 +7,19 @@ import {writeFileSync} from 'node:fs';
 export function session(date,symbols){
   const trades=new Map();
   const accepted=new Set(symbols);
-  let next=1,started=false,ended=false,complete=false,bytes=0;
+  let channel,sessionId,next=1,started=false,ended=false,complete=false,bytes=0;
   function packet(b,start,end){
     if(end-start<82||b.readUInt16BE(start+12)!==0x0800||b[start+14]!==0x45||b[start+23]!==17)throw Error('Unexpected packet format');
     const h=start+42;
     if(b[h]!==1||b.readUInt16LE(h+2)!==0x8004)throw Error('Unexpected DEEP version');
     const len=b.readUInt16LE(h+12),n=b.readUInt16LE(h+14);
-    if(!n)return;
+    channel??=b.readUInt32LE(h+4);
+    sessionId??=b.readUInt32LE(h+8);
+    if(channel!==b.readUInt32LE(h+4)||sessionId!==b.readUInt32LE(h+8))throw Error('Mixed IEX sessions');
+    if(!n){
+      if(len)throw Error('Nonempty heartbeat');
+      return;
+    }
     if(complete||b.readUIntLE(h+24,6)!==next||b.readUIntLE(h+16,6)!==bytes)throw Error('DEEP sequence gap at '+next);
     let p=h+40;
     if(p+len>end)throw Error('Truncated transport payload');
@@ -22,6 +28,7 @@ export function session(date,symbols){
       const size=b.readUInt16LE(p);
       p+=2;
       if(size<10||p+size>h+40+len)throw Error('Invalid message size');
+      if(complete)throw Error('Messages after session close');
       const type=b[p],flags=b[p+1];
       if(type===83){
         const d=new Date(Number(b.readBigUInt64LE(p+2)/1000000n)).toISOString().slice(0,10);
@@ -29,16 +36,26 @@ export function session(date,symbols){
           if(d!==date||started)throw Error('Session date mismatch');
           started=true;
         }
-        if(flags===77)ended=true;
-        if(flags===67)complete=true;
+        if(flags===77){
+          if(!started||ended||d!==date)throw Error('Unexpected end of trading');
+          ended=true;
+        }
+        if(flags===67){
+          if(!ended)throw Error('Premature end of messages');
+          complete=true;
+        }
       }else if(type===66||type===84){
         if(size!==38)throw Error('Unknown trade schema');
         if(type===66||!(flags&0x40)){
           const symbol=b.toString('ascii',p+10,p+18).trim();
           if(accepted.has(symbol)){
             const id=b.readBigUInt64LE(p+30);
-            if(type===66)trades.delete(id);
+            if(type===66){
+              if(trades.has(id)&&trades.get(id).symbol!==symbol)throw Error('Mismatched trade break');
+              trades.delete(id);
+            }
             else{
+              if(!started||ended)throw Error('Regular trade outside market session');
               if(trades.has(id))throw Error('Duplicate trade');
               const volume=b.readUInt32LE(p+18),price=Number(b.readBigInt64LE(p+22))/10000;
               if(!volume||price<=0)throw Error('Invalid print');
