@@ -5353,7 +5353,7 @@
       "netAssets": 720151759493,
       "holdings": 506,
       "advisoryFees": 200972097,
-      "turnoverPercent": 3
+      "turnoverPercent": 3.0
     },
     "us-iwm": {
       "period": "2026-03-31",
@@ -5361,7 +5361,7 @@
       "netAssets": 71335924545,
       "holdings": 1945,
       "advisoryFees": 127933830,
-      "turnoverPercent": 18
+      "turnoverPercent": 18.0
     },
     "us-iefa": {
       "period": "2026-07-31",
@@ -5369,7 +5369,7 @@
       "netAssets": 190109120411,
       "holdings": 2619,
       "advisoryFees": 118070100,
-      "turnoverPercent": 3
+      "turnoverPercent": 3.0
     },
     "us-iemg": {
       "period": "2026-08-31",
@@ -5377,7 +5377,7 @@
       "netAssets": 161196223495,
       "holdings": 2876,
       "advisoryFees": 121818222,
-      "turnoverPercent": 6
+      "turnoverPercent": 6.0
     },
     "us-itot": {
       "period": "2026-03-31",
@@ -5385,7 +5385,7 @@
       "netAssets": 79707061773,
       "holdings": 2494,
       "advisoryFees": 22495596,
-      "turnoverPercent": 3
+      "turnoverPercent": 3.0
     },
     "us-tlt": {
       "period": "2026-02-28",
@@ -5393,7 +5393,7 @@
       "netAssets": 45315446799,
       "holdings": 47,
       "advisoryFees": 72544941,
-      "turnoverPercent": 18
+      "turnoverPercent": 18.0
     },
     "us-efa": {
       "period": "2026-07-31",
@@ -5401,7 +5401,7 @@
       "netAssets": 77978126056,
       "holdings": 679,
       "advisoryFees": 216782704,
-      "turnoverPercent": 4
+      "turnoverPercent": 4.0
     },
     "us-eem": {
       "period": "2026-08-31",
@@ -5409,7 +5409,7 @@
       "netAssets": 31206660852,
       "holdings": 1192,
       "advisoryFees": 178032005,
-      "turnoverPercent": 12
+      "turnoverPercent": 12.0
     },
     "us-acwi": {
       "period": "2026-07-31",
@@ -5417,7 +5417,7 @@
       "netAssets": 32332112677,
       "holdings": 2240,
       "advisoryFees": 81534579,
-      "turnoverPercent": 4
+      "turnoverPercent": 4.0
     },
     "us-usmv": {
       "period": "2026-07-31",
@@ -5425,7 +5425,7 @@
       "netAssets": 23621568665,
       "holdings": 169,
       "advisoryFees": 34536257,
-      "turnoverPercent": 22
+      "turnoverPercent": 22.0
     },
     "us-qual": {
       "period": "2026-07-31",
@@ -5433,7 +5433,7 @@
       "netAssets": 46564431907,
       "holdings": 127,
       "advisoryFees": 74650969,
-      "turnoverPercent": 28
+      "turnoverPercent": 28.0
     },
     "us-shy": {
       "period": "2026-02-28",
@@ -5441,7 +5441,7 @@
       "netAssets": 25165843640,
       "holdings": 90,
       "advisoryFees": 35818400,
-      "turnoverPercent": 57
+      "turnoverPercent": 57.0
     },
     "us-ief": {
       "period": "2026-02-28",
@@ -5449,13 +5449,13 @@
       "netAssets": 48679653515,
       "holdings": 19,
       "advisoryFees": 58184607,
-      "turnoverPercent": 53
+      "turnoverPercent": 53.0
     },
     "us-voo": {
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F0968.pdf",
       "kind": "fact-sheet",
-      "netAssets": 1032260000000,
+      "netAssets": 1032260000000.0,
       "holdings": 505,
       "expenseRatio": 0.03,
       "turnoverPercent": 2.4
@@ -5464,7 +5464,7 @@
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F3369.pdf",
       "kind": "fact-sheet",
-      "netAssets": 163231000000,
+      "netAssets": 163231000000.0,
       "holdings": 8901,
       "expenseRatio": 0.05,
       "turnoverPercent": 4.4
@@ -5473,7 +5473,7 @@
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F0928.pdf",
       "kind": "fact-sheet",
-      "netAssets": 161442000000,
+      "netAssets": 161442000000.0,
       "holdings": 11434,
       "expenseRatio": 0.03,
       "turnoverPercent": 37.6
@@ -5482,7 +5482,7 @@
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F0936.pdf",
       "kind": "fact-sheet",
-      "netAssets": 231615000000,
+      "netAssets": 231615000000.0,
       "holdings": 3903,
       "expenseRatio": 0.03,
       "turnoverPercent": 4.1
@@ -5491,7 +5491,7 @@
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F0964.pdf",
       "kind": "fact-sheet",
-      "netAssets": 125416000000,
+      "netAssets": 125416000000.0,
       "holdings": 6507,
       "expenseRatio": 0.06,
       "turnoverPercent": 5.9
@@ -5500,7 +5500,7 @@
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F0920.pdf",
       "kind": "fact-sheet",
-      "netAssets": 109120000000,
+      "netAssets": 109120000000.0,
       "holdings": 333,
       "expenseRatio": 0.04,
       "turnoverPercent": 8.2
@@ -5509,7 +5509,7 @@
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F0923.pdf",
       "kind": "fact-sheet",
-      "netAssets": 78948000000,
+      "netAssets": 78948000000.0,
       "holdings": 593,
       "expenseRatio": 0.04,
       "turnoverPercent": 11.3
@@ -5518,7 +5518,7 @@
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F3141.pdf",
       "kind": "fact-sheet",
-      "netAssets": 81752000000,
+      "netAssets": 81752000000.0,
       "holdings": 10185,
       "expenseRatio": 0.06,
       "turnoverPercent": 3.4
@@ -5527,7 +5527,7 @@
       "period": "2026-09-30",
       "source": "https://fund-docs.vanguard.com/F0970.pdf",
       "kind": "fact-sheet",
-      "netAssets": 689219000000,
+      "netAssets": 689219000000.0,
       "holdings": 3519,
       "expenseRatio": 0.03,
       "turnoverPercent": 2.6
@@ -5536,7 +5536,7 @@
       "period": "2026-09-30",
       "source": "https://www.blackrock.com/us/individual/literature/fact-sheet/agg-ishares-core-u-s-aggregate-bond-etf-fund-fact-sheet-en-us.pdf",
       "kind": "fact-sheet",
-      "netAssets": 135651660000,
+      "netAssets": 135651660000.0,
       "holdings": 13375,
       "expenseRatio": 0.03
     },
@@ -5544,7 +5544,7 @@
       "period": "2026-09-30",
       "source": "https://www.blackrock.com/us/individual/literature/fact-sheet/ijh-ishares-core-s-p-mid-cap-etf-fund-fact-sheet-en-us.pdf",
       "kind": "fact-sheet",
-      "netAssets": 120931420000,
+      "netAssets": 120931420000.0,
       "holdings": 408,
       "expenseRatio": 0.05
     },
@@ -5552,7 +5552,7 @@
       "period": "2026-09-30",
       "source": "https://www.blackrock.com/us/individual/literature/fact-sheet/ijr-ishares-core-s-p-small-cap-etf-fund-fact-sheet-en-us.pdf",
       "kind": "fact-sheet",
-      "netAssets": 102559450000,
+      "netAssets": 102559450000.0,
       "holdings": 643,
       "expenseRatio": 0.06
     },
@@ -5560,7 +5560,7 @@
       "period": "2026-09-30",
       "source": "https://www.blackrock.com/us/individual/literature/fact-sheet/hyg-ishares-iboxx-high-yield-corporate-bond-etf-fund-fact-sheet-en-us.pdf",
       "kind": "fact-sheet",
-      "netAssets": 16778800000,
+      "netAssets": 16778800000.0,
       "holdings": 1336,
       "expenseRatio": 0.49
     },
@@ -5568,7 +5568,7 @@
       "period": "2026-09-30",
       "source": "https://www.blackrock.com/us/individual/literature/fact-sheet/lqd-ishares-iboxx-investment-grade-corporate-bond-etf-fund-fact-sheet-en-us.pdf",
       "kind": "fact-sheet",
-      "netAssets": 28273210000,
+      "netAssets": 28273210000.0,
       "holdings": 3155,
       "expenseRatio": 0.14
     },
@@ -6361,9 +6361,10 @@
     }
   },
   "refreshStatus": {
-    "attemptedAt": "2026-12-27T15:28:20.551Z",
+    "attemptedAt": "2026-12-27T17:30:28.252Z",
     "fx": true,
     "stockReports": 0,
-    "stockFailures": 88
+    "stockFailures": 3,
+    "stockSkipped": 85
   }
 }
