@@ -80,7 +80,7 @@ export function marketDiscovery(kind){
 }
 export function statements(s,available){
   const periods=[...new Set(available.flatMap(m=>records(s,m).map(r=>r.end)))].sort().reverse();
-  return '<div class="table-wrap"><table><thead><tr><th>Metric (USD)</th>'+periods.map(date=>'<th>'+date+'</th>').join('')+'</tr></thead><tbody>'+available.map(m=>'<tr><td>'+anchor(stockPath(s)+'metrics/'+m.id+'/',m.name)+'</td>'+periods.map(date=>{const record=records(s,m).find(r=>r.end===date);return '<td>'+(record?cash(record.value):'—')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div><p class="muted">Annual reporting periods. Missing observations are shown as —.</p>';
+  return '<div class="table-wrap"><table><thead><tr><th>Metric (USD)</th>'+periods.map(date=>'<th>'+date+'</th>').join('')+'</tr></thead><tbody>'+available.map(m=>'<tr><td>'+anchor(stockPath(s)+'metrics/'+m.id+'/',m.name)+'</td>'+periods.map(date=>{const record=records(s,m).find(r=>r.end===date);return '<td>'+(record?(record.components?'‡ ':'')+cash(record.value):'—')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div><p class="muted">Annual reporting periods. Missing observations are shown as —.</p>';
 }
 
 export function fxHistoryView(a,b,history){

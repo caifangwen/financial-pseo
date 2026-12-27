@@ -59,7 +59,7 @@ export function registry(markets=new Map()) {
         add(stockPath(s)+'financials/','financials',s.symbol+' financial statements','Annual financial data for '+s.name,{s,available},true,lastmod);
         for(const [id,title,ids] of [
           ['income-statement','Income statement',['revenue','net-income','operating-income','eps']],
-          ['balance-sheet','Balance sheet',['assets','liabilities','equity','cash']],
+          ['balance-sheet','Balance sheet',['assets','liabilities','equity','cash','current-assets','current-liabilities']],
           ['cash-flow','Cash flow statement',['operating-cash-flow','capex']]
         ]){
           const statement=available.filter(m=>ids.includes(m.id));

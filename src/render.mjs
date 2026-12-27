@@ -11,7 +11,9 @@ const row = (values,tag='td') => '<tr>'+values.map(v=>'<'+tag+'>'+v+'</'+tag+'>'
 const table = (head,rows) => '<div class="table-wrap"><table><thead>'+row(head.map(h),'th')+'</thead><tbody>'+rows.map(r=>row(r)).join('')+'</tbody></table></div>';
 const securityTable = items => table(['Symbol','Company','Exchange','Sector'],items.map(s=>[link(stockPath(s),s.symbol),h(s.name),h(s.exchange),link('/markets/'+s.sector+'/',s.sector)]));
 const panel = (title,body) => '<section class="panel"><h2>'+h(title)+'</h2>'+body+'</section>';
-const factsSource = s => '<p class="muted">Source: '+link('https://www.sec.gov/edgar/browse/?CIK='+s.cik,'SEC EDGAR filings')+' · Annual USD values, sorted by reporting period.</p>';
+const componentNote='‡ Calculated from the same filing. Total liabilities equal current plus noncurrent liabilities. Parent equity equals consolidated equity less noncontrolling interests. Rounding can affect totals.';
+const amountText=r=>(r.components?'‡ ':'')+money(r.value);
+const factsSource = s => '<p class="muted">Source: '+link('https://www.sec.gov/edgar/browse/?CIK='+s.cik,'SEC EDGAR filings')+' · Annual USD values, sorted by reporting period. '+componentNote+'</p>';
 const sectionLinks = (s,pages) => {
   const entries=[...pages.values()].filter(p=>p.path.startsWith(stockPath(s))&&p.path!==stockPath(s));
   return entries.length?list(entries.map(p=>link(p.path,p.title))):'<p>Financial statements are not yet available in the current dataset.</p>';
@@ -62,9 +64,9 @@ function content(page,pages) {
     case 'entity': return '<div class="summary-grid"><div class="stat"><span>Symbol</span><strong>'+h(s.symbol)+'</strong></div><div class="stat"><span>Exchange</span><strong>'+h(s.exchange)+'</strong></div><div class="stat"><span>Sector</span>'+link('/markets/'+s.sector+'/',s.sector)+'</div></div>'+panel('Market price & chart',marketWidget(s))+panel(s.type==='etfs'?'Fund profile':'Company profile','<p>'+h(s.description)+'</p>'+(s.cik?factsSource(s):fundLinks(s)))+(fundReport(s)?panel('Fund statistics',fundDetails(s,fundReport(s))):'')+(s.type==='stocks'?panel('Company fundamentals',fundamentalsWidget(s)):'')+panel('Financial research',sectionLinks(s,pages)||'')+panel('Compare related securities',list(securities.filter(x=>x.type===s.type&&x.id!==s.id&&pages.has(comparePath(s,x))).map(x=>link(comparePath(s,x),s.symbol+' vs '+x.symbol))));
     case 'fund-report': return panel(page.data.report.kind==='fact-sheet'?'Issuer fund fact sheet':page.data.report.kind==='sec-report'?'SEC annual financial disclosure':'Annual shareholder report',fundDetails(s,page.data.report))+panel('Fund profile',link(stockPath(s),s.name));
     case 'quarterly': return quarterlyView(s,available);
-    case 'statement': return panel(page.data.statementTitle,statements(s,available)+factsSource(s));
-    case 'financials': return panel('Financial overview',fundamentalsWidget(s))+panel('Annual financial statement',table(['Metric','Latest annual value','Period','Filed'],available.map(m=>{const latest=records(s,m).at(-1);return [link(stockPath(s)+'metrics/'+m.id+'/',m.name),money(latest.value),h(latest.end),h(latest.filed)];}))+factsSource(s));
-    case 'metric': {const maximum=Math.max(...rows.map(r=>Math.abs(r.value)),1);return panel(m.name+' by fiscal year','<p>'+h(m.definition)+'</p><div class="bars">'+rows.map(r=>'<div class="bar-row"><span>'+h(r.end)+'</span><div class="bar-track"><i style="width:'+Math.abs(r.value)/maximum*100+'%"></i></div><strong>'+money(r.value)+'</strong></div>').join('')+'</div>'+table(['Period end','Reported value','Filed'],rows.slice().reverse().map(r=>[h(r.end),money(r.value),h(r.filed)+(r.tag?' · '+link(bulkSource,'SEC bulk data'):'')+(r.dataset?' · '+link(r.dataset,'SEC data compiled by RowShelf'):'')+(r.source?' · '+link(r.source,'Annual report'):r.accession?' · '+link('https://www.sec.gov/Archives/edgar/data/'+Number(s.cik)+'/'+r.accession.replaceAll('-','')+'/'+r.accession+'-index.htm','Filing'):'')]))+factsSource(s))+panel('More financial metrics',sectionLinks(s,pages));}
+    case 'statement': return panel(page.data.statementTitle,statements(s,available)+factsSource(s))+(page.path.endsWith('/balance-sheet/')?liquidityView(s,'financials'):'');
+    case 'financials': return panel('Financial overview',fundamentalsWidget(s))+panel('Annual financial statement',table(['Metric','Latest annual value','Period','Filed'],available.map(m=>{const latest=records(s,m).at(-1);return [link(stockPath(s)+'metrics/'+m.id+'/',m.name),amountText(latest),h(latest.end),h(latest.filed)];}))+factsSource(s));
+    case 'metric': {const maximum=Math.max(...rows.map(r=>Math.abs(r.value)),1);return panel(m.name+' by fiscal year','<p>'+h(m.definition)+'</p><div class="bars">'+rows.map(r=>'<div class="bar-row"><span>'+h(r.end)+'</span><div class="bar-track"><i style="width:'+Math.abs(r.value)/maximum*100+'%"></i></div><strong>'+amountText(r)+'</strong></div>').join('')+'</div>'+table(['Period end','Reported value','Filed'],rows.slice().reverse().map(r=>[h(r.end),amountText(r),h(r.filed)+(r.tag?' · '+link(bulkSource,'SEC bulk data'):'')+(r.dataset?' · '+link(r.dataset,'SEC data compiled by RowShelf'):'')+(r.source?' · '+link(r.source,'Annual report'):r.accession?' · '+link('https://www.sec.gov/Archives/edgar/data/'+Number(s.cik)+'/'+r.accession.replaceAll('-','')+'/'+r.accession+'-index.htm','Filing'):'')]))+factsSource(s))+panel('More financial metrics',sectionLinks(s,pages));}
     case 'currencies': return panel('Currency directory',table(['Code','Currency','Region'],currencies.map(c=>[link(currencyPath(c),c.code),h(c.name),h(c.region)])));
     case 'currency': return panel('Currency profile','<p>'+h(a.name)+' is the currency associated with '+h(a.region)+'.</p>')+panel('Convert '+a.code,currencyLinks(a));
     case 'pairs': return panel('Choose a base currency',list(currencies.map(c=>link(currencyPath(c),c.name+' ('+c.code+')'))));
@@ -112,13 +114,13 @@ function quarterlyView(s,available){
   const chart=revenue.length>1?panel('Quarterly revenue · USD millions',
     seriesChart(revenue.map(r=>({date:r.end,value:r.value/1e6})),{unit:'quarterly',label:s.symbol+' quarterly revenue'})):'';
   const tables=[['Income statement',['revenue','operating-income','net-income','eps']],
-    ['Cash flow',['operating-cash-flow','capex']],['Balance sheet',['cash','assets','liabilities','equity']]].map(([title,ids])=>{
+    ['Cash flow',['operating-cash-flow','capex']],['Balance sheet',['cash','current-assets','current-liabilities','assets','liabilities','equity']]].map(([title,ids])=>{
     const columns=ids.map(id=>available.find(m=>m.id===id)).filter(Boolean);
     if(!columns.length)return '';
     const rows=ends.flatMap(end=>{
       const entries=columns.map(m=>series.get(m.id).find(r=>r.end===end));
       if(!entries.some(Boolean))return [];
-      return [[h(end),...entries.map((r,i)=>r?(r.subtract?'† ':'')+'$'+(columns[i].id==='eps'?r.value:r.value/1e6).toLocaleString('en-US',{minimumFractionDigits:columns[i].id==='eps'?2:0,maximumFractionDigits:3}):'—')]];
+      return [[h(end),...entries.map((r,i)=>r?(r.subtract?'† ':r.components?'‡ ':'')+'$'+(columns[i].id==='eps'?r.value:r.value/1e6).toLocaleString('en-US',{minimumFractionDigits:columns[i].id==='eps'?2:0,maximumFractionDigits:3}):'—')]];
     });
     return panel(title,table(['Quarter end',...columns.map(m=>m.name)],rows));
   }).join('');
@@ -130,7 +132,7 @@ function quarterlyView(s,available){
     }
     return [...unique.values()];
   });
-  return chart+'<p>USD millions except diluted EPS in USD per share. Income and cash flow cover a single quarter. Balance sheet figures are period-end snapshots. Capital expenditure is shown as a positive outlay. † Calculated by subtracting the prior cumulative figure. Missing values are shown as —.</p><p>'+link(bulkSource,'SEC bulk data via Japan Open Data Lab')+'</p>'+tables+panel('Report sources',table(['Quarter end','Published','Source'],sources));
+  return chart+liquidityView(s,'quarterly')+'<p>USD millions except diluted EPS in USD per share. Income and cash flow cover a single quarter. Balance sheet figures are period-end snapshots. Capital expenditure is shown as a positive outlay. † Calculated by subtracting the prior cumulative figure. '+componentNote+' Missing values are shown as —.</p><p>'+link(bulkSource,'SEC bulk data via Japan Open Data Lab')+'</p>'+tables+panel('Report sources',table(['Quarter end','Published','Source'],sources));
 }
 
 function filing(s,acc){
@@ -163,12 +165,12 @@ function valuationView(s,history){
     <div class="valuation-results" aria-live="polite">${results}</div>
     <p class="muted">Scenario only. No live price is assumed. A dash indicates missing inputs or financial data. N/M indicates a zero or negative denominator.</p>
   </div>`;
-  const rows=history.map(r=>[h(r.end),usd(r.eps),millions(r.income),millions(r.sales),millions(r.book),millions(r.fcf)]);
+  const rows=history.map(r=>[h(r.end),usd(r.eps),millions(r.income),millions(r.sales),(r.derivedBook?'‡ ':'')+millions(r.book),millions(r.fcf)]);
   const tableView=table(['Year end','Diluted EPS','Net income','Revenue','Book equity','Free cash flow'],rows);
   const cash=history.filter(r=>Number.isFinite(r.fcf)).reverse().map(r=>({date:r.end,value:r.fcf/1e6}));
   return panel('Valuation calculator',controls)+panel('Fiscal inputs · USD millions except EPS',tableView+
     '<p>Free cash flow equals operating cash flow less capital expenditure for the same fiscal period. Book equity is fiscal year-end stockholders’ equity. These measures can be less informative for financial institutions. EPS is shown as reported and may reflect different share bases after splits.</p>'+
-    link(stockPath(s)+'financials/','Review financial statements and filings'))+
+    (history.some(r=>r.derivedBook)?'<p>'+componentNote+'</p>':'')+link(stockPath(s)+'financials/','Review financial statements and filings'))+
     (cash.length>=2?panel('Free cash flow · USD millions',seriesChart(cash,{unit:'annual',label:s.symbol+' annual free cash flow'})):'');
 }
 
@@ -213,4 +215,19 @@ function forecastView(s,market){
     '<p>'+(eps>0?'The starting EPS uses this filing. Check the share basis after any stock split.':'A positive reported EPS is unavailable for this fiscal year. Enter your own positive earnings assumption to model a scenario.')+'</p>'+
     link(stockPath(s)+'financials/','Review annual statements'):'<p>No annual data available.</p>');
   return sections+targetView(market)+external+baseline+investmentTool('earnings-scenario',{eps:eps>0?eps:''});
+}
+
+function liquidityView(s,period){
+  const assets=records(s,{id:'current-assets'},period);
+  const debt=records(s,{id:'current-liabilities'},period);
+  const matched=assets.flatMap(a=>{
+    const b=debt.find(b=>b.end===a.end&&a.accession&&a.accession===b.accession);
+    return b&&b.value>0?[{date:a.end,value:a.value/b.value,capital:a.value-b.value}]:[];
+  });
+  if(!matched.length)return '';
+  const latest=matched.at(-1);
+  const chart=matched.length>1?seriesChart(matched.map(({date,value})=>({date,value})),{unit:period==='quarterly'?'quarterly':'annual',label:s.symbol+' current ratio'}):'';
+  return panel('Short-term liquidity','<div class="summary-grid"><div class="stat"><span>Current ratio</span><strong>'+latest.value.toFixed(2)+'×</strong></div><div class="stat"><span>Working capital</span><strong>'+money(latest.capital)+'</strong></div><div class="stat"><span>As of</span><strong>'+latest.date+'</strong></div></div>'+chart+
+    '<p class="muted">The current ratio divides current assets by current liabilities. Working capital subtracts current liabilities from current assets. Only matched dates from the same filing are included.</p>'+
+    '<details><summary>Liquidity history</summary>'+table(['Period end','Current ratio','Working capital'],matched.reverse().map(r=>[r.date,r.value.toFixed(2)+'×',money(r.capital)]))+'</details>');
 }

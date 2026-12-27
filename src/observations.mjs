@@ -22,3 +22,22 @@ export const records=(s,m,period='financials')=>(snapshot[period]?.[s.id]?.[m.id
   .filter(r=>Number.isFinite(r.value)&&r.end&&r.filed)
   .sort((a,b)=>a.end.localeCompare(b.end));
 export const fundReport=s=>snapshot.fundReports?.[s.id];
+
+// Use only components from one filing. Never infer liabilities as assets minus parent equity.
+for(const period of ['financials','quarterly']){
+  for(const series of Object.values(snapshot[period])){
+    for(const [key,left,right,sign] of [
+      ['liabilities','current-liabilities','noncurrent-liabilities',1],
+      ['equity','consolidated-equity','minority-interest',-1]
+    ]){
+      for(const row of series[left]??[]){
+        if(!row.accession||series[key]?.some(r=>r.end===row.end))continue;
+        const other=series[right]?.find(r=>r.end===row.end&&r.accession===row.accession);
+        if(!other)continue;
+        const value=row.value+sign*other.value;
+        if(!Number.isFinite(value)||key==='liabilities'&&(row.value<0||other.value<0))continue;
+        (series[key]??=[]).push({end:row.end,filed:row.filed,accession:row.accession,value,components:[left,right]});
+      }
+    }
+  }
+}

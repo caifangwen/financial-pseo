@@ -611,6 +611,8 @@ export const metrics = [
   {id:'eps',name:'Diluted earnings per share',definition:'Net earnings attributable to each diluted common share.',tags:['EarningsPerShareDiluted'],unit:'USD/shares'},
   {id:'capex',name:'Capital expenditure',definition:'Cash payments to acquire property, plant and equipment.',tags:['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets']},
   {id:'cash',name:'Cash and cash equivalents',definition:'Cash and highly liquid short-term investments at the reporting date.',tags:['CashAndCashEquivalentsAtCarryingValue','Cash'],instant:true},
+  {id:'current-assets',name:'Current assets',definition:'Assets classified as current on the consolidated balance sheet.',tags:['AssetsCurrent'],instant:true},
+  {id:'current-liabilities',name:'Current liabilities',definition:'Liabilities classified as current on the consolidated balance sheet.',tags:['LiabilitiesCurrent'],instant:true},
   {id:'liabilities',name:'Total liabilities',definition:'Obligations recognized on the balance sheet.',tags:['Liabilities'],instant:true},
   {id:'equity',name:'Stockholders equity',definition:'Residual interest in assets after liabilities.',tags:['StockholdersEquity'],instant:true},
   {id:'assets',name:'Total assets',definition:'Resources controlled by the company at the reporting date.',tags:['Assets'],instant:true},

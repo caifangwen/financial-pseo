@@ -190,3 +190,27 @@ test('Apple fourth-quarter releases reconcile to SEC single-quarter totals',asyn
     }
   }
 });
+test('derived balance sheet values have same-filing inputs and disclosed formulas',async()=>{
+  const {snapshot}=await import('../src/observations.mjs');
+  const {securities}=await import('../data/catalog.mjs');
+  const {stockPath}=await import('../src/model.mjs');
+  for(const period of ['quarterly','financials']){
+    let count=0;
+    for(const s of securities.filter(s=>s.cik)){
+      const series=snapshot[period][s.id];
+      const path=stockPath(s)+(period==='quarterly'?'quarterly/':'balance-sheet/');
+      const html=render(pages.get(path),pages,origin);
+      if(html.includes('Short-term liquidity'))count++;
+      for(const key of ['equity','liabilities']){
+        const rows=series[key]??[];
+        assert.equal(new Set(rows.map(r=>r.end)).size,rows.length);
+        for(const row of rows.filter(r=>r.components)){
+          const [a,b]=row.components.map(id=>series[id].find(t=>t.end===row.end&&t.accession===row.accession).value);
+          assert.equal(row.value,key==='equity'?a-b:a+b);
+          assert.ok(html.includes('‡ $'));
+        }
+      }
+    }
+    assert.ok(count>=70);
+  }
+});

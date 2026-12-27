@@ -23,6 +23,10 @@ by_cik = {s['cik']: s['id'] for s in stocks}
 next(m for m in metrics if m['id']=='revenue')['tags'].append('RegulatedAndUnregulatedOperatingRevenue')
 metrics.append(dict(id='paid', tags=['CommonStockDividendsPerShareCashPaid'], unit='USD/shares'))
 metrics.append(dict(id='declared', tags=['CommonStockDividendsPerShareDeclared'], unit='USD/shares'))
+for key, tag in [('noncurrent-liabilities','LiabilitiesNoncurrent'),
+                 ('consolidated-equity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'),
+                 ('minority-interest','MinorityInterest')]:
+    metrics.append(dict(id=key, tags=[tag], instant=True))
 tags = {tag: (m, i) for m in metrics for i, tag in enumerate(m['tags'])}
 
 
