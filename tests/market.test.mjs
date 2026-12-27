@@ -60,3 +60,34 @@ test('annual outlook separates analyst coverage by metric and excludes past fisc
   assert.doesNotMatch(html,/2000-01-01|mock-key/);
   assert.ok(!registry().get('/stocks/nasdaq-aapl/forecast/').indexable);
 });
+test('an enabled but empty market feed cannot replace published data',async()=>{
+  for(const feed of ['prices','targets','estimates']){
+    await assert.rejects(loadMarkets([{symbol:'AAPL',type:'stocks'}],
+      {FMP_API_KEY:'fixture',FMP_PUBLIC_DATA:feed},async()=>({ok:true,json:async()=>[]})),/No usable FMP/);
+  }
+});
+
+test('publication validation rejects sitemap drift, malformed structured data and secrets',async()=>{
+  const {verifyBuild}=await import('../src/verify-build.mjs');
+  const {mkdtempSync,writeFileSync,rmSync}=await import('node:fs');
+  const {pathToFileURL}=await import('node:url');
+  const {tmpdir}=await import('node:os');
+  const directory=pathToFileURL(mkdtempSync(tmpdir()+'/atlas-validation-')+'/');
+  const save=(name,body)=>writeFileSync(new URL(name,directory),body);
+  const pages=new Map([['/',{path:'/',indexable:true,data:{}}]]);
+  const verify=()=>verifyBuild(directory,'https://example.com',pages,'private-fixture-value');
+  try{
+    for(const name of ['app.js','prices.js','style.css','robots.txt','404.html','securities.json'])save(name,'');
+    save('sitemap.xml','<loc>https://example.com/sitemap-home-1.xml</loc>');
+    const html='<meta name="robots" content="index,follow"><link rel="canonical" href="https://example.com/">';
+    save('index.html',html);
+    save('sitemap-home-1.xml','');
+    assert.throws(verify,/Invalid indexing/);
+    save('sitemap-home-1.xml','<loc>https://example.com/</loc>');
+    assert.equal(verify(),1);
+    save('index.html',html+'<script type="application/ld+json">{</script>');
+    assert.throws(verify,SyntaxError);
+    save('index.html',html+'private-fixture-value');
+    assert.throws(verify,/Private key/);
+  }finally{rmSync(directory,{recursive:true,force:true})}
+});

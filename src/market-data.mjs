@@ -44,6 +44,11 @@ export async function loadMarkets(securities,env=process.env,request=fetch){
     }
     data.set(symbol,result);
   }
+  for(const kind of enabled){
+    if(![...data.values()].some(r=>kind==='targets'?r.targets:r[kind]?.length)){
+      throw Error('No usable FMP '+kind+' returned. Retaining the previous deployment.');
+    }
+  }
   return data;
 }
 

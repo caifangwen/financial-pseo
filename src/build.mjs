@@ -1,3 +1,4 @@
+import {verifyBuild} from './verify-build.mjs';
 import {loadMarkets} from './market-data.mjs';
 import {securities} from '../data/catalog.mjs';
 import {mkdir,writeFile,rm,cp} from 'node:fs/promises';
@@ -32,4 +33,5 @@ for(const [group,entries] of groups) {
 await writeFile(new URL('sitemap.xml',output),xml('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapFiles.map(name=>'<sitemap><loc>'+escape(origin+'/'+name)+'</loc></sitemap>').join('')+'</sitemapindex>'));
 await writeFile(new URL('robots.txt',output),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 await writeFile(new URL('404.html',output),'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page not found</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"></head><body><main><h1>Page not found</h1><a href="/">Explore Market Atlas</a></main></body></html>');
-console.log('Built '+pages.size+' pages, '+indexed.length+' indexable, '+sitemapFiles.length+' sitemap groups.');
+verifyBuild(output,origin,pages,process.env.FMP_API_KEY);
+console.log('Verified '+pages.size+' pages, '+indexed.length+' indexable, '+sitemapFiles.length+' sitemap groups.');

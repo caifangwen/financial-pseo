@@ -93,9 +93,16 @@ export function fxHistoryView(a,b,history){
 export function dataStatus(pages){
   const count=kind=>[...pages.values()].filter(p=>p.kind===kind).length;
   const status=snapshot.refreshStatus??{};
+  const marketPages=[...pages.values()];
+  const daily=marketPages.filter(p=>p.kind==='history'&&p.data.market?.prices?.length);
+  const outlook=marketPages.filter(p=>p.kind==='forecast'&&p.data.market);
+  const targets=outlook.filter(p=>p.data.market.targets);
+  const estimates=outlook.filter(p=>p.data.market.estimates?.length);
   const fxDates=pairHistory(currencies[0],currencies[1]);
   const items=[
     ['TradingView','Market prices and charts','Provider-hosted','Updates on provider schedule'],
+    ['Daily OHLC and volume','Site-hosted market history',daily.length+' securities',daily.length?'Latest session by security varies':'Provider chart and local CSV available'],
+    ['Analyst consensus','Site-hosted forecasts',targets.length+' price targets · '+estimates.length+' earnings outlooks',targets.length||estimates.length?'See forecast pages for retrieval dates':'External provider links only'],
     ['SEC Company Facts','Direct API check',status.attemptedAt?status.stockReports+' refreshed · '+status.stockFailures+' failed · '+(status.stockSkipped??0)+' skipped':'Pending',status.attemptedAt??'Pending'],
     ['Quarterly reports','SEC mirror and issuer releases',count('quarterly')+' company pages','Daily checks for mirror revisions, Microsoft releases and Apple releases'],
     ['Cash dividends','SEC declarations, cash paid and issuer schedules', [...pages.values()].filter(p=>p.kind==='dividends'&&p.indexable).length+' company pages','Daily checks for Microsoft and Apple disclosures'],
