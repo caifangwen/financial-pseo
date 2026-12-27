@@ -6358,6 +6358,352 @@
           "value": 308894000000
         }
       ]
+    },
+    "us-apple": {
+      "revenue": [
+        {
+          "end": "2023-12-30",
+          "filed": "2024-02-01",
+          "value": 119575000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q1/FY24_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/02/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2024-03-30",
+          "filed": "2024-05-02",
+          "value": 90753000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q2/FY24_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/05/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2024-06-29",
+          "filed": "2024-08-01",
+          "value": 85777000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q3/FY24_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/08/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2024-09-28",
+          "filed": "2024-10-31",
+          "value": 94930000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q4/FY24_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/10/apple-reports-fourth-quarter-results/"
+        },
+        {
+          "end": "2024-12-28",
+          "filed": "2025-01-30",
+          "value": 124300000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q1/FY25_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/01/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2025-03-29",
+          "filed": "2025-05-01",
+          "value": 95359000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q2/FY25_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2025-06-28",
+          "filed": "2025-07-31",
+          "value": 94036000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q3/FY25_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/07/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2025-09-27",
+          "filed": "2025-10-30",
+          "value": 102466000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/"
+        },
+        {
+          "end": "2025-12-27",
+          "filed": "2026-01-29",
+          "value": 143756000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026-q1/FY26_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2026-03-28",
+          "filed": "2026-04-30",
+          "value": 111184000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q2/FY26_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2026-06-27",
+          "filed": "2026-07-30",
+          "value": 109417000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q3/FY26_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2026-09-26",
+          "filed": "2026-11-02",
+          "value": 114477000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
+        }
+      ],
+      "net-income": [
+        {
+          "end": "2023-12-30",
+          "filed": "2024-02-01",
+          "value": 33916000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q1/FY24_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/02/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2024-03-30",
+          "filed": "2024-05-02",
+          "value": 23636000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q2/FY24_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/05/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2024-06-29",
+          "filed": "2024-08-01",
+          "value": 21448000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q3/FY24_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/08/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2024-09-28",
+          "filed": "2024-10-31",
+          "value": 14736000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q4/FY24_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/10/apple-reports-fourth-quarter-results/"
+        },
+        {
+          "end": "2024-12-28",
+          "filed": "2025-01-30",
+          "value": 36330000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q1/FY25_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/01/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2025-03-29",
+          "filed": "2025-05-01",
+          "value": 24780000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q2/FY25_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2025-06-28",
+          "filed": "2025-07-31",
+          "value": 23434000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q3/FY25_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/07/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2025-09-27",
+          "filed": "2025-10-30",
+          "value": 27466000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/"
+        },
+        {
+          "end": "2025-12-27",
+          "filed": "2026-01-29",
+          "value": 42097000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026-q1/FY26_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2026-03-28",
+          "filed": "2026-04-30",
+          "value": 29578000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q2/FY26_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2026-06-27",
+          "filed": "2026-07-30",
+          "value": 29789000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q3/FY26_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2026-09-26",
+          "filed": "2026-11-02",
+          "value": 30711000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
+        }
+      ],
+      "operating-income": [
+        {
+          "end": "2023-12-30",
+          "filed": "2024-02-01",
+          "value": 40373000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q1/FY24_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/02/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2024-03-30",
+          "filed": "2024-05-02",
+          "value": 27900000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q2/FY24_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/05/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2024-06-29",
+          "filed": "2024-08-01",
+          "value": 25352000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q3/FY24_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/08/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2024-09-28",
+          "filed": "2024-10-31",
+          "value": 29591000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q4/FY24_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/10/apple-reports-fourth-quarter-results/"
+        },
+        {
+          "end": "2024-12-28",
+          "filed": "2025-01-30",
+          "value": 42832000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q1/FY25_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/01/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2025-03-29",
+          "filed": "2025-05-01",
+          "value": 29589000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q2/FY25_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2025-06-28",
+          "filed": "2025-07-31",
+          "value": 28202000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q3/FY25_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/07/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2025-09-27",
+          "filed": "2025-10-30",
+          "value": 32427000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/"
+        },
+        {
+          "end": "2025-12-27",
+          "filed": "2026-01-29",
+          "value": 50852000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026-q1/FY26_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2026-03-28",
+          "filed": "2026-04-30",
+          "value": 35885000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q2/FY26_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2026-06-27",
+          "filed": "2026-07-30",
+          "value": 35695000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q3/FY26_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2026-09-26",
+          "filed": "2026-11-02",
+          "value": 35631000000,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
+        }
+      ],
+      "eps": [
+        {
+          "end": "2023-12-30",
+          "filed": "2024-02-01",
+          "value": 2.18,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q1/FY24_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/02/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2024-03-30",
+          "filed": "2024-05-02",
+          "value": 1.53,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q2/FY24_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/05/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2024-06-29",
+          "filed": "2024-08-01",
+          "value": 1.4,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q3/FY24_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/08/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2024-09-28",
+          "filed": "2024-10-31",
+          "value": 0.97,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2024-q4/FY24_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2024/10/apple-reports-fourth-quarter-results/"
+        },
+        {
+          "end": "2024-12-28",
+          "filed": "2025-01-30",
+          "value": 2.4,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q1/FY25_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/01/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2025-03-29",
+          "filed": "2025-05-01",
+          "value": 1.65,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q2/FY25_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2025-06-28",
+          "filed": "2025-07-31",
+          "value": 1.57,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q3/FY25_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/07/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2025-09-27",
+          "filed": "2025-10-30",
+          "value": 1.85,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/"
+        },
+        {
+          "end": "2025-12-27",
+          "filed": "2026-01-29",
+          "value": 2.84,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026-q1/FY26_Q1_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/"
+        },
+        {
+          "end": "2026-03-28",
+          "filed": "2026-04-30",
+          "value": 2.01,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q2/FY26_Q2_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/"
+        },
+        {
+          "end": "2026-06-27",
+          "filed": "2026-07-30",
+          "value": 2.02,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q3/FY26_Q3_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/"
+        },
+        {
+          "end": "2026-09-26",
+          "filed": "2026-11-02",
+          "value": 2.1,
+          "source": "https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+          "release": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
+        }
+      ]
     }
   },
   "refreshStatus": {

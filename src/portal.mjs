@@ -96,8 +96,8 @@ export function dataStatus(pages){
   const items=[
     ['TradingView','Market prices and charts','Provider-hosted','Updates on provider schedule'],
     ['SEC Company Facts','Direct API check',status.attemptedAt?status.stockReports+' refreshed · '+status.stockFailures+' failed · '+(status.stockSkipped??0)+' skipped':'Pending',status.attemptedAt??'Pending'],
-    ['Quarterly reports','SEC mirror and issuer releases',count('quarterly')+' company pages','Daily check for new mirror revisions and Microsoft releases'],
-    ['Cash dividends','SEC declarations, cash paid and issuer schedules', [...pages.values()].filter(p=>p.kind==='dividends'&&p.indexable).length+' company pages','Microsoft workbook checked daily · Apple manually verified'],
+    ['Quarterly reports','SEC mirror and issuer releases',count('quarterly')+' company pages','Daily checks for mirror revisions, Microsoft releases and Apple releases'],
+    ['Cash dividends','SEC declarations, cash paid and issuer schedules', [...pages.values()].filter(p=>p.kind==='dividends'&&p.indexable).length+' company pages','Daily checks for Microsoft and Apple disclosures'],
     ['RowShelf / SEC','Dated annual filing sample',count('financials')+' company pages','FY2025 sample and verified disclosures'],
     ['Fund issuers / SEC','Annual reports and fact sheets',count('fund-report')+' ETF reports','Latest verified reporting date per fund; SEC filing snapshots manually verified when direct access is unavailable'],
     ['Frankfurter','FX reference rates',snapshot.fx?'Available':'Pending',snapshot.fx?.date??'—'],

@@ -95,14 +95,14 @@ function dividendHistory(s,events){
   if(!events?.length)return '';
   const apple=s.symbol==='AAPL';
   const source=apple?'https://investor.apple.com/dividend-history/default.aspx':'https://www.microsoft.com/en-us/Investor/dividends-and-stock-history.aspx';
-  const note=apple?'Manually verified from 2021 onward. Apple reports unadjusted amounts and does not list ex-dividend dates in this table.':'Quarterly declarations from the Microsoft workbook. Special distributions outside this series are excluded.';
+  const note=apple?'Issuer history from 2021, supplemented by linked earnings releases. Apple reports unadjusted amounts and does not list ex-dividend dates in this table.':'Quarterly declarations from the Microsoft workbook. Special distributions outside this series are excluded.';
   const points=events.map(e=>({date:e.payable,value:e.amount})).reverse();
   return panel('Declared dividends · USD per share',
     '<p>'+events.length+' declarations by payable date. Future dates are scheduled. Payment is not independently confirmed.</p>'+
     seriesChart(points,{unit:'dividend',label:s.symbol+' quarterly dividend per share by payable date'})+
     '<p class="muted">'+link(source,s.name+' investor relations')+' · '+note+'</p>')+
     panel('Cash dividend schedule',table(['Payable','USD per share','Declared',...(apple?[]:['Ex-dividend']),'Record'],
-      events.map(e=>[h(e.payable),'$'+e.amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}),h(e.declared),...(apple?[]:[h(e.ex)]),h(e.record)])));
+      events.map(e=>[h(e.payable),'$'+e.amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}),e.source?link(e.source,e.declared):h(e.declared),...(apple?[]:[h(e.ex)]),h(e.record)])));
 }
 
 function quarterlyView(s,available){

@@ -4,73 +4,85 @@
       "declared": "2026-11-02",
       "record": "2026-11-12",
       "payable": "2026-11-16",
-      "amount": 0.27
+      "amount": 0.27,
+      "source": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/"
     },
     {
       "declared": "2026-07-30",
       "record": "2026-08-10",
       "payable": "2026-08-13",
-      "amount": 0.27
+      "amount": 0.27,
+      "source": "https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/"
     },
     {
       "declared": "2026-04-30",
       "record": "2026-05-11",
       "payable": "2026-05-14",
-      "amount": 0.27
+      "amount": 0.27,
+      "source": "https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/"
     },
     {
       "declared": "2026-01-29",
       "record": "2026-02-09",
       "payable": "2026-02-12",
-      "amount": 0.26
+      "amount": 0.26,
+      "source": "https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/"
     },
     {
       "declared": "2025-10-30",
       "record": "2025-11-10",
       "payable": "2025-11-13",
-      "amount": 0.26
+      "amount": 0.26,
+      "source": "https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/"
     },
     {
       "declared": "2025-07-31",
       "record": "2025-08-11",
       "payable": "2025-08-14",
-      "amount": 0.26
+      "amount": 0.26,
+      "source": "https://www.apple.com/newsroom/2025/07/apple-reports-third-quarter-results/"
     },
     {
       "declared": "2025-05-01",
       "record": "2025-05-12",
       "payable": "2025-05-15",
-      "amount": 0.26
+      "amount": 0.26,
+      "source": "https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/"
     },
     {
       "declared": "2025-01-30",
       "record": "2025-02-10",
       "payable": "2025-02-13",
-      "amount": 0.25
+      "amount": 0.25,
+      "source": "https://www.apple.com/newsroom/2025/01/apple-reports-first-quarter-results/"
     },
     {
       "declared": "2024-10-31",
       "record": "2024-11-11",
       "payable": "2024-11-14",
-      "amount": 0.25
+      "amount": 0.25,
+      "source": "https://www.apple.com/newsroom/2024/10/apple-reports-fourth-quarter-results/"
     },
     {
       "declared": "2024-08-01",
       "record": "2024-08-12",
       "payable": "2024-08-15",
-      "amount": 0.25
+      "amount": 0.25,
+      "source": "https://www.apple.com/newsroom/2024/08/apple-reports-third-quarter-results/"
     },
     {
       "declared": "2024-05-02",
       "record": "2024-05-13",
       "payable": "2024-05-16",
-      "amount": 0.25
+      "amount": 0.25,
+      "source": "https://www.apple.com/newsroom/2024/05/apple-reports-second-quarter-results/"
     },
     {
       "declared": "2024-02-01",
       "record": "2024-02-12",
       "payable": "2024-02-15",
-      "amount": 0.24
+      "amount": 0.24,
+      "source": "https://www.apple.com/newsroom/2024/02/apple-reports-first-quarter-results/"
     },
     {
       "declared": "2023-11-02",

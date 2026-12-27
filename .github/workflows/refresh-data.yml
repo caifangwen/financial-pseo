@@ -35,6 +35,8 @@ jobs:
           npm run refresh || echo "::warning::Some SEC or FX sources failed; prior observations retained."
       - name: Check SEC bulk mirror for new revisions
         run: python src/import-xbrl.py || echo "::warning::Bulk filings unavailable. Prior revision retained."
+      - name: Check Apple quarterly results and dividends
+        run: python src/refresh-apple.py || echo "::warning::Some Apple releases unavailable. Prior observations retained."
       - name: Import Microsoft quarterly earnings
         run: python src/refresh-msft.py || echo "::warning::Some quarterly releases unavailable. Prior data retained."
       - name: Refresh historical FX rates

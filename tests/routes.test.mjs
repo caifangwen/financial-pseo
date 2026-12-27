@@ -170,3 +170,23 @@ test('report coverage ledger lists every security and dated source ranges',async
   assert.match(html,/dates through \d{4}-\d{2}-\d{2}/);
   assert.match(html,/Latest curve \d{4}-\d{2}-\d{2}/);
 });
+test('Apple fourth-quarter releases reconcile to SEC single-quarter totals',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const data=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url)));
+  const apple=data('snapshot').quarterly['us-apple'];
+  const sec=data('xbrl').quarterly['us-apple'];
+  const events=data('dividends').AAPL;
+  for(const [end,eps] of [['2024-09-28',0.97],['2025-09-27',1.85],['2026-09-26',2.10]]){
+    if(end<apple.eps[0].end)continue;
+    const row=apple.eps.find(r=>r.end===end);
+    assert.equal(row.value,eps);
+    assert.ok(row.source.startsWith('https://www.apple.com/newsroom/pdfs/'));
+    assert.ok(events.some(e=>e.source===row.release&&e.declared===row.filed));
+  }
+  for(const key of ['revenue','net-income','operating-income','eps']){
+    for(const r of apple[key]){
+      const match=sec[key].find(item=>item.end===r.end);
+      if(match)assert.equal(r.value,match.value);
+    }
+  }
+});
