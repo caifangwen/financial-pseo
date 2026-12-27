@@ -44,7 +44,7 @@ npm run build
 
 Frankfurter supplies dated reference rates. SEC Company Facts supplies annual USD statements where the API is accessible. The source snapshot is updated atomically and prior records remain available when requests fail. The refresh exits with a nonzero status on errors.
 
-Initial structured-data coverage includes verified annual financial observations from public company filings and six ETF shareholder reports, eight currencies and 56 directed conversion pairs. SEC API access returned HTTP 403 from both local and hosted runners. The public FY2025 SEC bulk data sample compiled and normalized by RowShelf is an attributed fallback, imported by the scheduled workflow. It is a dated sample rather than a continuously updated feed; TradingView-hosted fundamentals are available independently on stock pages. Source reports are linked on the relevant metric pages.
+Initial structured-data coverage includes verified annual financial observations from public company filings and issuer ETF shareholder reports, eight currencies and 56 directed conversion pairs. SEC API access returned HTTP 403 from both local and hosted runners. The public FY2025 SEC bulk data sample compiled and normalized by RowShelf is an attributed fallback, imported by the scheduled workflow. It is a dated sample rather than a continuously updated feed; TradingView-hosted fundamentals are available independently on stock pages. Source reports are linked on the relevant metric pages.
 
 The publishing registry creates financial sections only where observations exist, requires at least two annual observations for indexable metric detail pages, and omits noindex pages from sitemaps. Other sections include educational mortgage content and a calculator. Market quotes and historical price charts are displayed through TradingView widgets. Structured OHLC history, individual ETF holdings, product-specific recommendations and provider offers require additional authorized sources.
 
@@ -84,3 +84,5 @@ use provider-hosted fundamental widgets and link to source research. Market
 history and provider-widget-only pages remain available to users with noindex
 until a sufficient first-party licensed dataset is available. The investment
 tools are illustrative and use explicitly entered assumptions.
+
+Historical currency pages show the last year of dated Frankfurter daily reference rates. The refresh retains prior observations after a source error, and cross-rates are computed from the same EUR reference date.

@@ -63,3 +63,13 @@ export function statements(s,available){
   const periods=[...new Set(available.flatMap(m=>records(s,m).map(r=>r.end)))].sort().reverse();
   return '<div class="table-wrap"><table><thead><tr><th>Metric (USD)</th>'+periods.map(date=>'<th>'+date+'</th>').join('')+'</tr></thead><tbody>'+available.map(m=>'<tr><td>'+anchor(stockPath(s)+'metrics/'+m.id+'/',m.name)+'</td>'+periods.map(date=>{const record=records(s,m).find(r=>r.end===date);return '<td>'+(record?cash(record.value):'—')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div><p class="muted">Annual reporting periods. Missing observations are shown as —.</p>';
 }
+
+export function fxHistoryView(a,b,history){
+  const min=Math.min(...history.map(r=>r.value)),max=Math.max(...history.map(r=>r.value));
+  const spread=max-min||max*.01||1;
+  const points=history.map((r,index)=>[25+index/(history.length-1)*650,190-(r.value-min)/spread*155]);
+  const path=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
+  const first=history[0],last=history.at(-1),change=(last.value/first.value-1)*100;
+  const format=value=>value.toLocaleString('en-US',{maximumSignificantDigits:7});
+  return '<section class="panel"><div class="panel-heading"><div><h2>'+a.code+' / '+b.code+' exchange rate</h2><p>Official daily reference rates · '+first.date+' to '+last.date+'</p></div></div><div class="fx-summary"><strong>'+format(last.value)+' '+b.code+'</strong><span class="'+(change>=0?'positive':'negative')+'">'+(change>=0?'+':'')+change.toFixed(2)+'% over period</span></div><svg class="fx-chart" viewBox="0 0 700 235" role="img" aria-label="Historical exchange-rate line chart"><path class="chart-grid" d="M25 35H675 M25 112H675 M25 190H675"/><path class="chart-area" d="'+path+' L675 190 L25 190Z"/><path class="chart-line" d="'+path+'"/><text x="28" y="25">'+format(max)+'</text><text x="28" y="205">'+format(min)+'</text><text x="25" y="225">'+first.date+'</text><text x="675" y="225" text-anchor="end">'+last.date+'</text></svg><p class="muted">Source: <a href="https://frankfurter.dev/">Frankfurter official reference rates</a>. Bank and transaction rates may differ.</p></section><section class="panel"><h2>Daily exchange rates</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>1 '+a.code+' in '+b.code+'</th></tr></thead><tbody>'+history.slice().reverse().map(r=>'<tr><td>'+r.date+'</td><td>'+format(r.value)+'</td></tr>').join('')+'</tbody></table></div></section>';
+}

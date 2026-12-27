@@ -112,7 +112,7 @@ if(screen){
     });
     let count=0;
     for(const row of sorted){const visible=row.dataset.name.toLowerCase().includes(q)&&(!sector||row.dataset.sector===sector);row.hidden=!visible;if(visible)count++;screen.append(row)}
-    document.querySelector('#screen-count').textContent=count+' securities';
+    document.querySelector('#screen-count').textContent=count+(count===1?' security':' securities');
   }
   for(const id of ['screen-search','screen-sector','screen-sort'])document.querySelector('#'+id).addEventListener('input',filter);
   filter();
@@ -147,4 +147,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const animate=now=>{const t=Math.min((now-start)/650,1);element.textContent=Math.round(target*(1-(1-t)**3));if(t<1)requestAnimationFrame(animate)};
     requestAnimationFrame(animate);
   }
+}
+
+const comparisons=document.querySelector('#comparison-list');
+if(comparisons){
+  const entries=[...comparisons.children];
+  const filter=()=>{
+    const q=document.querySelector('#compare-search').value.trim().toLowerCase(),type=document.querySelector('#compare-type').value;
+    let count=0;
+    for(const item of entries){const show=item.dataset.search.toLowerCase().includes(q)&&(!type||item.dataset.type===type);item.hidden=!show;if(show)count++}
+    document.querySelector('#compare-count').textContent=count+(count===1?' comparison':' comparisons');
+  };
+  document.querySelector('#compare-search').addEventListener('input',filter);
+  document.querySelector('#compare-type').addEventListener('input',filter);
 }

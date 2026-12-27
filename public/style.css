@@ -9,3 +9,5 @@ body{background:var(--page);color:var(--ink)}a{color:var(--accent)}.muted,.page-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 [data-theme=dark] .market-embed{background:var(--surface);color:var(--ink)}
 [data-theme=dark] .market-embed .tradingview-widget-copyright,[data-theme=dark] .tradingview-widget-copyright{color:var(--secondary)}
+.fx-summary{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.fx-summary strong{font-size:32px;letter-spacing:-.045em}.positive{color:#178157}.negative{color:#d04253}[data-theme=dark] .positive{color:#64d6a3}[data-theme=dark] .negative{color:#ff91a0}.fx-chart{width:100%;display:block;margin:18px 0;max-height:400px}.fx-chart text{fill:var(--secondary);font-size:10px}.chart-grid{stroke:var(--border);fill:none;stroke-dasharray:5 5}.chart-line{stroke:var(--accent);stroke-width:2;stroke-linejoin:round;fill:none}.chart-area{fill:var(--accent-soft);opacity:.65}
+.link-list li[hidden]{display:none}.table-wrap tbody tr:not([hidden]):hover{background:var(--surface-soft)}

@@ -33,6 +33,8 @@ jobs:
       - name: Refresh SEC and FX data
         run: |
           npm run refresh || echo "::warning::Some SEC or FX sources failed; prior observations retained."
+      - name: Refresh historical FX rates
+        run: node src/refresh-fx-history.mjs || echo "::warning::FX history source unavailable."
       - name: Import public annual SEC sample
         run: |
           python src/import-sec-sample.py || echo "::warning::Public annual sample unavailable; prior observations retained."
@@ -50,7 +52,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/snapshot.json
+          git add data/snapshot.json data/fx-history.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh financial source snapshots'
             git push origin HEAD:main

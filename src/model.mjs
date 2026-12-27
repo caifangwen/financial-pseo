@@ -1,9 +1,17 @@
+import {readFileSync} from 'node:fs';
 import { ratios, ratioDefinitions } from './research.mjs';
 import { securities, currencies, metrics, facets, slug } from '../data/catalog.mjs';
 import {snapshot,stockPath,records,fundReport} from './observations.mjs';
 export {snapshot,stockPath,records,fundReport};
 export const currencyPath = c => '/currencies/'+c.code.toLowerCase()+'/';
 export const pairPath = (a,b) => '/convert/'+a.code.toLowerCase()+'-to-'+b.code.toLowerCase()+'/';
+const historicalRates=JSON.parse(readFileSync(new URL('../data/fx-history.json',import.meta.url)));
+export function pairHistory(a,b){
+  return Object.entries(historicalRates.observations).sort(([a],[b])=>a.localeCompare(b)).flatMap(([date,rates])=>{
+    const source=rates[a.code],target=rates[b.code];
+    return Number.isFinite(source)&&source>0&&Number.isFinite(target)&&target>0?[{date,value:target/source}]:[];
+  });
+}
 export function rate(a,b) {
   const rates=snapshot.fx?.rates;
   if(!rates || !snapshot.fx.date || !Number.isFinite(rates[a.code]) || !Number.isFinite(rates[b.code]) || rates[a.code]<=0 || rates[b.code]<=0) return null;
@@ -78,6 +86,8 @@ export function registry() {
     for(const b of currencies.filter(b=>a.code!==b.code)) {
       const value=rate(a,b);
       add(pairPath(a,b),'pair',a.code+' to '+b.code+' conversion','Convert '+a.name+' to '+b.name+' using dated reference rates.',{a,b,value},value!==null,snapshot.fx?.date);
+      const history=pairHistory(a,b);
+      if(history.length>=5) add(pairPath(a,b)+'history/','fx-history',a.code+' to '+b.code+' historical exchange rates','Daily reference rates and historical exchange-rate trends for '+a.name+' and '+b.name,{a,b,history},true,history.at(-1).date);
     }
   }
   add('/compare/','comparisons','Compare securities','Explore side-by-side company and ETF profiles.');

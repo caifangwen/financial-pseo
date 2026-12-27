@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {registry,rate} from '../src/model.mjs';
+import {registry,rate,pairHistory} from '../src/model.mjs';
 import {render} from '../src/render.mjs';
 import {currencies} from '../data/catalog.mjs';
 const pages=registry();
@@ -40,4 +40,15 @@ test('portal routes render functional research entry points',()=>{
     assert.ok(pages.has(path),path);
     assert.ok(render(pages.get(path),pages,origin).includes(marker),path);
   }
+});
+
+test('historical FX is reciprocal and has an indexable route when populated',()=>{
+  const a=currencies.find(c=>c.code==='USD'),b=currencies.find(c=>c.code==='EUR');
+  const forward=pairHistory(a,b),reverse=pairHistory(b,a);
+  assert.equal(forward.length,reverse.length);
+  for(let i=0;i<forward.length;i++){
+    assert.equal(forward[i].date,reverse[i].date);
+    assert.ok(Math.abs(forward[i].value*reverse[i].value-1)<1e-12);
+  }
+  if(forward.length>=5) assert.ok(pages.get('/convert/usd-to-eur/history/').indexable);
 });
