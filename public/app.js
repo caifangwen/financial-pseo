@@ -186,13 +186,50 @@ if(investment){
     }else if(tool==='investment-return'){
       label='Total investment return';value=((n.final/n.principal-1)*100).toFixed(2)+'%';detail='Annualized return: '+((Math.pow(n.final/n.principal,1/n.years)-1)*100).toFixed(2)+'% · Gain or loss: '+usd.format(n.final-n.principal);
     }else if(tool==='earnings-scenario'){
-      const future=n.eps*Math.pow(1+n.rate/100,n.years);label='Scenario-implied share price';value=usd.format(future*n.multiple);detail='Estimated future EPS: '+usd.format(future)+' · Assumed valuation multiple: '+n.multiple+'×. This is a hypothetical scenario.';
+      const future=n.eps*Math.pow(1+n.rate/100,n.years);
+      if(!Number.isFinite(future*n.multiple)){
+        document.querySelector('#investment-result').textContent='Try smaller assumptions.';
+        return;
+      }
+      label='Scenario-implied share price';value=usd.format(future*n.multiple);detail='Estimated future EPS: '+usd.format(future)+' · Assumed valuation multiple: '+n.multiple+'×. This is a hypothetical scenario.';
     }else{
       label='Estimated annual dividend income';value=usd.format(n.shares*n.dividend);detail='Dividend yield: '+(n.dividend/n.price*100).toFixed(2)+'% · Monthly equivalent: '+usd.format(n.shares*n.dividend/12);
     }
     const result=document.querySelector('#investment-result');const title=document.createElement('span'),total=document.createElement('strong'),details=document.createElement('p');title.textContent=label;total.textContent=value;details.textContent=detail;result.replaceChildren(title,total,details);
+    if(tool==='earnings-scenario'){
+      const box=document.createElement('div');
+      box.className='table-wrap scenario-grid';
+      const grid=document.createElement('table');
+      const caption=grid.createCaption();
+      caption.textContent='Hypothetical share price after '+n.years+' years by annual EPS growth and P/E';
+      const multiples=[.75,1,1.25].map(f=>f*n.multiple);
+      const growth=[Math.max(-100,n.rate-5),n.rate,n.rate+5];
+      for(const rate of [null,...new Set(growth)]){
+        const row=grid.insertRow();
+        for(const multiple of [null,...multiples]){
+          const cell=document.createElement(rate===null||multiple===null?'th':'td');
+          if(rate===null)cell.textContent=multiple===null?'Growth / P/E':Number(multiple.toFixed(3))+'×';
+          else if(multiple===null)cell.textContent=Number(rate.toFixed(3))+'%';
+          else{
+            const amount=n.eps*Math.pow(1+rate/100,n.years)*multiple;
+            cell.textContent=Number.isFinite(amount)?usd.format(amount):'—';
+            if(rate===n.rate&&multiple===n.multiple)cell.className='base-case';
+          }
+          row.append(cell);
+        }
+      }
+      box.append(grid);
+      result.append(box);
+    }
   }
-  investment.addEventListener('submit',calculateInvestment);calculateInvestment();
+  investment.addEventListener('submit',calculateInvestment);
+  if(investment.dataset.tool==='earnings-scenario'){
+    investment.addEventListener('input',()=>{
+      if(investment.checkValidity())calculateInvestment();
+      else document.querySelector('#investment-result').replaceChildren();
+    });
+  }
+  if(investment.checkValidity())calculateInvestment();
 }
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   for(const element of document.querySelectorAll('[data-count]')){

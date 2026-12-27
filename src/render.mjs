@@ -43,7 +43,7 @@ function content(page,pages) {
     case 'screener': return screener(type);
     case 'valuation': return valuationView(s,page.data.history)+panel('Market valuation & fundamentals',fundamentalsWidget(s));
     case 'dividends': return dividendHistory(s,page.data.events)+declaredDividends(s,page.data)+panel('Dividend and financial data',fundamentalsWidget(s))+panel('Dividend income calculator',link('/tools/dividend-income/','Estimate dividend income')+'<p>Dividend distributions and yields vary with corporate declarations and market prices.</p>');
-    case 'forecast': return targetView(page.data.market)+panel('Analyst research and earnings','<p>Review provider-hosted analyst estimates and reported earnings.</p>'+link('https://www.tradingview.com/symbols/'+widgetSymbol(s).replace(':','-')+'/forecast/','View analyst estimates on TradingView')+'<p>Forecasts are subject to revision.</p>')+investmentTool('earnings-scenario',(()=>{const latest=records(s,metrics.find(m=>m.id==='eps')).at(-1);return latest&&latest.value>=0?{eps:latest.value}:{};})());
+    case 'forecast': return forecastView(s,page.data.market);
     case 'history': return priceView(s,page.data.market);
     case 'ratios': return ratiosView(s,page.data.calculated);
     case 'watchlist': return '<section class="panel"><div id="watchlist-items" aria-live="polite"></div></section><section class="panel"><h2>Recently viewed</h2><div id="recent-items"></div></section>';
@@ -190,4 +190,27 @@ function priceView(s,market){
     <label>Daily price CSV <input type="file" accept=".csv,text/csv"></label>
     <button type="button" hidden>Clear</button><p role="status"></p><div data-import-result></div></div>`);
   return chart+panel('Historical prices',historyWidget(s))+local;
+}
+
+function forecastView(s,market){
+  const estimates=market?.estimates??[];
+  const price=n=>Number.isFinite(n)?n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:3}):'—';
+  const sections=['eps','revenue'].map(key=>{
+    const rows=estimates.filter(r=>r[key]);
+    const format=key==='eps'?price:v=>Number.isFinite(v)?money(v):'—';
+    return rows.length?panel(key==='eps'?'Analyst EPS estimates · USD':'Analyst revenue estimates · USD',
+      table(['Fiscal end','Low','Mean','High','Analysts'],rows.map(r=>{
+        const {low,mean,high,count}=r[key];
+        return [h(r.date),format(low),format(mean),format(high),count];
+      }))+'<p class="muted">Retrieved '+h(market.date)+' from '+link('https://site.financialmodelingprep.com/developer/docs/stable/financial-estimates','Financial Modeling Prep')+'. Analyst coverage varies by period and metric. Forecasts can change.</p>'):'';
+  }).join('');
+  const external=panel('Analyst research',(sections?'':'<p>Annual analyst consensus is available through the external provider where covered. The calculator below uses hypothetical inputs.</p>')+
+    link('https://www.tradingview.com/symbols/'+widgetSymbol(s).replace(':','-')+'/forecast/','View analyst estimates on TradingView'));
+  const annual=metrics.filter(m=>['revenue','net-income','eps'].includes(m.id)).flatMap(m=>records(s,m));
+  const end=annual.map(r=>r.end).sort().at(-1);
+  const eps=records(s,{id:'eps'}).find(r=>r.end===end)?.value;
+  const baseline=panel('Starting earnings',end?'<p>Fiscal year ended '+h(end)+' · Reported diluted EPS '+price(eps)+'</p>'+
+    '<p>'+(eps>0?'The starting EPS uses this filing. Check the share basis after any stock split.':'A positive reported EPS is unavailable for this fiscal year. Enter your own positive earnings assumption to model a scenario.')+'</p>'+
+    link(stockPath(s)+'financials/','Review annual statements'):'<p>No annual data available.</p>');
+  return sections+targetView(market)+external+baseline+investmentTool('earnings-scenario',{eps:eps>0?eps:''});
 }

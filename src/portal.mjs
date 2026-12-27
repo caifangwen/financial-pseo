@@ -60,7 +60,7 @@ export function toolsHome(){return '<div class="tool-card-grid">'+[['compound-in
 const fields={
  'compound-interest':[['principal','Initial investment',10000,0],['monthly','Monthly contribution',300,0],['rate','Assumed annual return (%)',7,-50],['years','Years',20,1]],
  'investment-return':[['principal','Initial investment',10000,0.01],['final','Final investment value',15000,0],['years','Years',5,0.01]],
- 'earnings-scenario':[['eps','Starting annual EPS assumption ($)',5,0],['rate','Assumed annual EPS growth (%)',8,-100],['years','Years',3,1],['multiple','Assumed future P/E ratio',20,0]],
+ 'earnings-scenario':[['eps','Starting annual EPS assumption ($)','',0.000001],['rate','Assumed annual EPS growth (%)',8,-100],['years','Years',3,1],['multiple','Assumed future P/E ratio',20,0.01]],
  'dividend-income':[['shares','Shares owned',100,0],['dividend','Annual dividend per share ($)',2,0],['price','Purchase price per share ($)',50,0.01]]
 };
 export function investmentTool(id,values={}){return '<section class="panel investment-tool"><h2>Calculate your scenario</h2><form id="investment-form" data-tool="'+id+'" class="calculator">'+fields[id].map(([key,label,value,min])=>'<label>'+label+'<input name="'+key+'" type="number" step="any" min="'+min+'" '+(key==='years'?'max="100"':'')+' value="'+(values[key]??value)+'" required></label>').join('')+'<button>Calculate</button></form><div id="investment-result" class="investment-result" aria-live="polite"></div><p class="muted">Illustrative calculations based on user-entered assumptions. Results exclude taxes, fees and changing market conditions.</p></section>';}

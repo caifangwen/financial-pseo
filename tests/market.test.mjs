@@ -35,3 +35,28 @@ test('public build is opt-in, restricts provider calls and keeps keys out of pag
   assert.throws(()=>consensus([{symbol:'AAPL',targetLow:100,targetHigh:1,targetMedian:3,targetConsensus:2}],'AAPL'));
   await assert.rejects(loadMarkets(list,env,async()=>{throw Error(env.FMP_API_KEY)}),e=>!e.message.includes(env.FMP_API_KEY));
 });
+
+test('annual outlook separates analyst coverage by metric and excludes past fiscal periods',async()=>{
+  const {annualEstimates}=await import('../src/market-data.mjs');
+  const future={symbol:'AAPL',date:'2099-09-30',numAnalystsEps:3,epsAvg:-1,epsLow:-2,epsHigh:0,numAnalystsRevenue:7,revenueAvg:100};
+  const input=[future,{...future,date:'2000-01-01'}];
+  const result=annualEstimates(input,'AAPL','2026-01-01');
+  assert.equal(result.length,1);
+  assert.deepEqual(result[0].eps,{count:3,mean:-1,low:-2,high:0});
+  assert.deepEqual(result[0].revenue,{count:7,mean:100});
+  for(const invalid of [{epsLow:1},{numAnalystsEps:-2},{date:'2099-02-30'},{epsAvg:null}]){
+    assert.throws(()=>annualEstimates([{...future,...invalid}],'AAPL','2026-01-01'));
+  }
+  const data=await loadMarkets([{symbol:'AAPL',type:'stocks'},{symbol:'SPY',type:'etfs'}],
+    {FMP_API_KEY:'mock-key',FMP_PUBLIC_DATA:'estimates'},async url=>{
+      assert.equal(url.searchParams.get('period'),'annual');
+      assert.equal(url.searchParams.get('symbol'),'AAPL');
+      return {ok:true,json:async()=>input};
+    });
+  const pages=registry(data);
+  const html=render(pages.get('/stocks/nasdaq-aapl/forecast/'),pages,'https://example.com');
+  assert.match(html,/Analyst EPS estimates/);
+  assert.match(html,/Analyst revenue estimates/);
+  assert.doesNotMatch(html,/2000-01-01|mock-key/);
+  assert.ok(!registry().get('/stocks/nasdaq-aapl/forecast/').indexable);
+});

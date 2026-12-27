@@ -45,7 +45,7 @@ export function registry(markets=new Map()) {
         const dates=[...declared,...quarterlyDeclared,...paid,...quarterlyPaid].map(r=>r.filed);
         if(events)dates.push(events[0].declared);
         add(stockPath(s)+'dividends/','dividends',s.symbol+' dividends','Review dividend information and estimate income from '+s.name,{s,events,declared,quarterlyDeclared,paid,quarterlyPaid},dates.length>0,dates.sort().at(-1));
-        add(stockPath(s)+'forecast/','forecast',s.symbol+' earnings outlook','Explore reported earnings and build a transparent investment scenario for '+s.name,{s,market},!!market?.targets,market?.date);
+        add(stockPath(s)+'forecast/','forecast',s.symbol+' earnings outlook','Explore reported earnings and build a transparent investment scenario for '+s.name,{s,market},!!(market?.targets||market?.estimates?.length),market?.date);
         if(ratioDefinitions.some(r=>calculated[r.id].length)) add(stockPath(s)+'ratios/','ratios',s.symbol+' financial ratios','Profitability, balance sheet leverage and annual revenue trends for '+s.name,{s,calculated},true,ratioDefinitions.flatMap(r=>calculated[r.id]).map(r=>r.filed).sort().at(-1));
       }
       if(s.type==='etfs'){
