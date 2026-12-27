@@ -33,3 +33,6 @@ body{background:var(--page);color:var(--ink)}a{color:var(--accent)}.muted,.page-
 .scenario-grid caption{text-align:left;color:var(--secondary);font-size:14px;padding:12px}
 .scenario-grid .base-case{background:var(--accent-soft);color:var(--accent);font-weight:750;box-shadow:inset 0 0 0 2px var(--accent)}
 .scenario-grid td,.scenario-grid th{font-variant-numeric:tabular-nums;text-align:right}
+.fund-principal{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;margin:18px 0}
+.fund-principal input{max-width:100%;background:var(--surface-soft);color:var(--ink);border:1px solid var(--border);padding:10px 12px;border-radius:8px;font:inherit}
+[data-nav-factor]{overflow-wrap:anywhere}

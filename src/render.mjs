@@ -63,7 +63,7 @@ function content(page,pages) {
     case 'markets': return '<div class="tool-card-grid">'+[...(pages.has('/treasury/')?[['/treasury/','US Treasury yields']]:[]),['/markets/movers/','Market movers'],['/markets/sector-performance/','Sector performance'],['/markets/heatmap/','Market heatmap'],['/markets/live-screener/','Live stock screener'],['/markets/etf-heatmap/','ETF heatmap'],['/screener/','Fundamental screener']].map(([url,title])=>'<a class="tool-card" href="'+url+'"><span class="tool-icon">↗</span><h3>'+title+'</h3></a>').join('')+'</div>'+panel('Sectors',list([...new Set(securities.map(s=>s.sector))].map(sec=>link('/markets/'+sec+'/',sec))));
     case 'sector': return panel('Securities',securityTable(securities.filter(s=>s.sector===sector)));
     case 'entity': return '<div class="summary-grid"><div class="stat"><span>Symbol</span><strong>'+h(s.symbol)+'</strong></div><div class="stat"><span>Exchange</span><strong>'+h(s.exchange)+'</strong></div><div class="stat"><span>Sector</span>'+link('/markets/'+s.sector+'/',s.sector)+'</div></div>'+panel('Market price & chart',marketWidget(s))+panel(s.type==='etfs'?'Fund profile':'Company profile','<p>'+h(s.description)+'</p>'+(s.cik?factsSource(s):fundLinks(s)))+(fundReport(s)?panel('Fund statistics',fundDetails(s,fundReport(s))):'')+(s.type==='stocks'?panel('Company fundamentals',fundamentalsWidget(s)):'')+panel('Financial research',sectionLinks(s,pages)||'')+panel('Compare related securities',list(securities.filter(x=>x.type===s.type&&x.id!==s.id&&pages.has(comparePath(s,x))).map(x=>link(comparePath(s,x),s.symbol+' vs '+x.symbol))));
-    case 'fund-report': return panel(page.data.report.kind==='fact-sheet'?'Issuer fund fact sheet':page.data.report.kind==='sec-report'?'SEC annual financial disclosure':'Annual shareholder report',fundDetails(s,page.data.report))+panel('Fund profile',link(stockPath(s),s.name));
+    case 'fund-report': return panel(page.data.report.kind==='fact-sheet'?'Issuer fund fact sheet':page.data.report.kind==='sec-report'?'SEC annual financial disclosure':'Annual shareholder report',fundDetails(s,page.data.report))+fundGrowth(s,page.data.report)+panel('Fund profile',link(stockPath(s),s.name));
     case 'quarterly': return quarterlyView(s,available);
     case 'statement': return panel(page.data.statementTitle,statements(s,available)+factsSource(s))+(page.path.endsWith('/balance-sheet/')?liquidityView(s,'financials'):'');
     case 'financials': return panel('Financial overview',fundamentalsWidget(s))+panel('Annual financial statement',table(['Metric','Latest annual value','Period','Filed'],available.map(m=>{const latest=records(s,m).at(-1);return [link(stockPath(s)+'metrics/'+m.id+'/',m.name),amountText(latest),h(latest.end),h(latest.filed)];}))+factsSource(s));
@@ -236,7 +236,7 @@ function liquidityView(s,period){
 const fundPerformance=[
   ...[1,5,10].map(years=>[years+'Y NAV total return'+(years>1?' · annualized':''),r=>{
     const value=r.navReturns?.[years];
-    return Number.isFinite(value)?'<span class="'+(value<0?'negative':'positive')+'">'+value.toFixed(2)+'%</span>':'—';
+    return Number.isFinite(value)?'<span class="'+(value<0?'negative':'positive')+'">'+value.toFixed(2)+'%</span>'+(years>1&&r.annualNavHistory?' (calculated)':''):'—';
   }]),
   ['Costs paid · annual report',r=>Number.isFinite(r.annualCostPercent)?r.annualCostPercent+'%':'—'],
   ['Costs on hypothetical $10,000',r=>Number.isFinite(r.costPerTenThousand)?'$'+r.costPerTenThousand:'—']
@@ -280,4 +280,23 @@ function compareResearch(a,b){
       '<p class="muted">† Derived from cumulative reports. '+componentNote+' Select a value for source details.</p>');
   };
   return byPeriod('quarterly')+byPeriod('financials')+profile;
+}
+
+function fundGrowth(s,report){
+  const amounts=[1,5,10].filter(n=>Number.isFinite(report.navReturns?.[n]));
+  if(!amounts.length)return '';
+  const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  const annual=report.annualNavHistory;
+  const scenario=panel('Historical investment value',
+    '<p>Each period ends on '+h(report.period)+'. The examples assume reinvestment at net asset value, excluding personal taxes and trading costs.</p>'+
+    '<label class="fund-principal">Starting amount (USD) <input type="number" value="10000" min="0.01" step="any" max="1000000000000" data-principal></label>'+
+    '<div class="summary-grid" aria-live="polite">'+amounts.map(n=>{
+      const factor=(1+report.navReturns[n]/100)**n;
+      return '<div class="stat"><span>'+n+' year'+(n===1?'':'s')+' · '+((factor-1)*100).toFixed(2)+'% total</span><strong data-nav-factor="'+factor+'">'+usd(10000*factor)+'</strong></div>';
+    }).join('')+'</div><p class="muted">Approximate values based on rounded annualized returns. Actual share prices can differ from NAV.</p>');
+  if(!annual?.length)return scenario;
+  const chart=seriesChart(annual.map(({date,value})=>({date,value})),{unit:'annual',label:s.symbol+' fiscal-year NAV total returns in percent'});
+  return panel('Fiscal-year NAV total returns (%)',chart+
+    '<p>The five- and ten-year rates are calculated from rounded annual NAV total returns. We compound the yearly growth factors, then take the geometric average. Results may differ slightly from calculations using unrounded daily values.</p>'+
+    table(['Fiscal end','Annual NAV return','Source'],annual.slice().reverse().map(r=>[h(r.date),r.value.toFixed(2)+'%',link(r.source,'SEC Form 10-K')])))+scenario;
 }

@@ -5782,7 +5782,59 @@
       "kind": "sec-report",
       "navReturns": {
         "1": 8.74
-      }
+      },
+      "annualNavHistory": [
+        {
+          "date": "2017-09-30",
+          "value": -3.36,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000119312517354077/d458473d10k.htm"
+        },
+        {
+          "date": "2018-09-30",
+          "value": -7.84,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000119312520301561/d74464d10k.htm"
+        },
+        {
+          "date": "2019-09-30",
+          "value": 24.61,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000119312520301561/d74464d10k.htm"
+        },
+        {
+          "date": "2020-09-30",
+          "value": 26.54,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000119312520301561/d74464d10k.htm"
+        },
+        {
+          "date": "2021-09-30",
+          "value": -8.01,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000143774923032876/gld20230930_10k.htm"
+        },
+        {
+          "date": "2022-09-30",
+          "value": -4.46,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000143774923032876/gld20230930_10k.htm"
+        },
+        {
+          "date": "2023-09-30",
+          "value": 11.45,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000143774923032876/gld20230930_10k.htm"
+        },
+        {
+          "date": "2024-09-30",
+          "value": 40.06,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000143774926038190/gld20260930_10k.htm"
+        },
+        {
+          "date": "2025-09-30",
+          "value": 44.89,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000143774926038190/gld20260930_10k.htm"
+        },
+        {
+          "date": "2026-09-30",
+          "value": 8.74,
+          "source": "https://www.sec.gov/Archives/edgar/data/1222333/000143774926038190/gld20260930_10k.htm"
+        }
+      ]
     },
     "us-schd": {
       "period": "2026-08-31",

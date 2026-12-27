@@ -41,3 +41,23 @@ for(const period of ['financials','quarterly']){
     }
   }
 }
+
+export function annualizedNav(history,end,years){
+  if(!Number.isInteger(years)||years<1||history.length<years)return null;
+  const rows=history.slice(-years);
+  let factor=1;
+  for(const [i,row] of rows.entries()){
+    const expected=String(Number(end.slice(0,4))-years+1+i)+end.slice(4);
+    if(row.date!==expected||!Number.isFinite(row.value)||row.value< -100)return null;
+    factor*=1+row.value/100;
+  }
+  return (factor**(1/years)-1)*100;
+}
+
+for(const fund of Object.values(snapshot.fundReports)){
+  if(!fund.annualNavHistory)continue;
+  for(const years of [5,10]){
+    const rate=annualizedNav(fund.annualNavHistory,fund.period,years);
+    if(rate!==null)fund.navReturns[years]=Number(rate.toFixed(2));
+  }
+}

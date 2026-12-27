@@ -218,7 +218,7 @@ test('fund performance preserves horizons, sign, reporting dates and cost basis'
   const {snapshot}=await import('../src/observations.mjs');
   const funds=Object.values(snapshot.fundReports);
   assert.ok(funds.every(f=>Number.isFinite(f.navReturns?.[1])));
-  assert.ok(funds.filter(f=>Number.isFinite(f.navReturns[10])).length>=31);
+  assert.ok(funds.filter(f=>Number.isFinite(f.navReturns[10])).length===funds.length);
   for(const f of funds){
     for(const n of Object.values(f.navReturns))assert.ok(Number.isFinite(n)&&n>=-100);
     if(f.annualCostPercent!=null)assert.ok(Number.isFinite(f.costPerTenThousand));
@@ -230,4 +230,14 @@ test('fund performance preserves horizons, sign, reporting dates and cost basis'
   const stocks=render(pages.get('/compare/nasdaq-aapl-vs-nasdaq-msft/'),pages,origin);
   assert.match(stocks,/Latest quarter/);
   assert.match(stocks,/Latest fiscal year/);
+});
+test('GLD compounds contiguous annual returns and rejects gaps or mismatched dates',async()=>{
+  const {annualizedNav,snapshot}=await import('../src/observations.mjs');
+  const fund=snapshot.fundReports['us-gld'];
+  const rows=fund.annualNavHistory;
+  assert.equal(annualizedNav(rows,'2026-09-30',5).toFixed(2),'18.63');
+  assert.equal(annualizedNav(rows,'2026-09-30',10).toFixed(2),'11.74');
+  assert.equal(annualizedNav(rows.filter(r=>r.date!=='2024-09-30'),'2026-09-30',5),null);
+  assert.equal(annualizedNav(rows,'2026-12-31',5),null);
+  assert.ok(Math.abs(annualizedNav([{date:'2024-09-30',value:25},{date:'2025-09-30',value:-20}],'2025-09-30',2))<1e-9);
 });

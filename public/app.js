@@ -418,3 +418,14 @@ if(importer){
     }catch(error){if(current===revision)status.textContent=error.message}
   };
 }
+
+const principalInput=document.querySelector('[data-principal]');
+if(principalInput){
+  const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  principalInput.addEventListener('input',()=>{
+    const amount=principalInput.valueAsNumber;
+    for(const result of document.querySelectorAll('[data-nav-factor]')){
+      result.textContent=principalInput.validity.valid&&Number.isFinite(amount)?usd.format(amount*Number(result.dataset.navFactor)):'—';
+    }
+  });
+}
