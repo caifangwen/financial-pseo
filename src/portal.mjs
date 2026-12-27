@@ -1,5 +1,5 @@
 import { securities, currencies, widgetSymbol, metrics } from '../data/catalog.mjs';
-import { stockPath, records, fundReport, snapshot } from './model.mjs';
+import { stockPath, records, fundReport } from './model.mjs';
 import { ratioDefinitions, ratios } from './research.mjs';
 
 const escape = value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -22,7 +22,7 @@ export function portalHome(securityTable){
 }
 export function securityNavigator(s,pages,current){
   const root=stockPath(s);
-  const options=[['','Overview'],['history/','Price history'],['financials/','Financials'],['quarterly/','Quarterly'],['ratios/','Ratios'],['fund-report/','Fund report']];
+  const options=[['','Overview'],['history/','Price history'],['financials/','Financials'],['income-statement/','Income statement'],['balance-sheet/','Balance sheet'],['cash-flow/','Cash flow'],['quarterly/','Quarterly'],['ratios/','Ratios'],['fund-report/','Fund report']];
   return '<div class="security-nav"><div class="security-tabs">'+options.filter(([path])=>pages.has(root+path)).map(([path,label])=>'<a href="'+root+path+'" '+(current===root+path?'aria-current="page"':'')+'>'+label+'</a>').join('')+'</div><button class="watch-button" data-watch="'+escape(s.symbol)+'" aria-pressed="false">☆ Watch</button></div>';
 }
 export function historyWidget(s){
@@ -44,3 +44,19 @@ const fields={
  'dividend-income':[['shares','Shares owned',100,0],['dividend','Annual dividend per share ($)',2,0],['price','Purchase price per share ($)',50,0.01]]
 };
 export function investmentTool(id){return '<section class="panel investment-tool"><h2>Calculate your scenario</h2><form id="investment-form" data-tool="'+id+'" class="calculator">'+fields[id].map(([key,label,value,min])=>'<label>'+label+'<input name="'+key+'" type="number" step="any" min="'+min+'" '+(key==='years'?'max="100"':'')+' value="'+value+'" required></label>').join('')+'<button>Calculate</button></form><div id="investment-result" class="investment-result" aria-live="polite"></div><p class="muted">Illustrative calculations based on user-entered assumptions. Results exclude taxes, fees and changing market conditions.</p></section>';}
+
+const sectors=[
+  ['Technology','AMEX:XLK'],['Financials','AMEX:XLF'],['Healthcare','AMEX:XLV'],['Energy','AMEX:XLE'],
+  ['Industrials','AMEX:XLI'],['Consumer discretionary','AMEX:XLY'],['Consumer staples','AMEX:XLP'],
+  ['Communication services','AMEX:XLC'],['Utilities','AMEX:XLU'],['Materials','AMEX:XLB'],['Real estate','AMEX:XLRE']
+];
+export function marketDiscovery(kind){
+  if(kind==='movers')return widget('embed-widget-hotlists',{colorTheme:'light',dateRange:'1D',exchange:'US',showChart:true,locale:'en',largeChartUrl:'',isTransparent:false,showSymbolLogo:true,width:'100%',height:590},600,'US market movers');
+  if(kind==='sector-performance')return widget('embed-widget-market-overview',{colorTheme:'light',dateRange:'12M',showChart:true,locale:'en',width:'100%',height:650,isTransparent:false,showSymbolLogo:true,tabs:[{title:'US sector ETFs',symbols:sectors.map(([name,s])=>({s,d:name}))}]},660,'US sector ETFs')+'<p class="muted">Select Sector SPDR ETFs are used as tradable proxies for US sector performance.</p>';
+  if(kind==='heatmap')return '<div class="market-embed" style="--embed-height:660px"><script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-heatmap.js"></script><tv-heatmap heatmap-type="stock" data-source="SPX500" grouping="sector" block-size="market_cap_basic" block-color="change" style="display:block;height:650px;width:100%"></tv-heatmap><p class="muted"><a href="https://www.tradingview.com/heatmap/stock/" rel="noopener nofollow">Stock heatmap by TradingView</a></p></div>';
+  return '';
+}
+export function statements(s,available){
+  const periods=[...new Set(available.flatMap(m=>records(s,m).map(r=>r.end)))].sort().reverse();
+  return '<div class="table-wrap"><table><thead><tr><th>Metric (USD)</th>'+periods.map(date=>'<th>'+date+'</th>').join('')+'</tr></thead><tbody>'+available.map(m=>'<tr><td>'+anchor(stockPath(s)+'metrics/'+m.id+'/',m.name)+'</td>'+periods.map(date=>{const record=records(s,m).find(r=>r.end===date);return '<td>'+(record?cash(record.value):'—')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div><p class="muted">Annual reporting periods. Missing observations are shown as —.</p>';
+}

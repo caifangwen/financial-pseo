@@ -27,3 +27,17 @@ test('reference rates are reciprocal and dated',()=>{
   if(ab!==null) assert.ok(Math.abs(ab*ba-1)<1e-12);
   assert.equal(pages.get('/convert/usd-to-eur/').indexable,ab!==null);
 });
+
+test('portal routes render functional research entry points',()=>{
+  for(const [path,marker] of [
+    ['/','Market overview'],['/screener/','screen-rows'],['/etf-screener/','screen-rows'],
+    ['/watchlist/','watchlist-items'],['/tools/compound-interest/','investment-form'],
+    ['/stocks/nasdaq-aapl/history/','embed-widget-advanced-chart.js'],
+    ['/stocks/nasdaq-aapl/income-statement/','Annual reporting periods'],
+    ['/markets/movers/','embed-widget-hotlists.js'],
+    ['/markets/sector-performance/','US sector ETFs'],['/markets/heatmap/','tv-heatmap']
+  ]){
+    assert.ok(pages.has(path),path);
+    assert.ok(render(pages.get(path),pages,origin).includes(marker),path);
+  }
+});

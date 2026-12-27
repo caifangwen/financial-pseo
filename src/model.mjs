@@ -39,6 +39,14 @@ export function registry() {
       if(available.length) {
         const lastmod=available.flatMap(m=>records(s,m).map(r=>r.filed)).sort().at(-1);
         add(stockPath(s)+'financials/','financials',s.symbol+' financial statements','Annual financial data for '+s.name,{s,available},true,lastmod);
+        for(const [id,title,ids] of [
+          ['income-statement','Income statement',['revenue','net-income','operating-income']],
+          ['balance-sheet','Balance sheet',['assets','liabilities','equity']],
+          ['cash-flow','Cash flow statement',['operating-cash-flow']]
+        ]){
+          const statement=available.filter(m=>ids.includes(m.id));
+          if(statement.length) add(stockPath(s)+id+'/','statement',s.symbol+' '+title,title+' figures for '+s.name+' from annual filings.',{s,available:statement,statementTitle:title},statement.length>1||records(s,statement[0]).length>1,statement.flatMap(m=>records(s,m)).map(r=>r.filed).sort().at(-1));
+        }
         for(const m of available) {
           const rows=records(s,m);
           add(stockPath(s)+'metrics/'+m.id+'/','metric',s.symbol+' '+m.name,m.definition+' Historical data for '+s.name,{s,m,rows},rows.length>=2,rows.map(r=>r.filed).sort().at(-1));
@@ -56,6 +64,9 @@ export function registry() {
     ['dividend-income','Dividend income calculator','Estimate annual dividend income based on share count and dividend per share.']
   ]) add('/tools/'+id+'/','investment-tool',title,description,{id});
   add('/markets/','markets','Markets & sectors','Explore listed assets grouped by their business sector.');
+  add('/markets/movers/','movers','Market movers','Monitor US stocks with the largest gains, declines and trading activity.');
+  add('/markets/sector-performance/','sector-performance','Sector performance','Compare market performance across major US equity sectors.');
+  add('/markets/heatmap/','heatmap','US stock market heatmap','View price movement and market capitalization across S&P 500 stocks.');
   for(const sector of new Set(securities.map(s=>s.sector))) {
     add('/markets/'+sector+'/','sector',sector.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase()),'Listed securities in the '+sector+' category.',{sector});
   }
