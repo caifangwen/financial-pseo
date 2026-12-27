@@ -74,7 +74,7 @@
         {
           "end": "2025-09-27",
           "filed": "2026-11-03",
-          "value": 111482000000.0,
+          "value": 111482000000,
           "accession": "0000320193-26-000026",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -84,7 +84,7 @@
         {
           "end": "2025-09-27",
           "filed": "2026-11-03",
-          "value": 73733000000.0,
+          "value": 73733000000,
           "accession": "0000320193-26-000026",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "StockholdersEquity"
@@ -94,7 +94,7 @@
         {
           "end": "2025-09-27",
           "filed": "2026-11-03",
-          "value": 359241000000.0,
+          "value": 359241000000,
           "accession": "0000320193-26-000026",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Assets"
@@ -104,7 +104,7 @@
         {
           "end": "2025-09-27",
           "filed": "2026-11-03",
-          "value": 285508000000.0,
+          "value": 285508000000,
           "accession": "0000320193-26-000026",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Liabilities"
@@ -129,10 +129,11 @@
         },
         {
           "end": "2025-06-30",
-          "filed": "2025-07-30",
-          "value": 281724000000,
-          "accession": "0000950170-25-100235",
-          "source": "https://www.microsoft.com/investor/reports/ar25/"
+          "filed": "2026-07-29",
+          "value": 281724000000.0,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
         }
       ],
       "operating-income": [
@@ -175,10 +176,51 @@
         },
         {
           "end": "2025-06-30",
-          "filed": "2025-07-30",
-          "value": 101832000000,
-          "accession": "0000950170-25-100235",
-          "source": "https://www.microsoft.com/investor/reports/ar25/"
+          "filed": "2026-07-29",
+          "value": 101832000000.0,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetIncomeLoss"
+        }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "value": 136162000000.0,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "equity": [
+        {
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "value": 343479000000.0,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "StockholdersEquity"
+        }
+      ],
+      "assets": [
+        {
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "value": 619003000000.0,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Assets"
+        }
+      ],
+      "liabilities": [
+        {
+          "end": "2025-06-30",
+          "filed": "2026-07-29",
+          "value": 275524000000.0,
+          "accession": "0001193125-26-323660",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Liabilities"
         }
       ]
     },
@@ -229,6 +271,46 @@
           "value": 120067000000,
           "accession": "0001045810-26-000021",
           "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx"
+        }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 64089000000.0,
+          "accession": "0001045810-26-000021",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "equity": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 79327000000.0,
+          "accession": "0001045810-26-000021",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "StockholdersEquity"
+        }
+      ],
+      "assets": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 111601000000.0,
+          "accession": "0001045810-26-000021",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Assets"
+        }
+      ],
+      "liabilities": [
+        {
+          "end": "2025-01-26",
+          "filed": "2026-02-25",
+          "value": 32274000000.0,
+          "accession": "0001045810-26-000021",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Liabilities"
         }
       ]
     },
@@ -301,6 +383,16 @@
           "accession": "0001652044-26-000018",
           "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
         }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-05",
+          "value": 164713000000.0,
+          "accession": "0001652044-26-000018",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
       ]
     },
     "us-meta": {
@@ -372,6 +464,16 @@
           "accession": "0001628280-26-003942",
           "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
         }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 115800000000.0,
+          "accession": "0001628280-26-003942",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
       ]
     },
     "us-amazon": {
@@ -422,6 +524,16 @@
           "accession": "0001018724-26-000004",
           "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
         }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-06",
+          "value": 139514000000.0,
+          "accession": "0001018724-26-000004",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
       ]
     },
     "us-amd": {
@@ -429,7 +541,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-04",
-          "value": 4335000000.0,
+          "value": 4335000000,
           "accession": "0000002488-26-000018",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -439,7 +551,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-04",
-          "value": 7709000000.0,
+          "value": 7709000000,
           "accession": "0000002488-26-000018",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -449,7 +561,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-04",
-          "value": 34639000000.0,
+          "value": 34639000000,
           "accession": "0000002488-26-000018",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
@@ -461,7 +573,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-13",
-          "value": 11739000000.0,
+          "value": 11739000000,
           "accession": "0000018230-26-000008",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -471,7 +583,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-13",
-          "value": 67589000000.0,
+          "value": 67589000000,
           "accession": "0000018230-26-000008",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -483,7 +595,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-13",
-          "value": 57048000000.0,
+          "value": 57048000000,
           "accession": "0001628280-26-008131",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -493,7 +605,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-13",
-          "value": -147782000000.0,
+          "value": -147782000000,
           "accession": "0001628280-26-008131",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -503,7 +615,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-13",
-          "value": 182447000000.0,
+          "value": 182447000000,
           "accession": "0001628280-26-008131",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -515,7 +627,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-20",
-          "value": 13107000000.0,
+          "value": 13107000000,
           "accession": "0001628280-26-010047",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -525,7 +637,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-20",
-          "value": 7408000000.0,
+          "value": 7408000000,
           "accession": "0001628280-26-010047",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -535,7 +647,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-20",
-          "value": 47941000000.0,
+          "value": 47941000000,
           "accession": "0001628280-26-010047",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -547,7 +659,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-18",
-          "value": 28844000000.0,
+          "value": 28844000000,
           "accession": "0000034088-26-000045",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -557,7 +669,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-18",
-          "value": 51970000000.0,
+          "value": 51970000000,
           "accession": "0000034088-26-000045",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -567,7 +679,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-18",
-          "value": 332238000000.0,
+          "value": 332238000000,
           "accession": "0000034088-26-000045",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -579,7 +691,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-12",
-          "value": 20640000000.0,
+          "value": 20640000000,
           "accession": "0000059478-26-000013",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -589,7 +701,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-12",
-          "value": 16813000000.0,
+          "value": 16813000000,
           "accession": "0000059478-26-000013",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -599,7 +711,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-12",
-          "value": 65179000000.0,
+          "value": 65179000000,
           "accession": "0000059478-26-000013",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -611,7 +723,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-25",
-          "value": 30509000000.0,
+          "value": 30509000000,
           "accession": "0000070858-26-000157",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -621,7 +733,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-25",
-          "value": 12613000000.0,
+          "value": 12613000000,
           "accession": "0000070858-26-000157",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -631,7 +743,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-25",
-          "value": 113097000000.0,
+          "value": 113097000000,
           "accession": "0000070858-26-000157",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -643,7 +755,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-03",
-          "value": 8240000000.0,
+          "value": 8240000000,
           "accession": "0000077476-26-000007",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -653,7 +765,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-03",
-          "value": 12087000000.0,
+          "value": 12087000000,
           "accession": "0000077476-26-000007",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -663,7 +775,7 @@
         {
           "end": "2025-12-27",
           "filed": "2026-02-03",
-          "value": 93925000000.0,
+          "value": 93925000000,
           "accession": "0000077476-26-000007",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -675,7 +787,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-24",
-          "value": 12299000000.0,
+          "value": 12299000000,
           "accession": "0000093410-26-000078",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -685,7 +797,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-24",
-          "value": 33939000000.0,
+          "value": 33939000000,
           "accession": "0000093410-26-000078",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -695,7 +807,7 @@
         {
           "end": "2025-12-31",
           "filed": "2026-02-24",
-          "value": 189031000000.0,
+          "value": 189031000000,
           "accession": "0000093410-26-000078",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -707,7 +819,7 @@
         {
           "end": "2025-01-31",
           "filed": "2026-03-13",
-          "value": 19436000000.0,
+          "value": 19436000000,
           "accession": "0000104169-26-000055",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -717,7 +829,7 @@
         {
           "end": "2025-01-31",
           "filed": "2026-03-13",
-          "value": 36443000000.0,
+          "value": 36443000000,
           "accession": "0000104169-26-000055",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -727,7 +839,7 @@
         {
           "end": "2025-01-31",
           "filed": "2026-03-13",
-          "value": 680985000000.0,
+          "value": 680985000000,
           "accession": "0000104169-26-000055",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Revenues"
@@ -737,7 +849,7 @@
         {
           "end": "2025-01-31",
           "filed": "2026-03-13",
-          "value": 91013000000.0,
+          "value": 91013000000,
           "accession": "0000104169-26-000055",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "StockholdersEquity"
@@ -747,7 +859,7 @@
         {
           "end": "2025-01-31",
           "filed": "2026-03-13",
-          "value": 260823000000.0,
+          "value": 260823000000,
           "accession": "0000104169-26-000055",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "Assets"
@@ -759,7 +871,7 @@
         {
           "end": "2025-12-28",
           "filed": "2026-02-11",
-          "value": 26804000000.0,
+          "value": 26804000000,
           "accession": "0000200406-26-000016",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -769,7 +881,7 @@
         {
           "end": "2025-12-28",
           "filed": "2026-02-11",
-          "value": 24530000000.0,
+          "value": 24530000000,
           "accession": "0000200406-26-000016",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -779,7 +891,7 @@
         {
           "end": "2025-12-28",
           "filed": "2026-02-11",
-          "value": 94193000000.0,
+          "value": 94193000000,
           "accession": "0000200406-26-000016",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
@@ -791,7 +903,7 @@
         {
           "end": "2026-02-01",
           "filed": "2026-03-18",
-          "value": 14156000000.0,
+          "value": 14156000000,
           "accession": "0001628280-26-019436",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetIncomeLoss"
@@ -801,7 +913,7 @@
         {
           "end": "2026-02-01",
           "filed": "2026-03-18",
-          "value": 16325000000.0,
+          "value": 16325000000,
           "accession": "0001628280-26-019436",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
@@ -811,8 +923,282 @@
         {
           "end": "2026-02-01",
           "filed": "2026-03-18",
-          "value": 164683000000.0,
+          "value": 164683000000,
           "accession": "0001628280-26-019436",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+        }
+      ]
+    },
+    "us-costco": {
+      "net-income": [
+        {
+          "end": "2025-08-31",
+          "filed": "2026-10-07",
+          "value": 8099000000.0,
+          "accession": "0000909832-26-000093",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetIncomeLoss"
+        }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-08-31",
+          "filed": "2026-10-07",
+          "value": 13335000000.0,
+          "accession": "0000909832-26-000093",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "revenue": [
+        {
+          "end": "2025-08-31",
+          "filed": "2025-10-08",
+          "value": 275235000000.0,
+          "accession": "0000909832-25-000101",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Revenues"
+        }
+      ],
+      "equity": [
+        {
+          "end": "2025-08-31",
+          "filed": "2026-10-07",
+          "value": 29164000000.0,
+          "accession": "0000909832-26-000093",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "StockholdersEquity"
+        }
+      ],
+      "assets": [
+        {
+          "end": "2025-08-31",
+          "filed": "2026-10-07",
+          "value": 77099000000.0,
+          "accession": "0000909832-26-000093",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Assets"
+        }
+      ],
+      "liabilities": [
+        {
+          "end": "2025-08-31",
+          "filed": "2026-10-07",
+          "value": 47935000000.0,
+          "accession": "0000909832-26-000093",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Liabilities"
+        }
+      ]
+    },
+    "us-netflix": {
+      "net-income": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-23",
+          "value": 10981201000.0,
+          "accession": "0001065280-26-000034",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetIncomeLoss"
+        }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-23",
+          "value": 10149273000.0,
+          "accession": "0001065280-26-000034",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "revenue": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-23",
+          "value": 45183036000.0,
+          "accession": "0001065280-26-000034",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Revenues"
+        }
+      ]
+    },
+    "us-mastercard": {
+      "operating-cash-flow": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-11",
+          "value": 17648000000.0,
+          "accession": "0001141391-26-000013",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "revenue": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-02-11",
+          "value": 32791000000.0,
+          "accession": "0001141391-26-000013",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Revenues"
+        }
+      ]
+    },
+    "us-tesla": {
+      "net-income": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 3794000000.0,
+          "accession": "0001628280-26-003952",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetIncomeLoss"
+        }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 14747000000.0,
+          "accession": "0001628280-26-003952",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "revenue": [
+        {
+          "end": "2025-12-31",
+          "filed": "2026-01-29",
+          "value": 94827000000.0,
+          "accession": "0001628280-26-003952",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Revenues"
+        }
+      ]
+    },
+    "us-oracle": {
+      "net-income": [
+        {
+          "end": "2025-05-31",
+          "filed": "2026-06-22",
+          "value": 12443000000.0,
+          "accession": "0001193125-26-277521",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetIncomeLoss"
+        }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-05-31",
+          "filed": "2026-06-22",
+          "value": 20821000000.0,
+          "accession": "0001193125-26-277521",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "revenue": [
+        {
+          "end": "2025-05-31",
+          "filed": "2026-06-22",
+          "value": 57399000000.0,
+          "accession": "0001193125-26-277521",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Revenues"
+        }
+      ],
+      "equity": [
+        {
+          "end": "2025-05-31",
+          "filed": "2026-06-22",
+          "value": 20451000000.0,
+          "accession": "0001193125-26-277521",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "StockholdersEquity"
+        }
+      ],
+      "assets": [
+        {
+          "end": "2025-05-31",
+          "filed": "2026-06-22",
+          "value": 168361000000.0,
+          "accession": "0001193125-26-277521",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Assets"
+        }
+      ]
+    },
+    "us-visa": {
+      "net-income": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "value": 20058000000.0,
+          "accession": "0001403161-26-000134",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetIncomeLoss"
+        }
+      ],
+      "operating-cash-flow": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "value": 23059000000.0,
+          "accession": "0001403161-26-000134",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "revenue": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "value": 40000000000.0,
+          "accession": "0001403161-26-000134",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+        }
+      ],
+      "assets": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "value": 99627000000.0,
+          "accession": "0001403161-26-000134",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Assets"
+        }
+      ],
+      "liabilities": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-05",
+          "value": 61718000000.0,
+          "accession": "0001403161-26-000134",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "Liabilities"
+        }
+      ]
+    },
+    "us-broadcom": {
+      "operating-cash-flow": [
+        {
+          "end": "2025-11-02",
+          "filed": "2025-12-18",
+          "value": 27537000000.0,
+          "accession": "0001730168-25-000121",
+          "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
+          "sourceTag": "NetCashProvidedByUsedInOperatingActivities"
+        }
+      ],
+      "revenue": [
+        {
+          "end": "2025-11-02",
+          "filed": "2025-12-18",
+          "value": 63887000000.0,
+          "accession": "0001730168-25-000121",
           "dataset": "https://huggingface.co/datasets/rowshelf/us-company-financials",
           "sourceTag": "RevenueFromContractWithCustomerExcludingAssessedTax"
         }
@@ -906,7 +1292,7 @@
   },
   "quarterly": {},
   "refreshStatus": {
-    "attemptedAt": "2026-12-27T10:42:07.668Z",
+    "attemptedAt": "2026-12-27T12:02:08.843Z",
     "fx": true,
     "stockReports": 0,
     "stockFailures": 25
