@@ -1,3 +1,4 @@
+import {iexTerms} from './iex-history.mjs';
 import {bulkSource} from './observations.mjs';
 import {seriesChart} from './series-chart.mjs';
 import {portalHeader,portalFooter,portalHome,securityNavigator,historyWidget,ratiosView,screener,toolsHome,investmentTool,marketDiscovery,disclosureMap,statements,fxHistoryView,dataStatus,treasuryView} from './portal.mjs';
@@ -184,8 +185,10 @@ function targetView(market){
 }
 function priceView(s,market){
   const rows=market?.prices;
-  const chart=rows?panel('Daily closes · USD',seriesChart(rows.map(r=>({date:r.date,value:r.close})),{label:s.symbol+' closing prices'})+
-    '<p>Through '+rows.at(-1).date+' · '+link('https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full','Financial Modeling Prep')+' · Closing prices exclude dividend reinvestment.</p>'+
+  const venue=market?.venue==='IEX';
+  const attribution=venue?'<p>Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the '+link(iexTerms,'IEX Historical Data Terms of Use')+'.</p><p>Regular-session trades on IEX only. These unadjusted figures exclude other exchanges and may differ from consolidated prices and volumes. For reference only.</p>':'';
+  const chart=rows?panel(venue?'IEX daily closes · USD':'Daily closes · USD',attribution+seriesChart(rows.map(r=>({date:r.date,value:r.close})),{label:s.symbol+' closing prices'})+
+    '<p>Through '+rows.at(-1).date+' · '+(venue?link('https://marketdata.iex.io/equities/pcaps/index.html','IEX DEEP') : link('https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full','Financial Modeling Prep'))+' · Closing prices exclude dividend reinvestment.</p>'+
     '<details><summary>Daily prices and volume</summary>'+table(['Date','Open','High','Low','Close','Volume'],rows.slice().reverse().map(r=>[r.date,r.open,r.high,r.low,r.close,r.volume.toLocaleString('en-US')]))+'</details>'):'';
   const local=panel('Explore your own price history',`<div class="price-import" data-symbol="${h(s.symbol)}">
     <p>Load a daily CSV for ${h(s.symbol)}. Your file stays in this tab and clears on reload.</p>

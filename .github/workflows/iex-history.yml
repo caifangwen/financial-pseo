@@ -1,0 +1,38 @@
+name: Optional IEX venue history
+on:
+  schedule:
+    - cron: '14 10 * * 2-6'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-financial-data
+  cancel-in-progress: false
+jobs:
+  aggregate:
+    if: vars.IEX_HIST_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node src/refresh-iex.mjs
+        env:
+          IEX_HIST_ENABLED: 'true'
+      - run: npm test
+      - run: npm run build
+        env:
+          SITE_URL: https://financial-pseo.pages.dev
+      - name: Save verified daily bars
+        run: |
+          git add data/iex-sessions.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh IEX-only daily trade bars'
+            git push origin HEAD:main
+          fi
