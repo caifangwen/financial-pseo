@@ -33,6 +33,9 @@ jobs:
       - name: Refresh SEC and FX data
         run: |
           npm run refresh || echo "::warning::Some SEC or FX sources failed; prior observations retained."
+      - name: Import public annual SEC sample
+        run: |
+          python src/import-sec-sample.py || echo "::warning::Public annual sample unavailable; prior observations retained."
       - name: Refresh ETF reports
         run: |
           python src/refresh-etfs.py || echo "::warning::Some fund reports could not be read; prior observations retained."
