@@ -71,3 +71,9 @@ tv-heatmap:not(:defined),.market-embed:has(tv-heatmap:defined) .heatmap-help{dis
  .fx-grid a{transition:background .32s,transform .18s}
  .fx-grid a:hover{transform:translateY(-2px)}
 }
+
+.quote-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:14px;font-variant-numeric:tabular-nums}
+.quote-head>strong{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;line-height:1.2}
+.quote-change{padding:5px 10px;border-radius:8px;font-weight:650}
+.quote-change[data-direction=up]{background:#d0f6e5;color:#086945}
+.quote-change[data-direction=down]{background:#ffe0e5;color:#a41c3b}

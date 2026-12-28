@@ -63,7 +63,7 @@ function content(page,pages) {
     case 'heatmap': return (page.kind==='movers'?venueMovers(pages):'')+disclosureMap(page.kind)+panel(page.title,marketDiscovery(page.kind))+panel('Explore markets',list([link('/markets/','All sectors'),link('/markets/movers/','Market movers'),link('/markets/sector-performance/','Sector performance'),link('/markets/heatmap/','Market heatmap'),link('/markets/etf-heatmap/','ETF heatmap'),link('/markets/live-screener/','Live stock screener')]));
     case 'markets': return '<div class="tool-card-grid">'+[...(pages.has('/treasury/')?[['/treasury/','US Treasury yields']]:[]),['/markets/movers/','Market movers'],['/markets/sector-performance/','Sector performance'],['/markets/heatmap/','Market heatmap'],['/markets/live-screener/','Live stock screener'],['/markets/etf-heatmap/','ETF heatmap'],['/screener/','Fundamental screener']].map(([url,title])=>'<a class="tool-card" href="'+url+'"><span class="tool-icon">↗</span><h3>'+title+'</h3></a>').join('')+'</div>'+panel('Sectors',list([...new Set(securities.map(s=>s.sector))].map(sec=>link('/markets/'+sec+'/',sec))));
     case 'sector': return panel('Securities',securityTable(securities.filter(s=>s.sector===sector)));
-    case 'entity': return '<div class="summary-grid"><div class="stat"><span>Symbol</span><strong>'+h(s.symbol)+'</strong></div><div class="stat"><span>Exchange</span><strong>'+h(s.exchange)+'</strong></div><div class="stat"><span>Sector</span>'+link('/markets/'+s.sector+'/',s.sector)+'</div></div>'+panel('Market price & chart',marketWidget(s))+panel(s.type==='etfs'?'Fund profile':'Company profile','<p>'+h(s.description)+'</p>'+(s.cik?factsSource(s):fundLinks(s)))+(fundReport(s)?panel('Fund statistics',fundDetails(s,fundReport(s))):'')+(s.type==='stocks'?panel('Company fundamentals',fundamentalsWidget(s)):'')+panel('Financial research',sectionLinks(s,pages)||'')+panel('Compare related securities',list(securities.filter(x=>x.type===s.type&&x.id!==s.id&&pages.has(comparePath(s,x))).map(x=>link(comparePath(s,x),s.symbol+' vs '+x.symbol))));
+    case 'entity': return entityQuote(s,pages)+'<div class="summary-grid"><div class="stat"><span>Symbol</span><strong>'+h(s.symbol)+'</strong></div><div class="stat"><span>Exchange</span><strong>'+h(s.exchange)+'</strong></div><div class="stat"><span>Sector</span>'+link('/markets/'+s.sector+'/',s.sector)+'</div></div>'+panel('Market price & chart',marketWidget(s))+panel(s.type==='etfs'?'Fund profile':'Company profile','<p>'+h(s.description)+'</p>'+(s.cik?factsSource(s):fundLinks(s)))+(fundReport(s)?panel('Fund statistics',fundDetails(s,fundReport(s))):'')+(s.type==='stocks'?panel('Company fundamentals',fundamentalsWidget(s)):'')+panel('Financial research',sectionLinks(s,pages)||'')+panel('Compare related securities',list(securities.filter(x=>x.type===s.type&&x.id!==s.id&&pages.has(comparePath(s,x))).map(x=>link(comparePath(s,x),s.symbol+' vs '+x.symbol))));
     case 'fund-report': return panel(page.data.report.kind==='fact-sheet'?'Issuer fund fact sheet':page.data.report.kind==='sec-report'?'SEC annual financial disclosure':'Annual shareholder report',fundDetails(s,page.data.report))+fundGrowth(s,page.data.report)+panel('Fund profile',link(stockPath(s),s.name));
     case 'quarterly': return quarterlyView(s,available);
     case 'statement': return panel(page.data.statementTitle,statements(s,available)+factsSource(s))+(page.path.endsWith('/balance-sheet/')?liquidityView(s,'financials'):'');
@@ -341,4 +341,21 @@ function venueMovers(pages){
     `<p>${before} → ${after} · ${rows.length} securities with trades on both dates · Ranked by change in last trade price.</p>`+
     table(headers,rows.filter((_,i)=>i<5||i>=rows.length-5))+
     (rows.length>10?'<details><summary>All '+rows.length+' securities</summary>'+table(headers,rows)+'</details>':''));
+}
+
+function entityQuote(s,pages){
+  const market=pages.get(stockPath(s)+'history/')?.data.market;
+  const rows=market?.prices;
+  if(!rows||rows.length<2)return '';
+  const [previous,last]=rows.slice(-2);
+  const change=100*(last.close/previous.close-1);
+  const venue=market.venue==='IEX';
+  const dollars=value=>value.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4});
+  return panel(venue?'Latest IEX session':'Latest daily session',
+    '<div class="quote-head"><strong>'+dollars(last.close)+'</strong><span class="quote-change" data-direction="'+(change>=0?'up':'down')+'">'+(change>0?'+':'')+change.toFixed(2)+'%</span></div>'+
+    '<p class="muted">'+last.date+' · Change since '+previous.date+'</p>'+
+    '<div class="summary-grid">'+[['Open',dollars(last.open)],['High',dollars(last.high)],['Low',dollars(last.low)],['Volume',last.volume.toLocaleString('en-US')]].map(([label,value])=>'<div class="stat"><span>'+label+'</span><strong>'+value+'</strong></div>').join('')+'</div>'+
+    seriesChart(rows.map(r=>({date:r.date,value:r.close})),{label:s.symbol+' daily closes'})+
+    '<p>'+link(stockPath(s)+'history/','View full price history')+'</p>'+
+    (venue?iexDisclosure():''));
 }
