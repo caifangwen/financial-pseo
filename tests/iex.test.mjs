@@ -55,6 +55,8 @@ test('IEX-only data carries attribution, does not replace licensed prices or mix
   const pages=registry(markets);
   const page=pages.get('/stocks/nasdaq-aapl/history/');
   const html=render(page,pages,'https://example.com');
+  const movers=render(pages.get('/markets/movers/'),pages,'https://example.com');
+  assert.ok(movers.includes('IEX session movers')&&movers.includes(iexTerms)&&movers.includes('2025-04-01 → 2025-04-02'));
   assert.equal(page.indexable,true);
   assert.ok(html.replace(/<[^>]+>/g,'').includes(iexNotice));
   assert.ok(html.includes(iexTerms)&&html.includes('IEX only'));
