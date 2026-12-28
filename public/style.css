@@ -55,3 +55,19 @@ tv-heatmap:not(:defined),.market-embed:has(tv-heatmap:defined) .heatmap-help{dis
 .market-embed:has(.widget-warning){min-height:0}
 .widget-warning{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface-soft);color:var(--ink);font-size:14px;padding:14px;border-radius:8px}
 .widget-warning button{background:var(--surface);border:1px solid var(--border);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}
+
+.fx-controls:not([hidden]){display:flex;gap:16px;flex-wrap:wrap}
+.fx-controls select{padding:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:9px;font:inherit}
+.fx-grid [aria-live]{color:var(--secondary);font-size:.86rem}
+.fx-grid table{font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:3px}
+.fx-grid :is(th,td){text-align:center;padding:0}
+.fx-grid th{padding:10px}
+.fx-grid tr>:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+.fx-grid a{display:block;min-width:84px;padding:14px 4px;background:var(--accent-soft);color:var(--ink);border-radius:7px}
+.fx-grid [data-direction=up]{background:color-mix(in srgb,#00ba86 23%,var(--surface))}
+.fx-grid [data-direction=down]{background:color-mix(in srgb,#f45269 22%,var(--surface))}
+.fx-grid a:is(:hover,:focus-visible){outline:2px solid var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .fx-grid a{transition:background .32s,transform .18s}
+ .fx-grid a:hover{transform:translateY(-2px)}
+}

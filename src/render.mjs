@@ -3,7 +3,7 @@ import {bulkSource} from './observations.mjs';
 import {seriesChart} from './series-chart.mjs';
 import {portalHeader,portalFooter,portalHome,securityNavigator,historyWidget,ratiosView,screener,toolsHome,investmentTool,marketDiscovery,disclosureMap,statements,fxHistoryView,dataStatus,treasuryView} from './portal.mjs';
 import { securities, currencies, metrics, facets, slug, widgetSymbol } from '../data/catalog.mjs';
-import { stockPath,currencyPath,pairPath,records,snapshot,fundReport } from './model.mjs';
+import { historicalRates,stockPath,currencyPath,pairPath,records,snapshot,fundReport } from './model.mjs';
 const h = value => String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const link = (path,label) => '<a href="'+h(path)+'">'+h(label)+'</a>';
 const list = items => '<ul class="link-list">'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
@@ -69,7 +69,7 @@ function content(page,pages) {
     case 'statement': return panel(page.data.statementTitle,statements(s,available)+factsSource(s))+(page.path.endsWith('/balance-sheet/')?liquidityView(s,'financials'):'');
     case 'financials': return panel('Financial overview',fundamentalsWidget(s))+panel('Annual financial statement',table(['Metric','Latest annual value','Period','Filed'],available.map(m=>{const latest=records(s,m).at(-1);return [link(stockPath(s)+'metrics/'+m.id+'/',m.name),amountText(latest),h(latest.end),h(latest.filed)];}))+factsSource(s));
     case 'metric': {const maximum=Math.max(...rows.map(r=>Math.abs(r.value)),1);return panel(m.name+' by fiscal year','<p>'+h(m.definition)+'</p><div class="bars">'+rows.map(r=>'<div class="bar-row"><span>'+h(r.end)+'</span><div class="bar-track"><i style="width:'+Math.abs(r.value)/maximum*100+'%"></i></div><strong>'+amountText(r)+'</strong></div>').join('')+'</div>'+table(['Period end','Reported value','Filed'],rows.slice().reverse().map(r=>[h(r.end),amountText(r),h(r.filed)+(r.tag?' · '+link(bulkSource,'SEC bulk data'):'')+(r.dataset?' · '+link(r.dataset,'SEC data compiled by RowShelf'):'')+(r.source?' · '+link(r.source,'Annual report'):r.accession?' · '+link('https://www.sec.gov/Archives/edgar/data/'+Number(s.cik)+'/'+r.accession.replaceAll('-','')+'/'+r.accession+'-index.htm','Filing'):'')]))+factsSource(s))+panel('More financial metrics',sectionLinks(s,pages));}
-    case 'currencies': return panel('Currency directory',table(['Code','Currency','Region'],currencies.map(c=>[link(currencyPath(c),c.code),h(c.name),h(c.region)])));
+    case 'currencies': return fxMatrix()+panel('Currency directory',table(['Code','Currency','Region'],currencies.map(c=>[link(currencyPath(c),c.code),h(c.name),h(c.region)])));
     case 'currency': return panel('Currency profile','<p>'+h(a.name)+' is the currency associated with '+h(a.region)+'.</p>')+panel('Convert '+a.code,currencyLinks(a));
     case 'pairs': return panel('Choose a base currency',list(currencies.map(c=>link(currencyPath(c),c.name+' ('+c.code+')'))));
     case 'fx-history': return fxHistoryView(a,b,page.data.history)+panel('Currency converter',link(pairPath(a,b),'Convert '+a.code+' to '+b.code));
@@ -302,4 +302,22 @@ function fundGrowth(s,report){
   return panel('Fiscal-year NAV total returns (%)',chart+
     '<p>The five- and ten-year rates are calculated from rounded annual NAV total returns. We compound the yearly growth factors, then take the geometric average. Results may differ slightly from calculations using unrounded daily values.</p>'+
     table(['Fiscal end','Annual NAV return','Source'],annual.slice().reverse().map(r=>[h(r.date),r.value.toFixed(2)+'%',link(r.source,'SEC Form 10-K')])))+scenario;
+}
+
+function fxMatrix(){
+  const days=Object.entries(historicalRates.observations).sort(([a],[b])=>b.localeCompare(a));
+  if(!days.length)return '';
+  const [date,rates]=days[0];
+  const options=days.map(([day,values])=>`<option data-values="${h(JSON.stringify(values))}">${h(day)}</option>`).join('');
+  const rows=currencies.map(a=>`<tr><th scope="row">${a.code}</th>`+currencies.map(b=>{
+    if(a===b)return '<td>—</td>';
+    const value=rates[b.code]/rates[a.code];
+    return `<td><a href="${pairPath(a,b)}history/" data-base="${a.code}" data-quote="${b.code}" title="${a.code} → ${b.code} history">${value>0&&Number.isFinite(value)?value.toPrecision(5):'—'}</a></td>`;
+  }).join('')+'</tr>').join('');
+  return panel('Cross rates',`<div class="fx-grid">
+    <p>Read across a row to see what one unit buys. Select a pair for its price history.</p>
+    <div class="fx-controls" hidden><label>As of <select>${options}</select></label>
+    <label>View <select><option value="0">Exchange rate</option>${[1,5,21,63,252].map(n=>`<option value="${n}">Change · ${n} session${n===1?'':'s'}</option>`).join('')}</select></label></div>
+    <p aria-live="polite">Frankfurter · ${date} · Daily reference rates</p>
+    <div class="table-wrap"><table aria-label="Currency cross rates"><thead><tr><th scope="col">Base</th>${currencies.map(c=>`<th scope="col">${c.code}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`);
 }

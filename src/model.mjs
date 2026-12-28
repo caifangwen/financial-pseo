@@ -7,7 +7,7 @@ export {snapshot,stockPath,records,fundReport};
 export const currencyPath = c => '/currencies/'+c.code.toLowerCase()+'/';
 export const pairPath = (a,b) => '/convert/'+a.code.toLowerCase()+'-to-'+b.code.toLowerCase()+'/';
 const dividends=JSON.parse(readFileSync(new URL('../data/dividends.json',import.meta.url)));
-const historicalRates=JSON.parse(readFileSync(new URL('../data/fx-history.json',import.meta.url)));
+export const historicalRates=JSON.parse(readFileSync(new URL('../data/fx-history.json',import.meta.url)));
 export function pairHistory(a,b){
   return Object.entries(historicalRates.observations).sort(([a],[b])=>a.localeCompare(b)).flatMap(([date,rates])=>{
     const source=rates[a.code],target=rates[b.code];

@@ -490,3 +490,27 @@ if(disclosureMap){
     });
   }
 }
+
+for(const grid of document.querySelectorAll('.fx-grid')){
+  const [day,period]=grid.querySelectorAll('select');
+  grid.querySelector('.fx-controls').hidden=false;
+  function refreshMatrix(){
+    const start=day.options[day.selectedIndex+Number(period.value)];
+    const end=day.selectedOptions[0];
+    const current=JSON.parse(end.dataset.values);
+    const prior=start&&JSON.parse(start.dataset.values);
+    const changes=period.value!=='0';
+    grid.querySelector('[aria-live]').textContent='Frankfurter · '+(!start?'Insufficient history for this interval':changes?start.text+' → '+end.text:end.text+' · Daily reference rates');
+    for(const cell of grid.querySelectorAll('[data-base]')){
+      const {base,quote}=cell.dataset;
+      const rate=r=>r?.[quote]>0&&r[base]>0?r[quote]/r[base]:NaN;
+      const change=100*(rate(current)/rate(prior)-1);
+      const rounded=Number(change.toFixed(2));
+      cell.textContent=!Number.isFinite(change)?'—':changes?(rounded>0?'+':'')+rounded.toFixed(2)+'%':rate(current).toPrecision(5);
+      cell.dataset.direction=!changes||!rounded?'':rounded>0?'up':'down';
+      cell.setAttribute('aria-label',base+' to '+quote+' '+cell.textContent+' · History');
+    }
+  }
+  grid.addEventListener('change',refreshMatrix);
+  refreshMatrix();
+}
