@@ -60,7 +60,7 @@ function content(page,pages) {
     case 'sector-performance':
     case 'live-screener':
     case 'etf-heatmap':
-    case 'heatmap': return disclosureMap(page.kind)+panel(page.title,marketDiscovery(page.kind))+panel('Explore markets',list([link('/markets/','All sectors'),link('/markets/movers/','Market movers'),link('/markets/sector-performance/','Sector performance'),link('/markets/heatmap/','Market heatmap'),link('/markets/etf-heatmap/','ETF heatmap'),link('/markets/live-screener/','Live stock screener')]));
+    case 'heatmap': return (page.kind==='movers'?venueMovers(pages):'')+disclosureMap(page.kind)+panel(page.title,marketDiscovery(page.kind))+panel('Explore markets',list([link('/markets/','All sectors'),link('/markets/movers/','Market movers'),link('/markets/sector-performance/','Sector performance'),link('/markets/heatmap/','Market heatmap'),link('/markets/etf-heatmap/','ETF heatmap'),link('/markets/live-screener/','Live stock screener')]));
     case 'markets': return '<div class="tool-card-grid">'+[...(pages.has('/treasury/')?[['/treasury/','US Treasury yields']]:[]),['/markets/movers/','Market movers'],['/markets/sector-performance/','Sector performance'],['/markets/heatmap/','Market heatmap'],['/markets/live-screener/','Live stock screener'],['/markets/etf-heatmap/','ETF heatmap'],['/screener/','Fundamental screener']].map(([url,title])=>'<a class="tool-card" href="'+url+'"><span class="tool-icon">↗</span><h3>'+title+'</h3></a>').join('')+'</div>'+panel('Sectors',list([...new Set(securities.map(s=>s.sector))].map(sec=>link('/markets/'+sec+'/',sec))));
     case 'sector': return panel('Securities',securityTable(securities.filter(s=>s.sector===sector)));
     case 'entity': return '<div class="summary-grid"><div class="stat"><span>Symbol</span><strong>'+h(s.symbol)+'</strong></div><div class="stat"><span>Exchange</span><strong>'+h(s.exchange)+'</strong></div><div class="stat"><span>Sector</span>'+link('/markets/'+s.sector+'/',s.sector)+'</div></div>'+panel('Market price & chart',marketWidget(s))+panel(s.type==='etfs'?'Fund profile':'Company profile','<p>'+h(s.description)+'</p>'+(s.cik?factsSource(s):fundLinks(s)))+(fundReport(s)?panel('Fund statistics',fundDetails(s,fundReport(s))):'')+(s.type==='stocks'?panel('Company fundamentals',fundamentalsWidget(s)):'')+panel('Financial research',sectionLinks(s,pages)||'')+panel('Compare related securities',list(securities.filter(x=>x.type===s.type&&x.id!==s.id&&pages.has(comparePath(s,x))).map(x=>link(comparePath(s,x),s.symbol+' vs '+x.symbol))));
@@ -186,7 +186,7 @@ function targetView(market){
 function priceView(s,market){
   const rows=market?.prices;
   const venue=market?.venue==='IEX';
-  const attribution=venue?'<p>Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the '+link(iexTerms,'IEX Historical Data Terms of Use')+'.</p><p>Regular-session trades on IEX only. These unadjusted figures exclude other exchanges and may differ from consolidated prices and volumes. For reference only.</p>':'';
+  const attribution=venue?iexDisclosure():"";
   const chart=rows?panel(venue?'IEX daily closes · USD':'Daily closes · USD',attribution+seriesChart(rows.map(r=>({date:r.date,value:r.close})),{label:s.symbol+' closing prices'})+
     '<p>Through '+rows.at(-1).date+' · '+(venue?link('https://marketdata.iex.io/equities/pcaps/index.html','IEX DEEP') : link('https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full','Financial Modeling Prep'))+' · Closing prices exclude dividend reinvestment.</p>'+
     '<details><summary>Daily prices and volume</summary>'+table(['Date','Open','High','Low','Close','Volume'],rows.slice().reverse().map(r=>[r.date,r.open,r.high,r.low,r.close,r.volume.toLocaleString('en-US')]))+'</details>'):'';
@@ -320,4 +320,25 @@ function fxMatrix(){
     <label>View <select><option value="0">Exchange rate</option>${[1,5,21,63,252].map(n=>`<option value="${n}">Change · ${n} session${n===1?'':'s'}</option>`).join('')}</select></label></div>
     <p aria-live="polite">Frankfurter · ${date} · Daily reference rates</p>
     <div class="table-wrap"><table aria-label="Currency cross rates"><thead><tr><th scope="col">Base</th>${currencies.map(c=>`<th scope="col">${c.code}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`);
+}
+
+function iexDisclosure(){return '<p>Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the '+link(iexTerms,'IEX Historical Data Terms of Use')+'.</p><p>Regular-session trades on IEX only. These unadjusted figures exclude other exchanges and may differ from consolidated prices and volumes. For reference only.</p>'}
+
+function venueMovers(pages){
+  const listings=[...pages.values()].filter(p=>p.kind==='history'&&p.data.market?.venue==='IEX');
+  const dates=[...new Set(listings.flatMap(p=>p.data.market.prices.slice(-2).map(r=>r.date)))].sort();
+  if(dates.length<2)return '';
+  const [before,after]=dates.slice(-2);
+  const ranked=listings.flatMap(p=>{
+    const [a,b]=p.data.market.prices.slice(-2);
+    if(a.date!==before||b.date!==after)return [];
+    return [{symbol:p.data.s.symbol,path:p.path,change:(b.close/a.close-1)*100,...b}];
+  }).sort((a,b)=>b.change-a.change);
+  if(!ranked.length)return '';
+  const rows=ranked.map(r=>[link(r.path,r.symbol),r.close.toFixed(4),(r.change>0?'+':'')+r.change.toFixed(2)+'%',r.volume.toLocaleString('en-US')]);
+  const headers=['Symbol','Last trade · USD','Change','IEX shares'];
+  return panel('IEX session movers',iexDisclosure()+
+    `<p>${before} → ${after} · ${rows.length} securities with trades on both dates · Ranked by change in last trade price.</p>`+
+    table(headers,rows.filter((_,i)=>i<5||i>=rows.length-5))+
+    (rows.length>10?'<details><summary>All '+rows.length+' securities</summary>'+table(headers,rows)+'</details>':''));
 }
