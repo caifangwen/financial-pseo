@@ -127575,14 +127575,6 @@
   "us-stock-nke": {
    "assets": [
     {
-     "accession": "0000320187-24-000004",
-     "days": 0,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "Assets",
-     "value": 37203000000.0
-    },
-    {
      "accession": "0000320187-24-000019",
      "days": 0,
      "end": "2024-02-29",
@@ -127669,19 +127661,17 @@
      "filed": "2026-10-02",
      "tag": "Assets",
      "value": 37794000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 0,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "Assets",
+     "value": 36878000000.0
     }
    ],
    "capex": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 183,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "priorEnd": "2023-08-31",
-     "subtract": "0000320187-23-000052",
-     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
-     "value": 205000000.0
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 274,
@@ -127785,17 +127775,19 @@
      "filed": "2026-10-02",
      "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
      "value": 199000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 183,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "priorEnd": "2026-08-31",
+     "subtract": "0000320187-26-000193",
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "value": 126000000.0
     }
    ],
    "cash": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 0,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "CashAndCashEquivalentsAtCarryingValue",
-     "value": 7919000000.0
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 0,
@@ -127883,17 +127875,17 @@
      "filed": "2026-10-02",
      "tag": "CashAndCashEquivalentsAtCarryingValue",
      "value": 6903000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 0,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "value": 5623000000.0
     }
    ],
    "current-assets": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 0,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "AssetsCurrent",
-     "value": 24631000000.0
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 0,
@@ -127981,17 +127973,17 @@
      "filed": "2026-10-02",
      "tag": "AssetsCurrent",
      "value": 23673000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 0,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "AssetsCurrent",
+     "value": 22914000000.0
     }
    ],
    "current-liabilities": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 0,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "LiabilitiesCurrent",
-     "value": 8999000000.0
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 0,
@@ -128079,17 +128071,17 @@
      "filed": "2026-10-02",
      "tag": "LiabilitiesCurrent",
      "value": 11409000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 0,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "LiabilitiesCurrent",
+     "value": 10348000000.0
     }
    ],
    "declared": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 91,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "CommonStockDividendsPerShareDeclared",
-     "value": 0.37
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 91,
@@ -128153,17 +128145,17 @@
      "filed": "2026-10-02",
      "tag": "CommonStockDividendsPerShareDeclared",
      "value": 0.41
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 91,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "CommonStockDividendsPerShareDeclared",
+     "value": 0.41
     }
    ],
    "eps": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 91,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "EarningsPerShareDiluted",
-     "value": 1.03
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 91,
@@ -128227,17 +128219,17 @@
      "filed": "2026-10-02",
      "tag": "EarningsPerShareDiluted",
      "value": 0.48
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 91,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "EarningsPerShareDiluted",
+     "value": 0.37
     }
    ],
    "equity": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 0,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "StockholdersEquity",
-     "value": 14146000000.0
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 0,
@@ -128325,17 +128317,17 @@
      "filed": "2026-10-02",
      "tag": "StockholdersEquity",
      "value": 15220000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 0,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "StockholdersEquity",
+     "value": 15557000000.0
     }
    ],
    "net-income": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 91,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "NetIncomeLoss",
-     "value": 1578000000.0
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 91,
@@ -128429,19 +128421,17 @@
      "filed": "2026-10-02",
      "tag": "NetIncomeLoss",
      "value": 712000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 91,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "NetIncomeLoss",
+     "value": 543000000.0
     }
    ],
    "operating-cash-flow": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 183,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "priorEnd": "2023-08-31",
-     "subtract": "0000320187-23-000052",
-     "tag": "NetCashProvidedByUsedInOperatingActivities",
-     "value": 2817000000.0
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 274,
@@ -128545,17 +128535,29 @@
      "filed": "2026-10-02",
      "tag": "NetCashProvidedByUsedInOperatingActivities",
      "value": 135000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 183,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "priorEnd": "2026-08-31",
+     "subtract": "0000320187-26-000193",
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "value": 416000000.0
+    }
+   ],
+   "operating-income": [
+    {
+     "accession": "0000320187-26-000235",
+     "days": 91,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "OperatingIncomeLoss",
+     "value": 820000000.0
     }
    ],
    "revenue": [
-    {
-     "accession": "0000320187-24-000004",
-     "days": 91,
-     "end": "2023-11-30",
-     "filed": "2024-01-05",
-     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
-     "value": 13388000000.0
-    },
     {
      "accession": "0000320187-24-000019",
      "days": 91,
@@ -128649,6 +128651,14 @@
      "filed": "2026-10-02",
      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
      "value": 11213000000.0
+    },
+    {
+     "accession": "0000320187-26-000235",
+     "days": 91,
+     "end": "2026-11-30",
+     "filed": "2026-12-30",
+     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "value": 11023000000.0
     }
    ]
   },
@@ -159617,5 +159627,5 @@
    ]
   }
  },
- "revision": "448fcf7717b659a7f36375323eedffe6512aff76"
+ "revision": "e773b49aa629727577b07fcb4dffb3c0de6534b5"
 }
